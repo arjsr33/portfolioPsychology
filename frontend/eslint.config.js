@@ -6,9 +6,9 @@ import reactRefreshPlugin from 'eslint-plugin-react-refresh';
 const browserGlobals = {
   AbortController: 'readonly',
   Event: 'readonly',
+  Intl: 'readonly',
   URL: 'readonly',
   URLSearchParams: 'readonly',
-  bootstrap: 'readonly',
   cancelAnimationFrame: 'readonly',
   clearInterval: 'readonly',
   clearTimeout: 'readonly',
@@ -57,6 +57,7 @@ export default [
     rules: {
       ...reactPlugin.configs.recommended.rules,
       ...reactHooksPlugin.configs.recommended.rules,
+      'no-inner-declarations': 'off',
       'no-unused-vars': ['error', { argsIgnorePattern: '^(next|_|event)' }],
       'react/prop-types': 'off',
       'react/react-in-jsx-scope': 'off',

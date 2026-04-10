@@ -401,6 +401,5 @@ class PsychologyAPI {
 // Create and export singleton instance
 const api = new PsychologyAPI();
 
-// Export both the class and the instance
+// Export the singleton used by the React app.
 export default api;
-export { PsychologyAPI };

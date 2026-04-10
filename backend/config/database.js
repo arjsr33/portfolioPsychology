@@ -150,64 +150,9 @@ const getDatabaseStats = async () => {
   }
 };
 
-// Test database connection
-const testConnection = async () => {
-  try {
-    await mongoose.connection.db.admin().ping();
-    return { success: true, message: 'Database connection test successful' };
-  } catch (error) {
-    return { success: false, message: error.message };
-  }
-};
-
-// Get sample data from collections
-const getSampleData = async () => {
-  try {
-    if (mongoose.connection.readyState !== 1) {
-      throw new Error('Database not connected');
-    }
-
-    const db = mongoose.connection.db;
-    const sampleData = {};
-
-    // Define the collections we expect
-    const expectedCollections = ['sessions', 'consciousness', 'brainwave_data', 'psychology_tests'];
-    
-    for (const collectionName of expectedCollections) {
-      try {
-        const collection = db.collection(collectionName);
-        const count = await collection.countDocuments();
-        const sample = await collection.findOne();
-        
-        sampleData[collectionName] = {
-          count,
-          sample: sample ? Object.keys(sample) : null,
-          exists: true
-        };
-      } catch (error) {
-        sampleData[collectionName] = {
-          count: 0,
-          sample: null,
-          exists: false,
-          error: error.message
-        };
-      }
-    }
-
-    return sampleData;
-  } catch (error) {
-    return { error: error.message };
-  }
-};
-
 // Export functions to match existing imports
 export { 
   connectDB as connectDatabase,
   checkDatabaseHealth, 
-  getDatabaseStats, 
-  testConnection, 
-  getSampleData 
+  getDatabaseStats
 };
-
-// Also provide default export for flexibility
-export default connectDB;

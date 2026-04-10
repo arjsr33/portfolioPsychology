@@ -32,38 +32,11 @@ const summarizeForLogs = (value, depth = 0) => {
     );
 };
 
-// Custom error classes
-export class ValidationError extends Error {
-    constructor(message, field = null) {
-        super(message);
-        this.name = 'ValidationError';
-        this.statusCode = 400;
-        this.field = field;
-    }
-}
-
-export class NotFoundError extends Error {
+class NotFoundError extends Error {
     constructor(resource = 'Resource') {
         super(`${resource} not found`);
         this.name = 'NotFoundError';
         this.statusCode = 404;
-    }
-}
-
-export class DatabaseError extends Error {
-    constructor(message, originalError = null) {
-        super(message);
-        this.name = 'DatabaseError';
-        this.statusCode = 500;
-        this.originalError = originalError;
-    }
-}
-
-export class RateLimitError extends Error {
-    constructor(message = 'Rate limit exceeded') {
-        super(message);
-        this.name = 'RateLimitError';
-        this.statusCode = 429;
     }
 }
 
@@ -288,78 +261,5 @@ export const notFoundHandler = (req, res, next) => {
 export const asyncHandler = (fn) => {
     return (req, res, next) => {
         Promise.resolve(fn(req, res, next)).catch(next);
-    };
-};
-
-// Database connection error handler
-export const handleDatabaseError = (error) => {
-    logger.error('Database connection error:', error);
-    
-    if (error.name === 'MongoNetworkError') {
-        return new DatabaseError('Failed to connect to database - network error', error);
-    }
-    
-    if (error.name === 'MongooseServerSelectionError') {
-        return new DatabaseError('Database server unavailable', error);
-    }
-    
-    if (error.message.includes('authentication')) {
-        return new DatabaseError('Database authentication failed', error);
-    }
-    
-    return new DatabaseError('Database connection failed', error);
-};
-
-// Validation error helper
-export const createValidationError = (message, field = null) => {
-    return new ValidationError(message, field);
-};
-
-// Not found error helper
-export const createNotFoundError = (resource = 'Resource') => {
-    return new NotFoundError(resource);
-};
-
-// Request logging middleware for errors
-export const requestLogger = (req, res, next) => {
-    // Add request ID for tracking
-    req.id = crypto.randomUUID();
-    
-    // Log incoming request
-    logger.info('Incoming request:', {
-        id: req.id,
-        method: req.method,
-        url: req.originalUrl,
-        ip: req.ip,
-        userAgent: req.get('User-Agent'),
-        contentType: req.get('Content-Type')
-    });
-    
-    // Log response when finished
-    const originalSend = res.json;
-    res.json = function(data) {
-        logger.info('Response sent:', {
-            requestId: req.id,
-            statusCode: res.statusCode,
-            method: req.method,
-            url: req.originalUrl,
-            responseTime: Date.now() - req.startTime
-        });
-        
-        return originalSend.call(this, data);
-    };
-    
-    req.startTime = Date.now();
-    next();
-};
-
-// Health check error handler
-export const healthCheckError = (error) => {
-    logger.error('Health check failed:', error);
-    return {
-        status: 'ERROR',
-        timestamp: new Date().toISOString(),
-        error: error.message,
-        uptime: process.uptime()
     };
 };

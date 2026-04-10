@@ -88,16 +88,6 @@ export default defineConfig({
     },
     chunkSizeWarningLimit: 1000
   },
-  resolve: {
-    alias: {
-      '@': path.resolve(rootDir, 'src'),
-      '@components': path.resolve(rootDir, 'src/components'),
-      '@hooks': path.resolve(rootDir, 'src/hooks'),
-      '@services': path.resolve(rootDir, 'src/services'),
-      '@utils': path.resolve(rootDir, 'src/utils'),
-      '@public': path.resolve(rootDir, 'public')
-    }
-  },
   publicDir: 'public',
   css: {
     devSourcemap: false,

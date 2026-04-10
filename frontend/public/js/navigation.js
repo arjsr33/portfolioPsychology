@@ -672,18 +672,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialize performance monitoring
     window.performanceMonitor = new PerformanceMonitor();
     
-    // Initialize tooltips if available
-    if (typeof bootstrap !== 'undefined' && bootstrap.Tooltip) {
-        const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-        tooltipTriggerList.map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
-    }
-    
     console.log('🎨 Visual Psychology interface fully loaded');
     console.log('🧠 Advanced psychology tracking active');
     console.log('✨ Enhanced user experience optimizations enabled');
 });
-
-// Export for potential use by other scripts
-if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { PsychologyNavigation, PerformanceMonitor };
-}

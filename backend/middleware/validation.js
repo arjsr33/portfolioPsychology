@@ -183,14 +183,6 @@ export const validateSessionId = validateRequest(sessionIdSchema, 'params');
 export const validateAnalyticsQuery = validateRequest(analyticsQuerySchema, 'query');
 export const validatePagination = validateRequest(paginationSchema, 'query');
 
-// Composite validation for combined parameters
-export const validateSessionParams = (req, res, next) => {
-    validateSessionId(req, res, (err) => {
-        if (err) return next(err);
-        validatePagination(req, res, next);
-    });
-};
-
 // Custom validation for psychology test type
 export const validateTestType = (req, res, next) => {
     const { testType } = req.params;
@@ -205,38 +197,6 @@ export const validateTestType = (req, res, next) => {
     }
     
     next();
-};
-
-// Validate psychology test data based on type
-export const validatePsychologyTest = (req, res, next) => {
-    const testType = req.body.testType || req.path.split('/').pop();
-    
-    if (!testType) {
-        return res.status(400).json({
-            error: 'Test type is required',
-            validTypes: ['reaction_time', 'memory_sequence', 'color_perception']
-        });
-    }
-    
-    let schema;
-    switch (testType) {
-        case 'reaction_time':
-            schema = reactionTestSchema;
-            break;
-        case 'memory_sequence':
-            schema = memoryTestSchema;
-            break;
-        case 'color_perception':
-            schema = colorTestSchema;
-            break;
-        default:
-            return res.status(400).json({
-                error: 'Unsupported test type',
-                supportedTypes: ['reaction_time', 'memory_sequence', 'color_perception']
-            });
-    }
-    
-    validateRequest(schema)(req, res, next);
 };
 
 // Session existence validation middleware
@@ -265,42 +225,3 @@ export const validateSessionExists = async (req, res, next) => {
         });
     }
 };
-
-// Rate limiting validation helper
-export const validateRateLimit = (maxRequests = 100, windowMs = 15 * 60 * 1000) => {
-    const requests = new Map();
-    
-    return (req, res, next) => {
-        const clientId = req.ip || req.connection.remoteAddress;
-        const now = Date.now();
-        const windowStart = now - windowMs;
-        
-        // Clean old requests
-        for (const [id, timestamps] of requests.entries()) {
-            requests.set(id, timestamps.filter(time => time > windowStart));
-            if (requests.get(id).length === 0) {
-                requests.delete(id);
-            }
-        }
-        
-        // Check current client
-        const clientRequests = requests.get(clientId) || [];
-        
-        if (clientRequests.length >= maxRequests) {
-            return res.status(429).json({
-                error: 'Rate limit exceeded',
-                maxRequests,
-                windowMs,
-                retryAfter: Math.ceil((clientRequests[0] + windowMs - now) / 1000)
-            });
-        }
-        
-        // Add current request
-        clientRequests.push(now);
-        requests.set(clientId, clientRequests);
-        
-        next();
-    };
-};
-
-export { validateRequest };
