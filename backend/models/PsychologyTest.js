@@ -268,19 +268,19 @@ psychologyTestSchema.methods.calculateImprovementPattern = function(rounds) {
 
 // Pre-save middleware to validate test-specific data
 psychologyTestSchema.pre('save', function(next) {
-    // Ensure accuracy is calculated correctly based on results
-    if (this.testType === 'reaction_time' && this.results.attempts) {
+    // Only derive accuracy when the route has not already calculated it.
+    if (this.testType === 'reaction_time' && this.results.attempts && this.accuracy == null) {
         // Reaction time accuracy is based on consistency
         const consistency = this.results.consistency || 0.8;
         this.accuracy = Math.min(100, consistency * 100);
     }
     
-    if (this.testType === 'memory_sequence' && this.results.rounds) {
+    if (this.testType === 'memory_sequence' && this.results.rounds && this.accuracy == null) {
         const correct = this.results.rounds.filter(r => r.correct).length;
         this.accuracy = (correct / this.results.rounds.length) * 100;
     }
     
-    if (this.testType === 'color_perception' && this.results.tests) {
+    if (this.testType === 'color_perception' && this.results.tests && this.accuracy == null) {
         this.accuracy = (this.results.correctAnswers / this.results.tests.length) * 100;
     }
     

@@ -1,7 +1,9 @@
 // fullstack-psychology/backend/routes/psychology.js - Psychology Tests API Routes
 import express from 'express';
 import { 
-    validatePsychologyTest,
+    validateReactionTest,
+    validateMemoryTest,
+    validateColorTest,
     validateTestType,
     validateSessionExists,
     validateAnalyticsQuery,
@@ -14,12 +16,29 @@ import logger from '../utils/logger.js';
 
 const router = express.Router();
 
+const calculateMemoryAccuracy = (results) => {
+    if (!results?.rounds?.length) {
+        return 0;
+    }
+
+    const correctRounds = results.rounds.filter((round) => round.correct).length;
+    return Math.round((correctRounds / results.rounds.length) * 100);
+};
+
+const calculateColorAccuracy = (results) => {
+    if (!results?.tests?.length) {
+        return 0;
+    }
+
+    return Math.round((results.correctAnswers / results.tests.length) * 100);
+};
+
 // Helper function to calculate test difficulty based on results
 const calculateDynamicDifficulty = (testType, results, accuracy) => {
     let difficulty = 3; // Default medium difficulty
     
     switch (testType) {
-        case 'reaction_time':
+        case 'reaction_time': {
             const avgReaction = results.average;
             if (avgReaction < 200) difficulty = 5;
             else if (avgReaction < 250) difficulty = 4;
@@ -27,8 +46,8 @@ const calculateDynamicDifficulty = (testType, results, accuracy) => {
             else if (avgReaction < 450) difficulty = 2;
             else difficulty = 1;
             break;
-            
-        case 'memory_sequence':
+        }
+        case 'memory_sequence': {
             const maxSequence = results.maxSequence;
             if (maxSequence >= 8) difficulty = 5;
             else if (maxSequence >= 6) difficulty = 4;
@@ -36,7 +55,7 @@ const calculateDynamicDifficulty = (testType, results, accuracy) => {
             else if (maxSequence >= 3) difficulty = 2;
             else difficulty = 1;
             break;
-            
+        }
         case 'color_perception':
             if (accuracy >= 90) difficulty = 5;
             else if (accuracy >= 75) difficulty = 4;
@@ -52,6 +71,10 @@ const calculateDynamicDifficulty = (testType, results, accuracy) => {
 // Helper function to update session performance
 const updateSessionPerformance = async (sessionId, testAccuracy) => {
     try {
+        if (!Number.isFinite(testAccuracy)) {
+            return;
+        }
+
         const session = await Session.findOne({ sessionId });
         if (!session) return;
         
@@ -79,7 +102,7 @@ const updateSessionPerformance = async (sessionId, testAccuracy) => {
 };
 
 // POST /api/psychology/tests/reaction - Submit reaction time test
-router.post('/tests/reaction', validatePsychologyTest, asyncHandler(async (req, res) => {
+router.post('/tests/reaction', validateReactionTest, asyncHandler(async (req, res) => {
     const testData = req.body;
     
     // Verify session exists
@@ -141,7 +164,7 @@ router.post('/tests/reaction', validatePsychologyTest, asyncHandler(async (req, 
 }));
 
 // POST /api/psychology/tests/memory - Submit memory sequence test
-router.post('/tests/memory', validatePsychologyTest, asyncHandler(async (req, res) => {
+router.post('/tests/memory', validateMemoryTest, asyncHandler(async (req, res) => {
     const testData = req.body;
     
     // Verify session exists
@@ -156,8 +179,7 @@ router.post('/tests/memory', validatePsychologyTest, asyncHandler(async (req, re
     // Calculate completion time from rounds
     const totalTime = testData.results.rounds.reduce((sum, round) => sum + round.time, 0);
     testData.completionTime = totalTime;
-    
-    // Accuracy is already calculated in the model pre-save hook
+    testData.accuracy = calculateMemoryAccuracy(testData.results);
     
     // Calculate dynamic difficulty
     testData.difficulty = calculateDynamicDifficulty('memory_sequence', testData.results, testData.accuracy);
@@ -195,7 +217,7 @@ router.post('/tests/memory', validatePsychologyTest, asyncHandler(async (req, re
 }));
 
 // POST /api/psychology/tests/color - Submit color perception test
-router.post('/tests/color', validatePsychologyTest, asyncHandler(async (req, res) => {
+router.post('/tests/color', validateColorTest, asyncHandler(async (req, res) => {
     const testData = req.body;
     
     // Verify session exists
@@ -210,8 +232,7 @@ router.post('/tests/color', validatePsychologyTest, asyncHandler(async (req, res
     // Calculate completion time from individual tests
     const totalTime = testData.results.tests.reduce((sum, test) => sum + test.responseTime, 0);
     testData.completionTime = totalTime;
-    
-    // Accuracy is already calculated in the model pre-save hook
+    testData.accuracy = calculateColorAccuracy(testData.results);
     
     // Calculate dynamic difficulty
     testData.difficulty = calculateDynamicDifficulty('color_perception', testData.results, testData.accuracy);

@@ -1,19 +1,19 @@
 /* css/color-psychology.css - Refined Color Psychology System */
 
 :root {
-  /* Core Psychology Colors */
-  --psychology-purple: #8B5CF6;    /* Creativity, wisdom, innovation */
-  --psychology-pink: #EC4899;      /* Energy, passion, engagement */
-  --psychology-blue: #3B82F6;      /* Trust, stability, focus */
-  --psychology-orange: #F97316;    /* Attention, warmth, action */
-  --psychology-green: #10B981;     /* Growth, success, balance */
-  --psychology-red: #EF4444;       /* Alert, urgency, importance */
+  /* Seasonal Psychology Colors */
+  --psychology-purple: #8B5FBF;    /* Winter berry imagination */
+  --psychology-pink: #1F8A70;      /* Evergreen grounding */
+  --psychology-blue: #7ED7F7;      /* Winter clarity and openness */
+  --psychology-orange: #F4C95D;    /* Summer warmth and attention */
+  --psychology-green: #78D381;     /* Spring growth and optimism */
+  --psychology-red: #C6454F;       /* Holiday contrast and urgency */
   
   /* Emotional State Colors */
   --emotion-calm: var(--psychology-blue);
   --emotion-energetic: var(--psychology-pink);
   --emotion-creative: var(--psychology-purple);
-  --emotion-focused: #6366F1;
+  --emotion-focused: #7ED7F7;
   --emotion-relaxed: var(--psychology-green);
   --emotion-alert: var(--psychology-orange);
   --emotion-stressed: var(--psychology-red);
@@ -25,21 +25,21 @@
   --cognitive-optimal: var(--psychology-blue);
   
   /* Interaction State Colors */
-  --interaction-hover: rgba(236, 72, 153, 0.1);
-  --interaction-active: rgba(236, 72, 153, 0.2);
-  --interaction-focus: rgba(59, 130, 246, 0.2);
-  --interaction-success: rgba(16, 185, 129, 0.1);
-  --interaction-warning: rgba(249, 115, 22, 0.1);
-  --interaction-error: rgba(239, 68, 68, 0.1);
+  --interaction-hover: rgba(126, 215, 247, 0.1);
+  --interaction-active: rgba(126, 215, 247, 0.2);
+  --interaction-focus: rgba(92, 132, 129, 0.18);
+  --interaction-success: rgba(142, 164, 146, 0.12);
+  --interaction-warning: rgba(198, 162, 106, 0.14);
+  --interaction-error: rgba(164, 119, 112, 0.14);
   
-  /* Gradient Combinations */
-  --gradient-creative: linear-gradient(135deg, var(--psychology-purple), var(--psychology-pink));
-  --gradient-trust: linear-gradient(135deg, var(--psychology-blue), var(--psychology-purple));
-  --gradient-energy: linear-gradient(135deg, var(--psychology-pink), var(--psychology-orange));
-  --gradient-growth: linear-gradient(135deg, var(--psychology-green), var(--psychology-blue));
-  --gradient-focus: linear-gradient(135deg, var(--psychology-blue), #6366F1);
-  --gradient-warm: linear-gradient(135deg, var(--psychology-orange), var(--psychology-pink));
-  --gradient-cool: linear-gradient(135deg, var(--psychology-blue), var(--psychology-green));
+  /* Legacy gradient aliases now mapped to solid seasonal accents */
+  --gradient-creative: var(--psychology-purple);
+  --gradient-trust: var(--psychology-blue);
+  --gradient-energy: var(--psychology-red);
+  --gradient-growth: var(--psychology-green);
+  --gradient-focus: var(--psychology-blue);
+  --gradient-warm: var(--psychology-orange);
+  --gradient-cool: var(--psychology-pink);
 }
 
 /* Base Color Classes */
@@ -90,7 +90,7 @@
 .emotion-focused {
   background-color: var(--emotion-focused);
   color: white;
-  border-left: 4px solid #6366F1;
+  border-left: 4px solid var(--psychology-purple);
 }
 
 .emotion-relaxed {

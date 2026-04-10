@@ -1,11 +1,15 @@
 {
   "name": "interactive-psychology-frontend",
-  "version": "1.0.0",
-  "description": "Interactive Psychology - React Frontend with Real-time Consciousness Monitoring",
+  "version": "1.1.0",
+  "description": "Psychology-driven portfolio frontend with separate HTML, Bootstrap, and React implementations",
   "type": "module",
   "private": true,
   "scripts": {
+    "build:responsive-css": "tailwindcss -c tailwind.config.js -i ./src/styles/responsive-tailwind.css -o ./public/responsive-psychology/css/responsive.css --minify",
+    "watch:responsive-css": "tailwindcss -c tailwind.config.js -i ./src/styles/responsive-tailwind.css -o ./public/responsive-psychology/css/responsive.css --watch",
+    "predev": "npm run build:responsive-css",
     "dev": "vite --host",
+    "prebuild": "npm run build:responsive-css",
     "build": "vite build",
     "preview": "vite preview --host",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
@@ -17,17 +21,22 @@
     "lucide-react": "^0.263.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-router-dom": "^7.6.2"
+    "react-helmet-async": "^2.0.5",
+    "react-router-dom": "^7.6.2",
+    "three": "^0.179.1"
   },
   "devDependencies": {
     "@types/react": "^18.2.15",
     "@types/react-dom": "^18.2.7",
     "@vitejs/plugin-react": "^4.0.3",
+    "autoprefixer": "^10.4.21",
     "eslint": "^8.45.0",
     "eslint-plugin-react": "^7.32.2",
     "eslint-plugin-react-hooks": "^4.6.0",
     "eslint-plugin-react-refresh": "^0.4.3",
+    "postcss": "^8.5.6",
     "prettier": "^3.0.0",
+    "tailwindcss": "^3.4.17",
     "typescript": "^5.0.2",
     "vite": "^4.4.5",
     "vite-bundle-analyzer": "^0.7.0"
@@ -47,7 +56,7 @@
   "license": "MIT",
   "homepage": ".",
   "engines": {
-    "node": ">=16.0.0",
+    "node": ">=18.0.0",
     "npm": ">=8.0.0"
   },
   "browserslist": {
@@ -61,6 +70,5 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
-  },
-  "proxy": "http://localhost:3001"
+  }
 }

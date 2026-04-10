@@ -2,18 +2,19 @@
 
 /* ===== CSS CUSTOM PROPERTIES (Psychology Color System) ===== */
 
-@import url('/css/unified-navbar.css');
+@import url('../public/css/season-theme.css');
+@import url('../public/css/unified-navbar.css');
 
 :root {
   /* Psychology-driven color palette */
-  --psychology-blue: #3B82F6;      /* Focus/Concentration */
-  --psychology-purple: #8B5CF6;    /* Creativity/Innovation */
-  --psychology-green: #10B981;     /* Balance/Harmony */
-  --psychology-orange: #F97316;    /* Energy/Vitality */
-  --psychology-red: #EF4444;       /* Stress/Alert */
-  --psychology-yellow: #FBBF24;    /* Attention/Warning */
-  --psychology-cyan: #06B6D4;      /* Calm/Clarity */
-  --psychology-pink: #EC4899;      /* Engagement/Flow */
+  --psychology-blue: var(--season-evergreen);      /* Calm focus */
+  --psychology-purple: var(--season-plum);         /* Reflective structure */
+  --psychology-green: var(--season-sprout);        /* Balance/Harmony */
+  --psychology-orange: var(--season-sun);          /* Deliberate attention */
+  --psychology-red: var(--season-berry);           /* Stress/Alert */
+  --psychology-yellow: #FFD166;    /* Warm emphasis */
+  --psychology-cyan: var(--season-sky);            /* Clarity/Trust */
+  --psychology-pink: #B06CC6;      /* Soft transition tone */
 
   /* Semantic colors */
   --color-success: var(--psychology-green);
@@ -29,10 +30,10 @@
   );
 
   /* Glass morphism variables */
-  --glass-bg: rgba(255, 255, 255, 0.05);
-  --glass-bg-strong: rgba(255, 255, 255, 0.08);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-border-strong: rgba(255, 255, 255, 0.2);
+  --glass-bg: rgba(15, 29, 39, 0.78);
+  --glass-bg-strong: rgba(18, 34, 44, 0.92);
+  --glass-border: var(--season-border);
+  --glass-border-strong: rgba(181, 199, 209, 0.28);
 
   /* Typography */
   --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -80,16 +81,29 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  background:
+    radial-gradient(circle at 16% 18%, var(--season-spot-1), transparent 28%),
+    radial-gradient(circle at 82% 16%, var(--season-spot-2), transparent 24%),
+    radial-gradient(circle at 76% 86%, var(--season-spot-3), transparent 24%),
+    radial-gradient(circle at 14% 84%, var(--season-spot-4), transparent 22%),
+    linear-gradient(140deg, #07111c 0%, #102235 52%, #0b161d 100%);
+  overscroll-behavior-y: none;
 }
 
 body {
   font-family: var(--font-family);
-  background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #0F172A 100%);
+  background:
+    radial-gradient(circle at 16% 18%, var(--season-spot-1), transparent 28%),
+    radial-gradient(circle at 82% 16%, var(--season-spot-2), transparent 24%),
+    radial-gradient(circle at 76% 86%, var(--season-spot-3), transparent 24%),
+    radial-gradient(circle at 14% 84%, var(--season-spot-4), transparent 22%),
+    linear-gradient(140deg, #07111c 0%, #102235 52%, #0b161d 100%);
   background-attachment: fixed;
-  color: #F8FAFC;
+  color: #F8FBFF;
   line-height: 1.6;
   overflow-x: hidden;
   min-height: 100vh;
+  overscroll-behavior-y: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -136,13 +150,18 @@ p {
 }
 
 .psychology-page {
-  background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #0F172A 100%);
+  background:
+    radial-gradient(circle at 16% 18%, var(--season-spot-1), transparent 28%),
+    radial-gradient(circle at 82% 16%, var(--season-spot-2), transparent 24%),
+    radial-gradient(circle at 76% 86%, var(--season-spot-3), transparent 24%),
+    radial-gradient(circle at 14% 84%, var(--season-spot-4), transparent 22%),
+    linear-gradient(140deg, #07111c 0%, #102235 52%, #0b161d 100%);
   background-attachment: fixed;
   min-height: 100vh;
 }
 
 .psychology-container {
-  max-width: 1200px;
+  max-width: var(--site-shell-width);
   margin: 0 auto;
   padding: 0 var(--space-6);
   margin-top: 80px; /* Account for fixed navbar */
@@ -166,10 +185,7 @@ p {
 .hero-title {
   font-size: 3rem;
   font-weight: 800;
-  background: linear-gradient(45deg, var(--psychology-pink), var(--psychology-blue), var(--psychology-orange));
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #F8FBFF;
   margin-bottom: var(--space-4);
   line-height: 1.1;
 }
@@ -284,14 +300,14 @@ p {
 }
 
 .btn-primary {
-  background: linear-gradient(45deg, var(--psychology-purple), var(--psychology-pink));
+  background: var(--season-action);
   color: white;
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-xl);
-  background: linear-gradient(45deg, var(--psychology-pink), var(--psychology-orange));
+  background: var(--season-action-hover);
 }
 
 .btn-primary:disabled {
@@ -324,9 +340,9 @@ p {
 }
 
 .content-section {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(15, 29, 39, 0.74);
   backdrop-filter: blur(15px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(181, 219, 238, 0.16);
   border-radius: var(--radius-xl);
   padding: var(--space-8);
   margin-bottom: var(--space-6);
@@ -340,17 +356,14 @@ p {
 .section-title {
   font-size: 2rem;
   font-weight: 700;
-  background: linear-gradient(45deg, var(--psychology-pink), var(--psychology-blue));
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #F8FBFF;
   margin-bottom: var(--space-4);
 }
 
 .section-divider {
   width: 60px;
   height: 3px;
-  background: linear-gradient(90deg, var(--psychology-pink), var(--psychology-blue));
+  background: var(--season-divider);
   margin: 0 auto;
   border-radius: 2px;
 }
@@ -358,6 +371,161 @@ p {
 .section-body {
   color: #CBD5E1;
   line-height: 1.7;
+}
+
+.react-hero-panel {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.5fr) minmax(680px, 1.5fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  padding: 1.4rem 1.45rem;
+  align-items: stretch;
+}
+
+.react-shell {
+  width: 100%;
+}
+
+.react-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  justify-content: center;
+}
+
+.react-hero-copy h1 {
+  font-size: 3rem;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.hero-chip,
+.hero-mini-chip,
+.three-stage-badge,
+.overview-stack {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  border: 1px solid var(--season-border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--season-meta);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+.hero-chip,
+.three-stage-badge {
+  padding: 0.45rem 0.95rem;
+  font-weight: 600;
+}
+
+.hero-mini-chip,
+.overview-stack {
+  padding: 0.35rem 0.8rem;
+}
+
+.hero-chip-row,
+.hero-action-row,
+.react-hero-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.metric-pill {
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-lg);
+  background: rgba(10, 18, 24, 0.42);
+  border: 1px solid rgba(134, 154, 168, 0.22);
+  min-width: 140px;
+}
+
+.metric-pill-label {
+  display: block;
+  color: #b4c6d3;
+  font-size: 0.8rem;
+  margin-bottom: 0.2rem;
+}
+
+.metric-pill strong {
+  color: #f3f7f9;
+  font-size: 1.35rem;
+}
+
+.three-stage {
+  position: relative;
+  min-height: clamp(500px, 56vw, 760px);
+  border-radius: 28px;
+  overflow: hidden;
+  border: 1px solid rgba(134, 154, 168, 0.24);
+  background:
+    radial-gradient(circle at 20% 20%, var(--season-spot-1), transparent 20%),
+    radial-gradient(circle at 80% 15%, var(--season-spot-2), transparent 18%),
+    radial-gradient(circle at 72% 82%, var(--season-spot-3), transparent 22%),
+    radial-gradient(circle at 18% 84%, var(--season-spot-4), transparent 18%),
+    linear-gradient(180deg, rgba(15, 23, 32, 0.94), rgba(11, 17, 24, 0.98));
+}
+
+.three-stage-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.react-signal-grid,
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.signal-card {
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+}
+
+.signal-card h2,
+.section-heading {
+  font-size: 1.3rem;
+  margin-bottom: 0.85rem;
+}
+
+.signal-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.skill-overview-card {
+  text-decoration: none;
+  color: inherit;
+  transition: transform var(--transition-normal), border-color var(--transition-normal);
+}
+
+.skill-overview-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(244, 201, 93, 0.34);
+}
+
+.backend-status-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 1.25rem;
+  border-radius: var(--radius-xl);
+  background: rgba(10, 16, 22, 0.48);
+  border: 1px solid rgba(134, 154, 168, 0.22);
+}
+
+.backend-status-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  color: #d8e4ea;
+}
+
+.backend-status-row span {
+  color: #b4c6d3;
 }
 
 /* Responsive design for navbar and layout */
@@ -370,6 +538,21 @@ p {
   
   .hero-visual {
     justify-self: center;
+  }
+
+  .react-hero-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .three-stage {
+    min-height: 420px;
+  }
+}
+
+@media (max-width: 900px) {
+  .react-signal-grid,
+  .overview-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -403,6 +586,14 @@ p {
   .btn-secondary {
     width: 100%;
     justify-content: center;
+  }
+
+  .react-hero-panel {
+    padding: var(--space-6);
+  }
+
+  .react-hero-copy h1 {
+    font-size: 2.25rem;
   }
 }
 
@@ -443,6 +634,8 @@ p {
 .text-yellow-400 { color: var(--psychology-yellow); }
 .text-cyan-400 { color: var(--psychology-cyan); }
 .text-pink-400 { color: var(--psychology-pink); }
+.text-amber-300 { color: #e3c188; }
+.text-sage-300 { color: #b7c6bc; }
 
 /* Background colors */
 .bg-gray-900 { background-color: #111827; }
@@ -467,6 +660,7 @@ p {
 .bg-red-600 { background-color: #DC2626; }
 .bg-red-700 { background-color: #B91C1C; }
 .bg-yellow-500 { background-color: var(--psychology-yellow); }
+.bg-amber-600 { background-color: #a86d2f; }
 
 /* Layout */
 .container {
@@ -629,6 +823,9 @@ p {
 
 .overflow-hidden { overflow: hidden; }
 .overflow-auto { overflow: auto; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.list-disc { list-style-type: disc; }
+.list-inside { list-style-position: inside; }
 
 .relative { position: relative; }
 .absolute { position: absolute; }
@@ -728,6 +925,7 @@ p {
 .hover\:bg-green-700:hover { background-color: #047857; }
 .hover\:bg-orange-700:hover { background-color: #C2410C; }
 .hover\:bg-red-700:hover { background-color: #B91C1C; }
+.hover\:bg-amber-700:hover { background-color: #915a22; }
 
 .hover\:text-white:hover { color: #F8FAFC; }
 .hover\:scale-105:hover { transform: scale(1.05); }

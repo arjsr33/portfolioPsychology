@@ -1,0 +1,836 @@
+@import url('../../public/css/season-theme.css');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overscroll-behavior-y: none;
+    background:
+      radial-gradient(circle at 16% 18%, var(--season-spot-1), transparent 28%),
+      radial-gradient(circle at 84% 16%, var(--season-spot-2), transparent 24%),
+      radial-gradient(circle at 78% 84%, var(--season-spot-3), transparent 24%),
+      radial-gradient(circle at 14% 84%, var(--season-spot-4), transparent 22%),
+      linear-gradient(180deg, #07111c, #102235 48%, #0b161d);
+  }
+
+  body {
+    @apply min-h-screen overflow-x-hidden font-sans text-slate-100 antialiased;
+    background:
+      radial-gradient(circle at 16% 18%, var(--season-spot-1), transparent 28%),
+      radial-gradient(circle at 84% 16%, var(--season-spot-2), transparent 24%),
+      radial-gradient(circle at 78% 84%, var(--season-spot-3), transparent 24%),
+      radial-gradient(circle at 14% 84%, var(--season-spot-4), transparent 22%),
+      linear-gradient(180deg, #07111c, #102235 48%, #0b161d);
+    overscroll-behavior-y: none;
+  }
+}
+
+@layer components {
+  .responsive-mind-page {
+    background:
+      radial-gradient(circle at 16% 18%, var(--season-spot-1), transparent 28%),
+      radial-gradient(circle at 84% 16%, var(--season-spot-2), transparent 24%),
+      radial-gradient(circle at 78% 84%, var(--season-spot-3), transparent 24%),
+      radial-gradient(circle at 14% 84%, var(--season-spot-4), transparent 22%),
+      linear-gradient(180deg, #07111c, #102235 48%, #0b161d);
+  }
+
+  .rm-kicker {
+    @apply mb-4 inline-flex items-center gap-2 rounded-full border border-slate-600/60 bg-slate-900/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-slate-300 backdrop-blur;
+  }
+
+  .psychology-hero {
+    grid-template-columns: minmax(280px, 0.5fr) minmax(680px, 1.5fr);
+    gap: 1.45rem;
+    align-items: stretch;
+  }
+
+  .hero-visual {
+    width: 100%;
+    max-width: none;
+    display: flex;
+    justify-self: stretch;
+    align-self: stretch;
+  }
+
+  .hero-stage-shell {
+    position: relative;
+    width: 100%;
+    height: clamp(500px, 56vw, 760px);
+    overflow: hidden;
+    border-radius: 28px;
+    border: 1px solid rgba(146, 168, 179, 0.24);
+    background:
+      radial-gradient(circle at 18% 18%, var(--season-spot-1), transparent 18%),
+      radial-gradient(circle at 82% 16%, var(--season-spot-2), transparent 18%),
+      radial-gradient(circle at 72% 82%, var(--season-spot-3), transparent 20%),
+      radial-gradient(circle at 20% 82%, var(--season-spot-4), transparent 18%),
+      linear-gradient(180deg, rgba(15, 23, 32, 0.96), rgba(11, 17, 24, 0.98));
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.24);
+  }
+
+  #framework-stage-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-stage-caption {
+    @apply absolute inset-x-4 bottom-4 rounded-3xl border border-slate-600/40 bg-slate-950/75 p-4 backdrop-blur-lg;
+  }
+
+  .hero-stage-caption strong {
+    @apply mb-1 block text-sm font-semibold text-slate-100;
+  }
+
+  .hero-stage-caption span {
+    @apply text-sm leading-6 text-slate-400;
+  }
+
+  .metric-card,
+  .control-panel,
+  .result-item,
+  .behavior-metric,
+  .accordion-item,
+  .skill-category,
+  .concept-pill,
+  .results-panel,
+  .insight-card,
+  .tab-content-enhanced {
+    border: 1px solid rgba(146, 168, 179, 0.18);
+    background: rgba(20, 30, 39, 0.72);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(18px);
+  }
+
+  .metric-card {
+    @apply relative overflow-hidden rounded-[24px] p-6 text-center transition duration-300 ease-out;
+  }
+
+  .metric-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(146, 168, 179, 0.34);
+  }
+
+  .metric-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--season-divider);
+  }
+
+  .metric-number {
+    @apply mb-2 block text-3xl font-extrabold;
+    color: var(--season-accent);
+  }
+
+  .metric-label {
+    @apply text-sm font-medium text-slate-400;
+  }
+
+  .section-intro {
+    @apply mb-6 max-w-3xl text-base leading-7 text-slate-300;
+  }
+
+  .grid-demo,
+  .controls-grid,
+  .behavior-metrics,
+  .skills-showcase,
+  .simulation-results {
+    @apply grid gap-6;
+  }
+
+  .grid-demo {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    @apply rounded-[24px] border border-slate-700/70 bg-slate-950/50 p-6;
+  }
+
+  .grid-item {
+    @apply relative overflow-hidden rounded-2xl px-5 py-6 text-center text-base font-semibold transition duration-300 ease-out;
+    color: var(--season-card-ink);
+    border: 1px solid rgba(146, 168, 179, 0.22);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+  }
+
+  .grid-item:nth-child(4n + 1) {
+    background: var(--season-card-winter);
+  }
+
+  .grid-item:nth-child(4n + 2) {
+    background: var(--season-card-spring);
+  }
+
+  .grid-item:nth-child(4n + 3) {
+    background: var(--season-card-summer);
+  }
+
+  .grid-item:nth-child(4n + 4) {
+    background: var(--season-card-holiday);
+    color: var(--season-card-light);
+  }
+
+  .grid-item::before {
+    display: none;
+  }
+
+  .grid-item:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.24);
+  }
+
+  .reorganize-btn,
+  .btn-primary,
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold tracking-[0.01em] transition duration-300 ease-out;
+  }
+
+  .btn-primary,
+  .reorganize-btn {
+    @apply border border-transparent text-white;
+    background: var(--season-action);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24);
+  }
+
+  .btn-primary:hover,
+  .reorganize-btn:hover {
+    background: var(--season-action-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+  }
+
+  .btn-secondary {
+    @apply border border-slate-600/70 bg-slate-950/60 text-slate-100;
+  }
+
+  .btn-secondary:hover {
+    transform: translateY(-2px);
+    border-color: rgba(146, 168, 179, 0.34);
+    background: rgba(27, 39, 50, 0.88);
+  }
+
+  .control-panel,
+  .results-panel,
+  .behavior-metric,
+  .tab-content-enhanced,
+  .insight-card {
+    @apply rounded-[28px] p-6;
+  }
+
+  .control-panel h4,
+  .demo-title,
+  .simulation-results h4,
+  .insight-title,
+  .tab-content-enhanced h5,
+  .skills-showcase h6,
+  .psychology-concepts h6 {
+    @apply mb-4 text-xl font-semibold text-slate-100;
+  }
+
+  .controls-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+
+  .control-group {
+    @apply mb-5;
+  }
+
+  .form-label {
+    @apply mb-2 block text-sm font-semibold uppercase tracking-[0.16em] text-slate-400;
+  }
+
+  .form-range {
+    width: 100%;
+    height: 8px;
+    appearance: none;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    cursor: pointer;
+  }
+
+  .form-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    border: 2px solid #f8fbff;
+    background: #0f1720;
+    box-shadow: 0 0 0 6px rgba(126, 215, 247, 0.2);
+  }
+
+  .form-range::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    border: 2px solid #f8fbff;
+    background: #0f1720;
+    box-shadow: 0 0 0 6px rgba(126, 215, 247, 0.2);
+  }
+
+  .progress-enhanced {
+    @apply relative mb-2 h-3 overflow-hidden rounded-full bg-slate-950/70;
+  }
+
+  .progress-enhanced::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+    animation: mind-shimmer 2s ease-in-out infinite;
+  }
+
+  .progress-bar-focus,
+  .progress-bar-creativity,
+  .progress-bar-stress,
+  .progress-bar-primary,
+  .progress-bar-success,
+  .progress-bar-info,
+  .progress-bar-warning {
+    @apply relative h-full rounded-full transition-all duration-500 ease-out;
+  }
+
+  .progress-bar-focus,
+  .progress-bar-primary,
+  .progress-bar-info {
+    background: var(--season-card-winter);
+  }
+
+  .progress-bar-creativity {
+    background: var(--season-card-spring);
+  }
+
+  .progress-bar-stress,
+  .progress-bar-warning {
+    background: var(--season-card-holiday);
+  }
+
+  .progress-bar-success {
+    background: var(--season-card-summer);
+  }
+
+  .mental-state-display,
+  .profile-summary {
+    @apply mt-4 text-center;
+  }
+
+  .badge-enhanced {
+    @apply inline-flex items-center rounded-full border px-4 py-2 text-sm font-semibold text-white;
+    border-color: rgba(146, 168, 179, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .badge-neutral {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .badge-success {
+    background: var(--season-card-spring);
+    color: var(--season-card-ink);
+  }
+
+  .badge-info {
+    background: var(--season-card-winter);
+    color: var(--season-card-ink);
+  }
+
+  .badge-warning {
+    background: var(--season-card-summer);
+    color: var(--season-card-ink);
+  }
+
+  .badge-secondary {
+    background: var(--season-plum);
+  }
+
+  .badge-danger {
+    background: var(--season-card-holiday);
+  }
+
+  .psychology-monitor {
+    @apply relative mb-4 h-[200px] overflow-hidden rounded-[24px] border border-slate-700/70 bg-slate-950/60 p-6;
+  }
+
+  .brainwave {
+    position: absolute;
+    left: 1.5rem;
+    right: 1.5rem;
+    height: 3px;
+    border-radius: 999px;
+    animation: mind-wave 3s ease-in-out infinite;
+    box-shadow: 0 0 12px currentColor;
+  }
+
+  .brainwave.alpha {
+    top: 22%;
+    background: #7ed7f7;
+    animation-delay: 0s;
+  }
+
+  .brainwave.beta {
+    top: 42%;
+    background: #78d381;
+    animation-delay: 0.45s;
+  }
+
+  .brainwave.theta {
+    top: 62%;
+    background: #8b5fbf;
+    animation-delay: 0.9s;
+  }
+
+  .brainwave.gamma {
+    top: 82%;
+    background: #f4c95d;
+    animation-delay: 1.35s;
+  }
+
+  .activity-list {
+    @apply flex flex-col gap-3;
+  }
+
+  .activity-item {
+    @apply flex items-center justify-between rounded-2xl border border-slate-700/60 bg-slate-900/60 px-4 py-3 transition duration-300 ease-out;
+  }
+
+  .activity-item:hover {
+    transform: translateX(4px);
+    background: rgba(27, 39, 50, 0.9);
+  }
+
+  .activity-type {
+    @apply text-sm font-semibold uppercase tracking-[0.14em] text-slate-400;
+  }
+
+  .activity-value {
+    @apply font-mono text-sm font-medium text-amber-300;
+  }
+
+  .tab-system {
+    @apply mt-8;
+  }
+
+  .rm-tab-list {
+    @apply mb-4 flex flex-wrap gap-3;
+  }
+
+  .rm-tab-trigger {
+    @apply inline-flex items-center gap-2 rounded-full border border-slate-700/70 bg-slate-900/60 px-5 py-3 text-sm font-semibold text-slate-300 transition duration-300 ease-out;
+  }
+
+  .rm-tab-trigger:hover {
+    transform: translateY(-1px);
+    border-color: rgba(146, 168, 179, 0.34);
+    color: #f8fafc;
+    background: rgba(27, 39, 50, 0.86);
+  }
+
+  .rm-tab-trigger.is-active {
+    color: #f8fafc;
+    border-color: rgba(146, 168, 179, 0.34);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.18);
+  }
+
+  .rm-tab-panel {
+    display: none;
+  }
+
+  .rm-tab-panel.is-active {
+    display: block;
+  }
+
+  .color-palette {
+    @apply grid gap-4 sm:grid-cols-2 xl:grid-cols-5;
+  }
+
+  .color-swatch-card {
+    @apply flex items-center gap-4 rounded-3xl border border-slate-700/70 bg-slate-950/50 p-4 text-left transition duration-300 ease-out;
+  }
+
+  .color-swatch-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(146, 168, 179, 0.34);
+  }
+
+  .color-swatch {
+    @apply block h-14 w-14 shrink-0 rounded-full border-2 border-white/90 shadow-lg transition duration-300 ease-out;
+  }
+
+  .color-swatch.primary {
+    background: var(--season-card-winter);
+  }
+
+  .color-swatch.secondary {
+    background: var(--season-card-spring);
+  }
+
+  .color-swatch.accent {
+    background: var(--season-card-summer);
+  }
+
+  .color-swatch.success {
+    background: var(--season-card-autumn);
+  }
+
+  .color-swatch.creative {
+    background: var(--season-card-holiday);
+  }
+
+  .color-swatch-copy strong {
+    @apply block text-sm font-semibold text-slate-100;
+  }
+
+  .color-swatch-copy span {
+    @apply mt-1 block text-sm leading-6 text-slate-400;
+  }
+
+  .accordion-group {
+    @apply flex flex-col gap-4;
+  }
+
+  .accordion-item {
+    @apply overflow-hidden rounded-[24px];
+  }
+
+  .accordion-trigger {
+    @apply flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-base font-semibold text-slate-100 transition duration-300 ease-out;
+    background: rgba(27, 39, 50, 0.76);
+  }
+
+  .accordion-trigger:hover,
+  .accordion-trigger[aria-expanded='true'] {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .accordion-trigger svg,
+  .accordion-trigger .accordion-chevron {
+    @apply h-5 w-5 shrink-0 text-slate-300 transition duration-300 ease-out;
+  }
+
+  .accordion-trigger[aria-expanded='true'] .accordion-chevron {
+    transform: rotate(180deg);
+  }
+
+  .accordion-panel {
+    @apply border-t border-slate-700/70 bg-slate-950/50 px-5 py-4 text-sm leading-7 text-slate-300;
+  }
+
+  .behavior-metrics {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+
+  .behavior-metric h6,
+  .result-item h6,
+  .profile-summary h6 {
+    @apply mb-2 text-sm font-semibold uppercase tracking-[0.16em] text-slate-400;
+  }
+
+  .behavior-metric small,
+  .result-display {
+    @apply text-sm text-slate-400;
+  }
+
+  .simulation-container {
+    @apply grid gap-6;
+  }
+
+  .simulation-controls {
+    @apply flex flex-wrap justify-center gap-4;
+  }
+
+  .simulation-results {
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  }
+
+  .simulation-area {
+    @apply relative flex min-h-[360px] items-center justify-center overflow-hidden rounded-[28px] border-2 border-dashed border-slate-600/70 bg-slate-950/50 p-8 transition duration-300 ease-out;
+  }
+
+  .simulation-area.active {
+    border-style: solid;
+    border-color: rgba(139, 167, 184, 0.44);
+    background: radial-gradient(circle at top, rgba(126, 215, 247, 0.13), transparent 35%), rgba(15, 23, 32, 0.72);
+  }
+
+  .result-display {
+    @apply mb-2 flex items-center justify-between;
+  }
+
+  .rm-test-view {
+    @apply flex w-full max-w-[520px] flex-col items-center gap-4 text-center;
+  }
+
+  .rm-test-title {
+    @apply text-2xl font-semibold text-slate-100;
+  }
+
+  .rm-test-copy {
+    @apply max-w-md text-base leading-7 text-slate-300;
+  }
+
+  .rm-step-note {
+    @apply text-sm font-medium tracking-[0.01em] text-slate-400;
+  }
+
+  .rm-spinner {
+    @apply h-10 w-10 animate-spin rounded-full border-2 border-slate-700 border-t-slate-200;
+  }
+
+  .rm-icon-circle {
+    @apply flex h-16 w-16 items-center justify-center rounded-full border border-slate-700/70 bg-slate-900/70 text-xl text-slate-200;
+  }
+
+  .rm-sim-target {
+    @apply mx-auto h-28 w-28 cursor-pointer rounded-full border-4 border-white/90 transition duration-200 ease-out;
+    background: var(--season-card-winter);
+    box-shadow: 0 0 34px rgba(126, 215, 247, 0.3);
+  }
+
+  .rm-primary-action {
+    @apply inline-flex items-center justify-center rounded-full border border-transparent px-5 py-3 text-sm font-semibold text-white transition duration-300 ease-out;
+    background: var(--season-action);
+  }
+
+  .rm-primary-action:hover {
+    background: var(--season-action-hover);
+    transform: translateY(-1px);
+  }
+
+  .rm-stat-grid {
+    @apply mt-4 grid w-full gap-3 sm:grid-cols-3;
+  }
+
+  .rm-stat-grid-two {
+    @apply mt-4 grid w-full gap-3 sm:grid-cols-2;
+  }
+
+  .rm-stat-card {
+    @apply rounded-2xl border border-slate-700/70 bg-slate-900/70 p-4;
+  }
+
+  .rm-stat-label {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-slate-400;
+  }
+
+  .rm-stat-value {
+    @apply mt-1 text-lg font-semibold text-slate-100;
+  }
+
+  .rm-stat-value-info {
+    color: #7ed7f7;
+  }
+
+  .rm-stat-value-success {
+    color: #78d381;
+  }
+
+  .rm-stat-value-warning {
+    color: #f4c95d;
+  }
+
+  .rm-memory-grid {
+    @apply mx-auto mt-5 grid w-[240px] grid-cols-3 gap-4;
+  }
+
+  .rm-memory-cell {
+    @apply flex h-[70px] w-[70px] items-center justify-center rounded-2xl border-2 border-slate-600 bg-slate-800 text-base font-bold text-slate-500 transition duration-300 ease-out;
+  }
+
+  .rm-mini-progress {
+    @apply mt-3 h-2 overflow-hidden rounded-full bg-slate-900/80;
+  }
+
+  .rm-mini-progress-bar {
+    @apply h-full rounded-full;
+    background: var(--season-divider);
+  }
+
+  .rm-color-choice-grid {
+    @apply mt-8 flex flex-wrap justify-center gap-6;
+  }
+
+  .rm-color-choice {
+    @apply h-[120px] w-[120px] cursor-pointer rounded-[20px] border-4 border-white/90 shadow-xl transition duration-200 ease-out;
+  }
+
+  .rm-empty-state {
+    @apply flex flex-col items-center gap-4 text-center;
+  }
+
+  .rm-empty-state h5 {
+    @apply text-xl font-semibold text-slate-100;
+  }
+
+  .rm-empty-state p {
+    @apply max-w-md text-base leading-7 text-slate-400;
+  }
+
+  .rm-modal {
+    @apply fixed inset-0 z-50 hidden items-center justify-center px-4 py-8;
+  }
+
+  .rm-modal.is-open {
+    @apply flex;
+  }
+
+  .rm-modal-backdrop {
+    @apply absolute inset-0 bg-slate-950/80 backdrop-blur-sm;
+  }
+
+  .rm-modal-dialog {
+    @apply relative z-10 w-full max-w-3xl overflow-hidden rounded-[32px] border border-slate-700/70 bg-slate-900/90 shadow-2xl;
+    animation: mind-modal-in 260ms ease-out;
+  }
+
+  .rm-modal-header,
+  .rm-modal-footer {
+    @apply flex items-center justify-between gap-4 border-slate-700/70 px-6 py-5;
+    background: rgba(27, 39, 50, 0.9);
+  }
+
+  .rm-modal-header {
+    @apply border-b;
+  }
+
+  .rm-modal-footer {
+    @apply border-t;
+  }
+
+  .rm-modal-body {
+    @apply px-6 py-6 text-slate-300;
+  }
+
+  .rm-modal-close {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-600/70 bg-slate-950/70 text-slate-300 transition duration-300 ease-out;
+  }
+
+  .rm-modal-close:hover {
+    @apply text-white;
+    border-color: rgba(146, 168, 179, 0.34);
+  }
+
+  .skill-list {
+    @apply space-y-3 text-sm leading-7 text-slate-300;
+    list-style: none;
+  }
+
+  .skill-list li {
+    @apply flex items-start gap-3;
+  }
+
+  .concept-badges {
+    @apply flex flex-wrap gap-3;
+  }
+
+  .concept-pill {
+    @apply rounded-full px-4 py-2 text-sm font-semibold text-white;
+  }
+
+  .concept-pill.teal {
+    background: var(--season-card-winter);
+    color: var(--season-card-ink);
+  }
+
+  .concept-pill.sage {
+    background: var(--season-card-spring);
+    color: var(--season-card-ink);
+  }
+
+  .concept-pill.slate {
+    background: var(--season-card-autumn);
+  }
+
+  .concept-pill.amber {
+    background: var(--season-card-summer);
+    color: var(--season-card-ink);
+  }
+
+  .concept-pill.plum {
+    background: var(--season-card-holiday);
+  }
+
+  .toast-container {
+    @apply pointer-events-none fixed right-4 top-24 z-[60] flex max-w-sm flex-col gap-3;
+  }
+
+  .rm-toast {
+    @apply pointer-events-auto flex items-start gap-3 rounded-2xl border px-4 py-3 text-sm text-white shadow-xl;
+    animation: mind-toast-in 260ms ease-out;
+    backdrop-filter: blur(18px);
+  }
+
+  .rm-toast--info {
+    border-color: rgba(139, 167, 184, 0.3);
+    background: rgba(36, 51, 64, 0.94);
+  }
+
+  .rm-toast--success {
+    border-color: rgba(131, 153, 137, 0.36);
+    background: rgba(32, 54, 49, 0.94);
+  }
+
+  .rm-toast--warning {
+    border-color: rgba(244, 201, 93, 0.36);
+    background: rgba(73, 49, 26, 0.94);
+  }
+
+  .rm-toast--danger {
+    border-color: rgba(198, 69, 79, 0.34);
+    background: rgba(73, 37, 35, 0.94);
+  }
+
+  .rm-toast-close {
+    @apply ml-auto inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-black/10 text-slate-200 transition duration-300 ease-out;
+  }
+
+  .rm-toast-close:hover {
+    @apply text-white;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  @media (max-width: 1024px) {
+    .simulation-results {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .psychology-hero {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-visual {
+      width: 100%;
+      max-width: none;
+      justify-self: stretch;
+    }
+
+    .hero-stage-shell {
+      width: 100%;
+      max-width: none;
+      height: min(74vw, 560px);
+      margin: 0 auto;
+    }
+
+    .color-palette {
+      @apply grid-cols-1;
+    }
+
+    .simulation-controls {
+      @apply flex-col items-stretch;
+    }
+
+    .rm-tab-list {
+      @apply flex-col;
+    }
+
+    .rm-tab-trigger {
+      @apply justify-center;
+    }
+  }
+}
+

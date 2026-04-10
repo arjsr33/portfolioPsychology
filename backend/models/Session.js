@@ -233,7 +233,6 @@ sessionSchema.pre('deleteOne', { document: true, query: false }, async function(
         // Remove related consciousness and test data
         await mongoose.model('Consciousness').deleteMany({ sessionId: this.sessionId });
         await mongoose.model('PsychologyTest').deleteMany({ sessionId: this.sessionId });
-        await mongoose.model('BrainwaveData').deleteMany({ sessionId: this.sessionId });
         next();
     } catch (error) {
         next(error);

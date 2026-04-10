@@ -1,27 +1,29 @@
+@import url('./season-theme.css');
+
 /* css/main.css - Refined Visual Psychology Implementation */
 
 :root {
   /* Psychology-driven color palette */
-  --primary-purple: #8B5CF6;
-  --secondary-pink: #EC4899;
-  --accent-blue: #3B82F6;
-  --warm-orange: #F97316;
-  --success-green: #10B981;
-  --neutral-gray: #6B7280;
-  --dark-slate: #1E293B;
-  --light-slate: #334155;
+  --primary-purple: var(--season-plum);
+  --secondary-pink: var(--season-evergreen);
+  --accent-blue: var(--season-sky);
+  --warm-orange: var(--season-sun);
+  --success-green: var(--season-sprout);
+  --neutral-gray: #A6BED2;
+  --dark-slate: var(--season-bg-secondary);
+  --light-slate: var(--season-bg-tertiary);
   
   /* Refined background system */
-  --bg-primary: #0F172A;
-  --bg-secondary: #1E293B;
-  --bg-tertiary: #334155;
-  --bg-surface: rgba(255, 255, 255, 0.05);
-  --bg-surface-hover: rgba(255, 255, 255, 0.08);
+  --bg-primary: var(--season-bg-primary);
+  --bg-secondary: var(--season-bg-secondary);
+  --bg-tertiary: var(--season-bg-tertiary);
+  --bg-surface: var(--season-surface);
+  --bg-surface-hover: var(--season-surface-strong);
   
   /* Glass morphism effects */
-  --glass-light: rgba(255, 255, 255, 0.1);
-  --glass-medium: rgba(255, 255, 255, 0.15);
-  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-light: rgba(126, 215, 247, 0.08);
+  --glass-medium: rgba(126, 215, 247, 0.14);
+  --glass-border: var(--season-border);
   
   /* Typography scale */
   --font-xs: 0.75rem;
@@ -61,10 +63,10 @@
   --shadow-xl: 0 16px 64px rgba(0, 0, 0, 0.25);
   
   /* Text colors */
-  --text-primary: #F8FAFC;
-  --text-secondary: #CBD5E1;
-  --text-muted: #94A3B8;
-  --text-inverse: #1E293B;
+  --text-primary: #F8FBFF;
+  --text-secondary: #E6F0F7;
+  --text-muted: #B4C6D3;
+  --text-inverse: #102235;
 }
 
 /* Reset and base styles */
@@ -76,26 +78,44 @@
 
 html {
   scroll-behavior: smooth;
+  background:
+    radial-gradient(circle at 16% 18%, var(--season-spot-1), transparent 28%),
+    radial-gradient(circle at 82% 16%, var(--season-spot-2), transparent 24%),
+    radial-gradient(circle at 76% 86%, var(--season-spot-3), transparent 24%),
+    radial-gradient(circle at 14% 84%, var(--season-spot-4), transparent 22%),
+    linear-gradient(140deg, var(--bg-primary) 0%, var(--bg-secondary) 52%, #0b161d 100%);
+  overscroll-behavior-y: none;
 }
 
 body {
-  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--bg-primary);
+  font-family: 'Manrope', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  background:
+    radial-gradient(circle at 16% 18%, var(--season-spot-1), transparent 28%),
+    radial-gradient(circle at 82% 16%, var(--season-spot-2), transparent 24%),
+    radial-gradient(circle at 76% 86%, var(--season-spot-3), transparent 24%),
+    radial-gradient(circle at 14% 84%, var(--season-spot-4), transparent 22%),
+    linear-gradient(140deg, var(--bg-primary) 0%, var(--bg-secondary) 52%, #0b161d 100%);
   color: var(--text-primary);
   line-height: 1.6;
   overflow-x: hidden;
   min-height: 100vh;
+  overscroll-behavior-y: none;
 }
 
 /* Psychology page specific styling */
 .psychology-page {
-  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 50%, var(--bg-primary) 100%);
+  background:
+    radial-gradient(circle at 16% 18%, var(--season-spot-1), transparent 28%),
+    radial-gradient(circle at 82% 16%, var(--season-spot-2), transparent 24%),
+    radial-gradient(circle at 76% 86%, var(--season-spot-3), transparent 24%),
+    radial-gradient(circle at 14% 84%, var(--season-spot-4), transparent 22%),
+    linear-gradient(140deg, var(--bg-primary) 0%, var(--bg-secondary) 52%, #0b161d 100%);
   background-attachment: fixed;
 }
 
 /* Main container */
 .psychology-container {
-  max-width: 1200px;
+  max-width: var(--site-shell-width);
   margin: 0 auto;
   padding: 0 var(--space-lg);
   margin-top: 80px;
@@ -116,13 +136,23 @@ body {
   max-width: 600px;
 }
 
+.micro-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.82rem;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--season-meta);
+  font-size: var(--font-sm);
+  font-weight: 600;
+}
+
 .hero-title {
   font-size: var(--font-5xl);
   font-weight: 800;
-  background: linear-gradient(45deg, var(--secondary-pink), var(--accent-blue), var(--warm-orange));
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--text-primary);
   margin-bottom: var(--space-md);
   line-height: 1.1;
 }
@@ -160,7 +190,7 @@ body {
 }
 
 .btn-primary {
-  background: linear-gradient(45deg, var(--primary-purple), var(--secondary-pink));
+  background: var(--season-action);
   color: white;
   box-shadow: var(--shadow-md);
 }
@@ -170,6 +200,7 @@ body {
   box-shadow: var(--shadow-lg);
   color: white;
   text-decoration: none;
+  background: var(--season-action-hover);
 }
 
 .btn-secondary {
@@ -328,7 +359,7 @@ body {
 .section-divider {
   width: 60px;
   height: 4px;
-  background: linear-gradient(90deg, var(--secondary-pink), var(--accent-blue));
+  background: var(--season-divider);
   border-radius: 2px;
 }
 
@@ -488,18 +519,18 @@ body {
 }
 
 .floating-motion {
-  background: linear-gradient(45deg, var(--primary-purple), var(--warm-orange));
+  background: var(--season-card-summer);
   animation: float 4s ease-in-out infinite;
 }
 
 .morphing-motion {
-  background: linear-gradient(45deg, var(--accent-blue), var(--secondary-pink));
+  background: var(--season-card-spring);
   animation: morph 5s ease-in-out infinite;
   border-radius: 0;
 }
 
 .pulsing-motion {
-  background: radial-gradient(circle, var(--warm-orange), var(--primary-purple));
+  background: var(--season-card-holiday);
   animation: pulse 2s ease-in-out infinite;
 }
 
@@ -675,10 +706,7 @@ body {
 .skills-title {
   font-size: var(--font-3xl);
   font-weight: 700;
-  background: linear-gradient(45deg, var(--secondary-pink), var(--accent-blue));
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--season-accent);
   margin-bottom: var(--space-md);
 }
 
@@ -814,7 +842,7 @@ body {
 }
 
 .footer-container {
-  max-width: 1200px;
+  max-width: var(--site-shell-width);
   margin: 0 auto;
   padding: var(--space-3xl) var(--space-lg) var(--space-lg);
 }
@@ -850,8 +878,9 @@ body {
 }
 
 .tech-highlight {
-  background: linear-gradient(45deg, var(--primary-purple), var(--secondary-pink));
-  color: white;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--season-meta);
+  border: 1px solid var(--glass-border);
   padding: var(--space-xs) var(--space-sm);
   border-radius: var(--radius-sm);
   font-size: var(--font-xs);

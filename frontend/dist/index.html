@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arjun Sreedharan | Psychology-Driven Portfolio</title>
+    <meta
+        name="description"
+        content="A psychology-driven developer portfolio that moves through a stylized brain interior, then branches into separate HTML, Tailwind, React, and Node plus MongoDB implementations."
+    >
+    <meta property="og:title" content="Arjun Sreedharan | Psychology-Driven Portfolio">
+    <meta
+        property="og:description"
+        content="Navigate a stylized brain interior with neural corridors, memory chambers, and sculptural hotspots that lead into separate skill demonstrations."
+    >
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://arjunsreedharan.com/">
+    <meta name="theme-color" content="#102235">
+    <link rel="canonical" href="https://arjunsreedharan.com/">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="stylesheet" href="/css/season-theme.css">
+    <link rel="stylesheet" href="/css/unified-navbar.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="/js/season-theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        rel="stylesheet"
+    >
+    <style>
+        :root {
+            --ink: var(--season-bg-primary);
+            --ink-2: var(--season-bg-secondary);
+            --panel: var(--season-surface);
+            --panel-strong: var(--season-surface-strong);
+            --border: var(--season-border);
+            --text: #f8fbff;
+            --muted: #b4c6d3;
+            --plum: var(--season-plum);
+            --teal: var(--season-evergreen);
+            --sage: var(--season-sprout);
+            --amber: var(--season-sun);
+            --rose: var(--season-berry);
+            --mist: var(--season-sky);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background:
+                radial-gradient(circle at 16% 18%, var(--season-spot-1), transparent 28%),
+                radial-gradient(circle at 84% 16%, var(--season-spot-2), transparent 24%),
+                radial-gradient(circle at 78% 84%, var(--season-spot-3), transparent 24%),
+                radial-gradient(circle at 14% 84%, var(--season-spot-4), transparent 22%),
+                linear-gradient(135deg, #07111c 0%, #102235 48%, #0b161d 100%);
+            overscroll-behavior-y: none;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 16% 18%, var(--season-spot-1), transparent 28%),
+                radial-gradient(circle at 84% 16%, var(--season-spot-2), transparent 24%),
+                radial-gradient(circle at 78% 84%, var(--season-spot-3), transparent 24%),
+                radial-gradient(circle at 14% 84%, var(--season-spot-4), transparent 22%),
+                linear-gradient(135deg, #07111c 0%, #102235 48%, #0b161d 100%);
+            min-height: 100vh;
+            overscroll-behavior-y: none;
+        }
+
+        main {
+            max-width: var(--site-shell-width);
+            margin: 0 auto;
+            padding: 2.1rem 1.25rem 4rem;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(280px, 0.5fr) minmax(680px, 1.5fr);
+            gap: 1.45rem;
+            align-items: stretch;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-copy,
+        .hero-stage-shell,
+        .insight-card,
+        .layer-card,
+        .narrative-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            -webkit-backdrop-filter: blur(18px);
+                    backdrop-filter: blur(18px);
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.22);
+        }
+
+        .hero-copy {
+            padding: 1.4rem 1.45rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+
+        .eyebrow,
+        .micro-chip {
+            width: fit-content;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.42rem 0.82rem;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--season-meta);
+        }
+
+        .hero-copy h1 {
+            font-size: clamp(1.85rem, 2.95vw, 3.15rem);
+            line-height: 0.95;
+            letter-spacing: -0.05em;
+            max-width: 11.5ch;
+        }
+
+        .hero-copy h1 span {
+            display: block;
+            color: var(--season-accent);
+        }
+
+        .hero-copy p {
+            font-size: 0.94rem;
+            line-height: 1.72;
+            color: var(--muted);
+            max-width: 47ch;
+        }
+
+        .hero-chip-row,
+        .hero-actions,
+        .stage-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+        }
+
+        .hero-actions a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 0.88rem 1.08rem;
+            border-radius: 16px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 700;
+            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+        }
+
+        .hero-actions a:hover {
+            transform: translateY(-3px);
+        }
+
+        .hero-actions .primary-link {
+            color: white;
+            background: var(--season-action);
+            border: 1px solid transparent;
+        }
+
+        .hero-actions .primary-link:hover {
+            background: var(--season-action-hover);
+        }
+
+        .hero-actions .secondary-link {
+            color: var(--text);
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .hero-stage-shell {
+            padding: 0.95rem;
+            display: flex;
+        }
+
+        .hero-stage {
+            position: relative;
+            min-height: 760px;
+            width: 100%;
+            border-radius: 24px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 18% 14%, var(--season-spot-1), transparent 18%),
+                radial-gradient(circle at 80% 12%, var(--season-spot-2), transparent 18%),
+                radial-gradient(circle at 74% 82%, var(--season-spot-3), transparent 22%),
+                radial-gradient(circle at 16% 84%, var(--season-spot-4), transparent 18%),
+                linear-gradient(180deg, rgba(10, 16, 22, 0.98), rgba(7, 11, 16, 0.98));
+            border: 1px solid rgba(146, 168, 179, 0.2);
+        }
+
+        #home-stage-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .stage-overlay {
+            position: absolute;
+            left: 1.05rem;
+            right: 1.05rem;
+            bottom: 1.05rem;
+            padding: 1.05rem 1.1rem;
+            border-radius: 20px;
+            background: linear-gradient(180deg, rgba(12, 18, 24, 0.16), rgba(12, 18, 24, 0.82));
+            border: 1px solid rgba(146, 168, 179, 0.2);
+            -webkit-backdrop-filter: blur(14px);
+                    backdrop-filter: blur(14px);
+        }
+
+        .stage-overlay p {
+            color: var(--muted);
+            margin-top: 0.35rem;
+            line-height: 1.65;
+        }
+
+        .stage-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .stage-meta span {
+            color: var(--mist);
+            font-size: 0.88rem;
+        }
+
+        .stage-detail {
+            margin-top: 0.55rem;
+            display: inline-flex;
+            padding: 0.42rem 0.8rem;
+            border-radius: 999px;
+            border: 1px solid rgba(146, 168, 179, 0.22);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--season-meta);
+            font-size: 0.78rem;
+        }
+
+        .brain-region-bubble {
+            position: absolute;
+            left: 0;
+            top: 0;
+            transform: translate(-50%, -50%);
+            min-width: 180px;
+            max-width: 240px;
+            padding: 0.78rem 0.92rem;
+            border-radius: 18px;
+            border: 1px solid rgba(146, 168, 179, 0.26);
+            background: rgba(8, 14, 20, 0.88);
+            -webkit-backdrop-filter: blur(16px);
+                    backdrop-filter: blur(16px);
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+            color: var(--text);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.22s ease, transform 0.22s ease;
+            z-index: 3;
+        }
+
+        .brain-region-bubble.is-visible {
+            opacity: 1;
+        }
+
+        .brain-region-bubble strong {
+            display: block;
+            font-size: 0.9rem;
+            line-height: 1.25;
+        }
+
+        .brain-region-bubble span {
+            display: block;
+            margin-top: 0.28rem;
+            font-size: 0.76rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .stage-links {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            margin-top: 0.15rem;
+        }
+
+        .stage-link {
+            padding: 1rem 1.05rem;
+            border-radius: 20px;
+            text-decoration: none;
+            color: inherit;
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(146, 168, 179, 0.16);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .stage-link strong {
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .stage-link span {
+            font-size: 0.84rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .stage-link.is-selected,
+        .stage-link:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--season-divider);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.18);
+        }
+
+        .narrative-grid,
+        .layer-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.4rem;
+            margin-top: 1.4rem;
+        }
+
+        .insight-card,
+        .layer-card,
+        .narrative-card {
+            padding: 1.5rem;
+        }
+
+        .section-heading {
+            font-size: 1.6rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .section-copy {
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .layer-card {
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .layer-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--season-divider);
+        }
+
+        .layer-card::after {
+            content: '';
+            position: absolute;
+            inset: auto -20% -40% auto;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--season-spot-1), transparent 62%);
+            pointer-events: none;
+        }
+
+        .layer-stack {
+            display: inline-flex;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--season-meta);
+            font-size: 0.82rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .layer-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.55rem;
+        }
+
+        .layer-card p {
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .layer-card strong {
+            color: var(--amber);
+        }
+
+        footer {
+            margin-top: 2rem;
+            color: var(--muted);
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 1100px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-copy h1 {
+                max-width: 12ch;
+            }
+
+            .stage-links {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 800px) {
+            .narrative-grid,
+            .layer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-stage {
+                min-height: 520px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            main {
+                padding: 1.5rem 1rem 3rem;
+            }
+
+            .hero-copy,
+            .hero-stage-shell,
+            .insight-card,
+            .layer-card,
+            .narrative-card {
+                border-radius: 22px;
+            }
+
+            .stage-links {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-stage {
+                min-height: 420px;
+            }
+        }
+    </style>
+  <script type="module" crossorigin src="/js/main-DeeBaQ_x.js"></script>
+  <link rel="modulepreload" crossorigin href="/js/brainSynapseField-BQOu1b1I.js">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand">
+                <span class="nav-brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13.6 4.8C10.4 4.8 8 7.3 8 10.4c0 .6.1 1.2.3 1.8A4.7 4.7 0 0 0 5 16.7c0 2 1.2 3.8 3 4.5-.1.4-.2.8-.2 1.2 0 2.7 2.2 4.8 4.9 4.8 1 0 1.9-.3 2.7-.8V4.8h-1.8Z" fill="currentColor"/>
+                        <path d="M18.4 4.8c3.2 0 5.6 2.5 5.6 5.6 0 .6-.1 1.2-.3 1.8a4.7 4.7 0 0 1 3.3 4.5c0 2-1.2 3.8-3 4.5.1.4.2.8.2 1.2 0 2.7-2.2 4.8-4.9 4.8-1 0-1.9-.3-2.7-.8V4.8h1.8Z" fill="currentColor" opacity="0.94"/>
+                        <path d="M16 6.2v20.1" stroke="#EAF6F0" stroke-width="1.6" stroke-linecap="round" opacity="0.4"/>
+                    </svg>
+                </span>
+                <span>Psychology-Driven Development</span>
+            </a>
+            <div class="nav-center">
+                <ul class="nav-menu">
+                    <li><a href="/" class="nav-link active">Home</a></li>
+                    <li><a href="/visual-psychology.html" class="nav-link">Visual Psychology</a></li>
+                    <li><a href="/responsive-psychology/responsive.html" class="nav-link">Responsive Mind</a></li>
+                    <li><a href="/interactive/" class="nav-link">Interactive Cognition</a></li>
+                    <li><a href="/interactive/overview#subconscious-systems" class="nav-link">Subconscious Systems</a></li>
+                </ul>
+            </div>
+            <div class="nav-spacer" aria-hidden="true"></div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-copy">
+                <div class="eyebrow">Portfolio hub | separated skill demonstrations</div>
+                <h1>
+                    Start with a rotatable outer brain
+                    <span>then select the cortical region that opens each stack.</span>
+                </h1>
+                <p>
+                    Rotate the 3D Brain Model and select one
+                    of the four mapped cortical regions, and see that region highlighted directly on the
+                    brain before moving into the corresponding implementation. Each destination still
+                    keeps its own discipline on purpose, so the proof of skill separation stays intact.
+                </p>
+                <div class="hero-chip-row">
+                <div class="micro-chip" data-season-label>Spring season</div>
+                <div class="micro-chip">Segmented brain-hub home page</div>
+                <div class="micro-chip">Same world, different stacks</div>
+                <div class="micro-chip">Psychology as the through-line</div>
+                </div>
+                <div class="hero-actions">
+                    <a class="primary-link" href="#skill-layers">Explore the brain regions</a>
+                    <a class="secondary-link" href="/interactive/overview">Read the architecture</a>
+                </div>
+            </div>
+
+            <div class="hero-stage-shell">
+                <div class="hero-stage">
+                    <canvas id="home-stage-canvas"></canvas>
+                    <div class="stage-overlay">
+                        <div class="stage-meta">
+                            <strong id="stage-selected-title">Interactive Brain Navigator</strong>
+                            <span id="stage-selected-instruction">Drag to rotate the brain, zoom inward to resolve the synapse field, and click a region once to highlight it before entering.</span>
+                        </div>
+                        <div class="stage-detail" id="stage-selected-detail">Real brain model with four selectable cortical regions</div>
+                        <p id="stage-selected-copy">
+                            The home scene now starts as an anatomical shell and then resolves into a
+                            live synapse field as you zoom inward. The four mapped regions still light
+                            up on the cortical surface before you move into their corresponding pages.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="stage-links" aria-label="Portfolio layer shortcuts">
+            <a
+                class="stage-link"
+                data-stage-target
+                data-url="/visual-psychology.html"
+                data-title="Visual Cortex | Visual Psychology"
+                data-copy="The visual cortex chamber routes you into pure HTML, CSS, JavaScript, and Three.js, where perception, motion, and hierarchy are built without framework abstraction."
+                data-detail="Pure frontend craft inside the visual cortex"
+                data-instruction="Hover or sweep toward the left cortex chamber, then click to enter the foundation layer."
+                href="/visual-psychology.html"
+            >
+                <strong>Visual Psychology</strong>
+                <span>Pure document craft and perceptual design.</span>
+            </a>
+            <a
+                class="stage-link"
+                data-stage-target
+                data-url="/responsive-psychology/responsive.html"
+                data-title="Memory Atrium | Responsive Mind"
+                data-copy="The memory atrium reframes the same world through Tailwind, utility-driven structure, JavaScript interaction, and a more modular behavioural system."
+                data-detail="Tailwind patterns housed in a memory chamber"
+                data-instruction="Drift deeper into the left-rear chamber to compare the utility-first implementation."
+                href="/responsive-psychology/responsive.html"
+            >
+                <strong>Responsive Mind</strong>
+                <span>Framework fluency with Tailwind and richer interaction.</span>
+            </a>
+            <a
+                class="stage-link"
+                data-stage-target
+                data-url="/interactive/"
+                data-title="Cognition Core | Interactive Cognition"
+                data-copy="The cognition core opens the React layer, where live state, route-level SEO, Three.js response, and API orchestration all stay in motion together."
+                data-detail="React, state, and SEO inside the cognition core"
+                data-instruction="Move toward the right-rear chamber to enter the reactive layer."
+                href="/interactive/"
+            >
+                <strong>Interactive Cognition</strong>
+                <span>React, Three.js, monitoring, and state architecture.</span>
+            </a>
+            <a
+                class="stage-link"
+                data-stage-target
+                data-url="/interactive/overview#subconscious-systems"
+                data-title="Subconscious Vault | Subconscious Systems"
+                data-copy="The subconscious vault leads to the backend story underneath the interface: Node.js, Express, MongoDB, validation, analytics, and operational health."
+                data-detail="Node, Express, and MongoDB beneath the visible mind"
+                data-instruction="Steer toward the right cortex chamber to inspect the system layer."
+                href="/interactive/overview#subconscious-systems"
+            >
+                <strong>Subconscious Systems</strong>
+                <span>Backend logic, data persistence, and analytics.</span>
+            </a>
+        </div>
+
+        <section class="narrative-grid">
+            <article class="narrative-card">
+                <h2 class="section-heading">Why psychology</h2>
+                <p class="section-copy">
+                    Psychology gives the portfolio a real conceptual spine. Attention, perception,
+                    memory, and subconscious processing become a way to explain frontend hierarchy,
+                    motion design, route behavior, and backend orchestration without the project
+                    feeling like a disconnected tech demo.
+                </p>
+            </article>
+            <article class="narrative-card">
+                <h2 class="section-heading">Why the stacks stay separate</h2>
+                <p class="section-copy">
+                    The value is not just that these technologies appear in the repo. The value is
+                    that the same world is expressed repeatedly under different constraints, so the
+                    implementation choices are visible instead of hidden behind one umbrella shell.
+                </p>
+            </article>
+        </section>
+
+        <section class="insight-card" id="skill-layers" style="margin-top: 1.4rem;">
+            <h2 class="section-heading">The portfolio layers</h2>
+            <p class="section-copy">
+                Each layer represents a different way of building the same psychology-centered
+                experience. The visual language stays coherent, but the implementation discipline
+                changes with each step.
+            </p>
+            <div class="layer-grid">
+                <a class="layer-card" href="/visual-psychology.html">
+                    <div class="layer-stack">HTML + CSS + JavaScript + Three.js</div>
+                    <h3>Visual Psychology</h3>
+                    <p>
+                        A pure frontend interpretation focused on hierarchy, motion, typography,
+                        handcrafted interaction, and perceptual cues with no framework abstraction.
+                    </p>
+                    <strong>Enter the foundation layer</strong>
+                </a>
+                <a class="layer-card" href="/responsive-psychology/responsive.html">
+                    <div class="layer-stack">Tailwind + JavaScript + Three.js</div>
+                    <h3>Responsive Mind</h3>
+                    <p>
+                        The same psychology design system rebuilt through Tailwind, interaction
+                        helpers, simulation controls, and utility-driven composition.
+                    </p>
+                    <strong>Enter the framework layer</strong>
+                </a>
+                <a class="layer-card" href="/interactive/">
+                    <div class="layer-stack">React + Three.js + APIs + SEO</div>
+                    <h3>Interactive Cognition</h3>
+                    <p>
+                        Reactive state, Three.js response, live monitoring, test submission, and
+                        route-level SEO combine into the most dynamic expression of the concept.
+                    </p>
+                    <strong>Enter the reactive layer</strong>
+                </a>
+                <a class="layer-card" href="/interactive/overview#subconscious-systems">
+                    <div class="layer-stack">Node.js + Express + MongoDB</div>
+                    <h3>Subconscious Systems</h3>
+                    <p>
+                        Backend sessions, validation, analytics, and persistence explain how the
+                        invisible system supports the visible psychology narrative.
+                    </p>
+                    <strong>Inspect the system layer</strong>
+                </a>
+            </div>
+        </section>
+
+        <footer>
+            Same concept, different implementation disciplines, one professional visual language.
+        </footer>
+    </main>
+
+</body>
+</html>

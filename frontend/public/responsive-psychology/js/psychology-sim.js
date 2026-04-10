@@ -88,9 +88,9 @@ class ResponsivePsychologyCore {
             this.handleInteraction(e);
         }, { passive: true });
         
-        // Tab change tracking with Bootstrap event delegation
-        document.addEventListener('shown.bs.tab', (e) => {
-            this.handleTabChange(e);
+        // Tab change tracking through the custom responsive controller
+        document.addEventListener('responsive:tabchange', (e) => {
+            this.handleTabChange(e.detail);
         });
         
         // Keyboard interaction tracking
@@ -107,16 +107,16 @@ class ResponsivePsychologyCore {
         // Special handling for specific elements
         if (event.target.closest('.grid-item')) {
             this.trackGridInteraction(event.target);
-        } else if (event.target.closest('.color-swatch')) {
-            this.trackColorInteraction(event.target);
-        } else if (event.target.closest('[data-bs-toggle="modal"]')) {
+        } else if (event.target.closest('.color-swatch, .color-swatch-card')) {
+            this.trackColorInteraction(event.target.closest('.color-swatch') || event.target.closest('.color-swatch-card').querySelector('.color-swatch'));
+        } else if (event.target.closest('[data-modal-open]')) {
             this.trackModalTrigger(event.target);
         }
     }
     
-    // Handle Bootstrap tab changes
-    handleTabChange(event) {
-        const targetId = event.target.getAttribute('data-bs-target');
+    // Handle tab changes dispatched by the standalone UI controller
+    handleTabChange(detail) {
+        const targetId = detail?.panelId;
         this.trackSectionChange(targetId);
         this.updateTabEngagement(targetId);
     }
@@ -133,6 +133,10 @@ class ResponsivePsychologyCore {
         
         // Update brainwave visualization
         this.updateBrainwaveActivity();
+
+        if (window.frameworkThreeBridge && typeof window.frameworkThreeBridge.updateMentalState === 'function') {
+            window.frameworkThreeBridge.updateMentalState(this.mentalState);
+        }
         
         // Track this as an interaction
         this.interactionCount++;
@@ -169,23 +173,23 @@ class ResponsivePsychologyCore {
         
         if (balance >= 85) {
             state = 'Peak Performance';
-            badgeClass = 'badge bg-success';
+            badgeClass = 'badge-enhanced badge-success';
             cognitiveLoad = 15;
         } else if (balance >= 70) {
             state = 'Flow State';
-            badgeClass = 'badge bg-info';
+            badgeClass = 'badge-enhanced badge-info';
             cognitiveLoad = 25;
         } else if (balance >= 55) {
             state = 'Balanced Focus';
-            badgeClass = 'badge badge-enhanced';
+            badgeClass = 'badge-enhanced badge-neutral';
             cognitiveLoad = 45;
         } else if (balance >= 40) {
             state = 'Mild Stress';
-            badgeClass = 'badge bg-warning';
+            badgeClass = 'badge-enhanced badge-warning';
             cognitiveLoad = 65;
         } else {
             state = 'High Stress';
-            badgeClass = 'badge bg-danger';
+            badgeClass = 'badge-enhanced badge-danger';
             cognitiveLoad = 85;
         }
         
@@ -209,11 +213,11 @@ class ResponsivePsychologyCore {
             // Update color based on load
             loadMeter.className = 'metric-number';
             if (load < 30) {
-                loadMeter.style.background = 'linear-gradient(135deg, #10B981, #06B6D4)';
+                loadMeter.style.background = 'linear-gradient(135deg, #78D381, #7ED7F7)';
             } else if (load < 60) {
-                loadMeter.style.background = 'linear-gradient(135deg, #F59E0B, #F97316)';
+                loadMeter.style.background = 'linear-gradient(135deg, #F4C95D, #D58B3D)';
             } else {
-                loadMeter.style.background = 'linear-gradient(135deg, #EF4444, #F59E0B)';
+                loadMeter.style.background = 'linear-gradient(135deg, #C6454F, #F4C95D)';
             }
             loadMeter.style.backgroundClip = 'text';
             loadMeter.style.webkitBackgroundClip = 'text';
@@ -327,13 +331,13 @@ class ResponsivePsychologyCore {
         
         // Change color based on behavior
         const colorClasses = {
-            'high-energy': 'progress-bar bg-danger',
-            'engaged': 'progress-bar bg-warning', 
-            'focused': 'progress-bar bg-info',
-            'contemplative': 'progress-bar bg-success'
+            'high-energy': 'progress-bar-warning',
+            'engaged': 'progress-bar-warning',
+            'focused': 'progress-bar-info',
+            'contemplative': 'progress-bar-success'
         };
         
-        clickPattern.className = colorClasses[behavior] || 'progress-bar bg-primary';
+        clickPattern.className = colorClasses[behavior] || 'progress-bar-primary';
     }
     
     // Track section changes and attention spans
@@ -434,7 +438,8 @@ class ResponsivePsychologyCore {
     
     // Track modal trigger interactions
     trackModalTrigger(element) {
-        const modalTarget = element.getAttribute('data-bs-target');
+        const trigger = element.closest('[data-modal-open]');
+        const modalTarget = trigger?.dataset.modalOpen || null;
         console.log(`🪟 Modal trigger: ${modalTarget}`);
         
         this.behaviorData.interactionHistory.push({
@@ -720,11 +725,10 @@ class ResponsivePsychologyCore {
             this.demonstrateColorPsychology();
         }, 1000);
         
-        // Step 3: Switch to different tab
+        // Step 3: Switch to a different tab
         setTimeout(() => {
-            const nextTab = document.querySelector('[data-bs-toggle="tab"]:not(.active)');
-            if (nextTab) {
-                nextTab.click();
+            if (window.responsiveMindUI && typeof window.responsiveMindUI.activateNextTab === 'function') {
+                window.responsiveMindUI.activateNextTab();
             }
         }, 2000);
         
@@ -743,37 +747,40 @@ class ResponsivePsychologyCore {
         }
         
         const toastId = 'toast-' + Date.now();
-        const bgClass = {
-            success: 'bg-success',
-            info: 'bg-info', 
-            warning: 'bg-warning',
-            danger: 'bg-danger'
-        }[type] || 'bg-info';
-        
-        const toastHTML = `
-            <div class="toast align-items-center text-white border-0 ${bgClass}" role="alert" id="${toastId}">
-                <div class="d-flex">
-                    <div class="toast-body">
-                        <i class="fas fa-brain me-2"></i>${message}
-                    </div>
-                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        const toneClass = {
+            success: 'rm-toast--success',
+            info: 'rm-toast--info',
+            warning: 'rm-toast--warning',
+            danger: 'rm-toast--danger'
+        }[type] || 'rm-toast--info';
+
+        const iconClass = {
+            success: 'fa-check-circle',
+            info: 'fa-brain',
+            warning: 'fa-triangle-exclamation',
+            danger: 'fa-circle-exclamation'
+        }[type] || 'fa-brain';
+
+        toastContainer.insertAdjacentHTML(
+            'beforeend',
+            `
+                <div class="rm-toast ${toneClass}" role="status" id="${toastId}">
+                    <i class="fas ${iconClass} mt-0.5"></i>
+                    <div>${message}</div>
+                    <button type="button" class="rm-toast-close" data-toast-close="${toastId}" aria-label="Close notification">
+                        <i class="fas fa-times text-xs"></i>
+                    </button>
                 </div>
-            </div>
-        `;
-        
-        toastContainer.innerHTML = toastHTML;
-        
-        if (typeof bootstrap !== 'undefined' && bootstrap.Toast) {
-            const toast = new bootstrap.Toast(document.getElementById(toastId));
-            toast.show();
-        }
-        
-        // Auto-remove after 3 seconds
+            `
+        );
+
+        const closeButton = toastContainer.querySelector(`[data-toast-close="${toastId}"]`);
+        closeButton?.addEventListener('click', () => {
+            document.getElementById(toastId)?.remove();
+        }, { once: true });
+
         setTimeout(() => {
-            const toastElement = document.getElementById(toastId);
-            if (toastElement) {
-                toastElement.remove();
-            }
+            document.getElementById(toastId)?.remove();
         }, 3000);
     }
     
@@ -882,3 +889,4 @@ if (typeof module !== 'undefined' && module.exports) {
 } else {
     window.ResponsivePsychologyCore = ResponsivePsychologyCore;
 }
+

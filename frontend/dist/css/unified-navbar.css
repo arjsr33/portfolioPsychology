@@ -1,0 +1,333 @@
+/* unified-navbar.css - EXACT consistency across all three implementations */
+
+/* CSS Variables for absolute precision */
+:root {
+  --site-shell-width: 1380px;
+  /* Navbar specific variables for exact matching */
+  --navbar-height: 72px;
+  --navbar-padding-y: 14px;
+  --navbar-padding-x: 26px;
+  --navbar-font-size: 15px;
+  --navbar-font-weight: 500;
+  --navbar-brand-font-size: 18px;
+  --navbar-brand-font-weight: 700;
+  --navbar-link-padding-y: 10px;
+  --navbar-link-padding-x: 18px;
+  --navbar-gap: 10px;
+  --navbar-border-radius: 18px;
+  
+  /* Exact color values */
+  --navbar-bg: rgba(10, 20, 27, 0.84);
+  --navbar-border: var(--season-border);
+  --navbar-text: #F8FBFF;
+  --navbar-hover-bg: rgba(255, 255, 255, 0.04);
+  --navbar-active-bg: rgba(255, 255, 255, 0.08);
+  --navbar-brand-color: var(--season-brand);
+  --navbar-brand-icon: var(--season-brand-icon);
+  
+  /* Animation timing */
+  --navbar-transition: all 0.3s ease;
+}
+
+/* CRITICAL: Reset all potential conflicting styles */
+.navbar,
+.navbar *,
+.navbar *::before,
+.navbar *::after {
+  box-sizing: border-box;
+}
+
+/* Main navbar container - EXACT specifications */
+.navbar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 1000 !important;
+  
+  /* Background and effects */
+  background: var(--navbar-bg) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-bottom: 1px solid var(--navbar-border) !important;
+  
+  /* Remove ALL inherited styles */
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: var(--navbar-height) !important;
+  height: var(--navbar-height) !important;
+  
+  /* Flexbox reset */
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  
+  /* Animation */
+  transition: var(--navbar-transition) !important;
+  
+  /* Bootstrap overrides */
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Inner container - EXACT specifications */
+.nav-container {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) !important;
+  align-items: center !important;
+  width: 100% !important;
+  max-width: var(--site-shell-width) !important;
+  margin: 0 auto !important;
+  padding: var(--navbar-padding-y) var(--navbar-padding-x) !important;
+  height: 100% !important;
+  column-gap: 22px !important;
+}
+
+/* Brand styling - EXACT specifications */
+.nav-brand {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  text-decoration: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  height: auto !important;
+  grid-column: 1 !important;
+  justify-self: start !important;
+  
+  /* Typography */
+  font-size: var(--navbar-brand-font-size) !important;
+  font-weight: var(--navbar-brand-font-weight) !important;
+  line-height: 1 !important;
+  
+  color: var(--navbar-brand-color) !important;
+  
+  /* Remove inherited styles */
+  border: none !important;
+  outline: none !important;
+}
+
+.nav-brand-icon {
+  width: 28px !important;
+  height: 28px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--navbar-brand-icon) !important;
+  flex-shrink: 0 !important;
+}
+
+.nav-brand-icon svg {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+}
+
+.nav-brand span:last-child {
+  font-size: var(--navbar-brand-font-size) !important;
+  font-weight: var(--navbar-brand-font-weight) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.02 !important;
+  letter-spacing: -0.025em !important;
+}
+
+.nav-center {
+  grid-column: 2 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  justify-self: stretch !important;
+  min-width: 0 !important;
+}
+
+.nav-spacer {
+  display: none !important;
+}
+
+/* Navigation menu - EXACT specifications */
+.nav-menu {
+  display: flex !important;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: var(--navbar-gap) !important;
+  align-items: center !important;
+  height: 100% !important;
+  justify-content: center !important;
+  width: max-content !important;
+  margin-inline: auto !important;
+  
+  /* Remove Bootstrap styles */
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+}
+
+.nav-menu li {
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* Navigation links - EXACT specifications */
+.nav-link {
+  /* Display and positioning */
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  
+  /* Spacing */
+  padding: var(--navbar-link-padding-y) var(--navbar-link-padding-x) !important;
+  margin: 0 !important;
+  
+  /* Typography */
+  font-size: var(--navbar-font-size) !important;
+  font-weight: var(--navbar-font-weight) !important;
+  line-height: 1 !important;
+  text-decoration: none !important;
+  text-align: center !important;
+  
+  /* Colors */
+  color: var(--navbar-text) !important;
+  background: transparent !important;
+  
+  /* Border and shape */
+  border: none !important;
+  border-radius: var(--navbar-border-radius) !important;
+  outline: none !important;
+  box-shadow: none !important;
+  
+  /* Animation */
+  transition: var(--navbar-transition) !important;
+  transform: translateY(0) !important;
+  
+  /* Remove inherited styles */
+  cursor: pointer !important;
+  white-space: nowrap !important;
+}
+
+/* Hover state - EXACT specifications */
+.nav-link:hover {
+  background: var(--navbar-hover-bg) !important;
+  color: var(--navbar-text) !important;
+  transform: translateY(-2px) !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* Active state - EXACT specifications */
+.nav-link.active {
+  background: var(--navbar-active-bg) !important;
+  color: var(--navbar-text) !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.nav-link.active:hover {
+  background: var(--navbar-active-bg) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Responsive adjustments - EXACT specifications */
+@media (max-width: 768px) {
+  .nav-container {
+    padding: var(--navbar-padding-y) 16px !important;
+    column-gap: 16px !important;
+  }
+  
+  .nav-menu {
+    gap: 8px !important;
+  }
+  
+  .nav-link {
+    padding: 6px 12px !important;
+    font-size: 14px !important;
+  }
+  
+  .nav-brand {
+    font-size: 17px !important;
+  }
+
+  .nav-brand-icon {
+    width: 24px !important;
+    height: 24px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-menu {
+    display: none !important;
+  }
+
+  .nav-center,
+  .nav-spacer {
+    display: none !important;
+  }
+  
+  /* Add mobile menu toggle if needed */
+}
+
+/* Override ANY potential framework conflicts */
+.navbar .navbar-brand,
+.navbar .nav-item,
+.navbar .nav-link,
+.navbar .navbar-nav,
+.navbar .navbar-toggler,
+.navbar .container,
+.navbar .container-fluid {
+  all: unset;
+}
+
+/* Force consistency in React/Tailwind environment */
+.navbar[class*="bg-"],
+.navbar[class*="border-"],
+.navbar[class*="p-"],
+.navbar[class*="m-"],
+.navbar[class*="text-"],
+.navbar[class*="font-"] {
+  background: var(--navbar-bg) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--navbar-border) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: var(--navbar-text) !important;
+  font-size: var(--navbar-font-size) !important;
+}
+
+/* Additional Bootstrap 5 overrides */
+.navbar-expand-lg .navbar-collapse,
+.navbar-expand-lg .navbar-nav {
+  flex-direction: row !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.navbar-brand,
+.navbar-brand:hover,
+.navbar-brand:focus {
+  color: inherit !important;
+  text-decoration: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: var(--navbar-brand-font-size) !important;
+  font-weight: var(--navbar-brand-font-weight) !important;
+}
+
+/* Ensure body margin adjustment for fixed navbar */
+body {
+  padding-top: var(--navbar-height) !important;
+}
+
+.main-content,
+.psychology-container,
+.container,
+.container-fluid {
+  margin-top: 0 !important;
+  padding-top: 24px !important;
+}

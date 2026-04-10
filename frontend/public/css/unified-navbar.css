@@ -2,26 +2,28 @@
 
 /* CSS Variables for absolute precision */
 :root {
+  --site-shell-width: 1380px;
   /* Navbar specific variables for exact matching */
-  --navbar-height: 64px;
-  --navbar-padding-y: 16px;
-  --navbar-padding-x: 24px;
-  --navbar-font-size: 16px;
+  --navbar-height: 72px;
+  --navbar-padding-y: 14px;
+  --navbar-padding-x: 26px;
+  --navbar-font-size: 15px;
   --navbar-font-weight: 500;
-  --navbar-brand-font-size: 20px;
+  --navbar-brand-font-size: 18px;
   --navbar-brand-font-weight: 700;
-  --navbar-link-padding-y: 8px;
-  --navbar-link-padding-x: 16px;
-  --navbar-gap: 16px;
-  --navbar-border-radius: 16px;
+  --navbar-link-padding-y: 10px;
+  --navbar-link-padding-x: 18px;
+  --navbar-gap: 10px;
+  --navbar-border-radius: 18px;
   
   /* Exact color values */
-  --navbar-bg: rgba(255, 255, 255, 0.1);
-  --navbar-border: rgba(255, 255, 255, 0.2);
-  --navbar-text: #F8FAFC;
-  --navbar-hover-bg: rgba(255, 255, 255, 0.08);
-  --navbar-active-bg: rgba(255, 255, 255, 0.15);
-  --navbar-brand-gradient: linear-gradient(45deg, #EC4899, #3B82F6);
+  --navbar-bg: rgba(10, 20, 27, 0.84);
+  --navbar-border: var(--season-border);
+  --navbar-text: #F8FBFF;
+  --navbar-hover-bg: rgba(255, 255, 255, 0.04);
+  --navbar-active-bg: rgba(255, 255, 255, 0.08);
+  --navbar-brand-color: var(--season-brand);
+  --navbar-brand-icon: var(--season-brand-icon);
   
   /* Animation timing */
   --navbar-transition: all 0.3s ease;
@@ -72,57 +74,77 @@
 
 /* Inner container - EXACT specifications */
 .nav-container {
-  display: flex !important;
-  justify-content: space-between !important;
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) !important;
   align-items: center !important;
   width: 100% !important;
-  max-width: 1200px !important;
+  max-width: var(--site-shell-width) !important;
   margin: 0 auto !important;
   padding: var(--navbar-padding-y) var(--navbar-padding-x) !important;
   height: 100% !important;
+  column-gap: 22px !important;
 }
 
 /* Brand styling - EXACT specifications */
 .nav-brand {
   display: flex !important;
   align-items: center !important;
-  gap: 8px !important;
+  gap: 10px !important;
   text-decoration: none !important;
   margin: 0 !important;
   padding: 0 !important;
   height: auto !important;
+  grid-column: 1 !important;
+  justify-self: start !important;
   
   /* Typography */
   font-size: var(--navbar-brand-font-size) !important;
   font-weight: var(--navbar-brand-font-weight) !important;
   line-height: 1 !important;
   
-  /* Gradient text */
-  background: var(--navbar-brand-gradient) !important;
-  background-clip: text !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
+  color: var(--navbar-brand-color) !important;
   
   /* Remove inherited styles */
   border: none !important;
   outline: none !important;
 }
 
-.nav-brand i {
-  font-size: var(--navbar-brand-font-size) !important;
-  margin-right: 0 !important;
-  /* Icon gets gradient too */
-  background: var(--navbar-brand-gradient) !important;
-  background-clip: text !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
+.nav-brand-icon {
+  width: 28px !important;
+  height: 28px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--navbar-brand-icon) !important;
+  flex-shrink: 0 !important;
 }
 
-.nav-brand span {
+.nav-brand-icon svg {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+}
+
+.nav-brand span:last-child {
   font-size: var(--navbar-brand-font-size) !important;
   font-weight: var(--navbar-brand-font-weight) !important;
   margin: 0 !important;
   padding: 0 !important;
+  line-height: 1.02 !important;
+  letter-spacing: -0.025em !important;
+}
+
+.nav-center {
+  grid-column: 2 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  justify-self: stretch !important;
+  min-width: 0 !important;
+}
+
+.nav-spacer {
+  display: none !important;
 }
 
 /* Navigation menu - EXACT specifications */
@@ -134,6 +156,9 @@
   gap: var(--navbar-gap) !important;
   align-items: center !important;
   height: 100% !important;
+  justify-content: center !important;
+  width: max-content !important;
+  margin-inline: auto !important;
   
   /* Remove Bootstrap styles */
   flex-direction: row !important;
@@ -213,6 +238,7 @@
 @media (max-width: 768px) {
   .nav-container {
     padding: var(--navbar-padding-y) 16px !important;
+    column-gap: 16px !important;
   }
   
   .nav-menu {
@@ -225,16 +251,22 @@
   }
   
   .nav-brand {
-    font-size: 18px !important;
+    font-size: 17px !important;
   }
-  
-  .nav-brand i {
-    font-size: 18px !important;
+
+  .nav-brand-icon {
+    width: 24px !important;
+    height: 24px !important;
   }
 }
 
 @media (max-width: 480px) {
   .nav-menu {
+    display: none !important;
+  }
+
+  .nav-center,
+  .nav-spacer {
     display: none !important;
   }
   

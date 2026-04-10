@@ -45,7 +45,7 @@ const BrainwaveVisualizer = ({ brainwaves, isActive = true, emotionalState }) =>
 
     if (!isActive) {
       // Draw static lines when inactive
-      Object.entries(brainwaves).forEach(([type, frequency], index) => {
+      Object.entries(brainwaves).forEach(([type], index) => {
         const y = (height / 5) * index + (height / 10);
         ctx.strokeStyle = getWaveColor(type);
         ctx.lineWidth = 2;
@@ -275,8 +275,8 @@ const BrainwaveVisualizer = ({ brainwaves, isActive = true, emotionalState }) =>
                 <>
                   <div className="w-16 bg-gray-700 rounded-full h-2 mr-2">
                     <div 
-                      className="h-2 rounded-full bg-gradient-to-r from-red-500 via-yellow-500 to-green-500"
-                      style={{ width: `${coherence}%` }}
+                      className="h-2 rounded-full"
+                      style={{ width: `${coherence}%`, backgroundColor: 'var(--season-divider)' }}
                     />
                   </div>
                   <span className="text-white text-sm font-semibold">

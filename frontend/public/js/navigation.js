@@ -70,7 +70,6 @@ class PsychologyNavigation {
         
         if (mainContent) {
             // Calculate position relative to the main content container
-            const mainContentRect = mainContent.getBoundingClientRect();
             const sectionHeaderRect = sectionHeader.getBoundingClientRect();
             const currentScrollTop = window.pageYOffset || document.documentElement.scrollTop;
             
@@ -180,10 +179,10 @@ class PsychologyNavigation {
         if (!navbar) return;
         
         if (scrollY > 50) {
-            navbar.style.background = 'rgba(15, 23, 42, 0.95)';
+            navbar.style.background = 'rgba(17, 26, 34, 0.92)';
             navbar.style.backdropFilter = 'blur(20px)';
         } else {
-            navbar.style.background = 'rgba(255, 255, 255, 0.1)';
+            navbar.style.background = 'rgba(17, 26, 34, 0.82)';
             navbar.style.backdropFilter = 'blur(20px)';
         }
     }

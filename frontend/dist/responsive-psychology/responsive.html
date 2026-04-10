@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Mind | Tailwind, JavaScript, and Three.js</title>
+    <meta
+        name="description"
+        content="A Tailwind and JavaScript implementation of the psychology portfolio, combining utility-first structure, behavioural simulations, and a quartered synapse field tied to live controls."
+    >
+    <meta property="og:title" content="Responsive Mind">
+    <meta
+        property="og:description"
+        content="Explore the psychology portfolio through Tailwind patterns, behavioural simulations, and a deliberate quartered synapse field tied to live controls."
+    >
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://arjunsreedharan.com/responsive-psychology/responsive.html">
+    <meta name="theme-color" content="#102235">
+    <link rel="canonical" href="https://arjunsreedharan.com/responsive-psychology/responsive.html">
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/season-theme.css">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/animations.css">
+    <link rel="stylesheet" href="/css/color-psychology.css">
+    <link rel="stylesheet" href="/css/unified-navbar.css">
+    <link rel="stylesheet" href="/responsive-psychology/css/responsive.css">
+    <script src="/js/season-theme.js"></script>
+</head>
+<body class="psychology-page responsive-mind-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand">
+                <span class="nav-brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13.6 4.8C10.4 4.8 8 7.3 8 10.4c0 .6.1 1.2.3 1.8A4.7 4.7 0 0 0 5 16.7c0 2 1.2 3.8 3 4.5-.1.4-.2.8-.2 1.2 0 2.7 2.2 4.8 4.9 4.8 1 0 1.9-.3 2.7-.8V4.8h-1.8Z" fill="currentColor"/>
+                        <path d="M18.4 4.8c3.2 0 5.6 2.5 5.6 5.6 0 .6-.1 1.2-.3 1.8a4.7 4.7 0 0 1 3.3 4.5c0 2-1.2 3.8-3 4.5.1.4.2.8.2 1.2 0 2.7-2.2 4.8-4.9 4.8-1 0-1.9-.3-2.7-.8V4.8h1.8Z" fill="currentColor" opacity="0.94"/>
+                        <path d="M16 6.2v20.1" stroke="#EAF6F0" stroke-width="1.6" stroke-linecap="round" opacity="0.4"/>
+                    </svg>
+                </span>
+                <span>Psychology-Driven Development</span>
+            </a>
+            <div class="nav-center">
+                <ul class="nav-menu">
+                    <li><a href="/" class="nav-link">Home</a></li>
+                    <li><a href="/visual-psychology.html" class="nav-link">Visual Psychology</a></li>
+                    <li><a href="/responsive-psychology/responsive.html" class="nav-link active">Responsive Mind</a></li>
+                    <li><a href="/interactive/" class="nav-link">Interactive Cognition</a></li>
+                    <li><a href="/interactive/overview#subconscious-systems" class="nav-link">Subconscious Systems</a></li>
+                </ul>
+            </div>
+            <div class="nav-spacer" aria-hidden="true"></div>
+        </div>
+    </nav>
+
+    <div class="psychology-container">
+        <section class="psychology-hero">
+            <div class="hero-content">
+                <span class="rm-kicker">Tailwind + JavaScript + Three.js</span>
+                <h1 class="hero-title">Responsive Psychology Framework</h1>
+                <p class="hero-subtitle">Utility-first structure, behavioural controls, and live systems thinking</p>
+                <span class="rm-kicker" data-season-label>Spring season</span>
+                <p class="hero-description">
+                    The same psychology world rebuilt through Tailwind, native JavaScript,
+                    and a visible synapse field that reacts to focus, creativity,
+                    and stress in real time.
+                </p>
+
+                <div class="hero-metrics">
+                    <div class="metric-card">
+                        <div class="metric-number" id="componentCount">18</div>
+                        <div class="metric-label">Tailwind Patterns</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-number" id="interactionCount">0</div>
+                        <div class="metric-label">User Interactions</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-number" id="mentalLoadMeter">45%</div>
+                        <div class="metric-label">Cognitive Load</div>
+                    </div>
+                </div>
+
+                <div class="hero-cta">
+                    <button class="btn-primary" type="button" data-modal-open="skillsModal">
+                        <i class="fas fa-code"></i>Explore Tailwind Skills
+                    </button>
+                    <button class="btn-secondary" type="button" onclick="demonstrateFramework()">
+                        <i class="fas fa-play"></i>Live Demo
+                    </button>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-stage-shell">
+                    <canvas id="framework-stage-canvas"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">Tailwind Framework Psychology</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="insight-card">
+                <h3 class="insight-title">
+                    <i class="fas fa-th"></i>Responsive Grid Cognition
+                </h3>
+                <p class="section-intro">
+                    Tailwind’s composable spacing, grouping, and responsive utilities mirror cognitive chunking:
+                    the way the mind organizes complex information into readable, modular structures.
+                </p>
+                <div class="grid-demo" id="gridDemo">
+                    <div class="grid-item">Visual Processing</div>
+                    <div class="grid-item">Memory Formation</div>
+                    <div class="grid-item">Decision Making</div>
+                    <div class="grid-item">Motor Response</div>
+                </div>
+                <button class="reorganize-btn" type="button" onclick="animateGrid()">
+                    <i class="fas fa-sync-alt"></i>Reorganize Neural Pathways
+                </button>
+            </div>
+
+            <div class="demo-showcase">
+                <h3 class="demo-title">Interactive Psychology Controls</h3>
+                <div class="controls-grid">
+                    <div class="control-panel">
+                        <h4>Mental State Controller</h4>
+
+                        <div class="control-group">
+                            <label for="focusRange" class="form-label">Focus Level</label>
+                            <input type="range" class="form-range" id="focusRange" min="0" max="100" value="50">
+                            <div class="progress-enhanced">
+                                <div class="progress-bar-focus" id="focusProgress" style="width: 50%"></div>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="creativityRange" class="form-label">Creativity Index</label>
+                            <input type="range" class="form-range" id="creativityRange" min="0" max="100" value="30">
+                            <div class="progress-enhanced">
+                                <div class="progress-bar-creativity" id="creativityProgress" style="width: 30%"></div>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="stressRange" class="form-label">Stress Level</label>
+                            <input type="range" class="form-range" id="stressRange" min="0" max="100" value="25">
+                            <div class="progress-enhanced">
+                                <div class="progress-bar-stress" id="stressProgress" style="width: 25%"></div>
+                            </div>
+                        </div>
+
+                        <div class="mental-state-display">
+                            <span class="badge-enhanced badge-neutral" id="mentalState">Balanced</span>
+                        </div>
+                    </div>
+
+                    <div class="control-panel">
+                        <h4>Real-time Psychology Monitor</h4>
+                        <div class="psychology-monitor" id="psychologyMonitor">
+                            <div class="brainwave alpha"></div>
+                            <div class="brainwave beta"></div>
+                            <div class="brainwave theta"></div>
+                            <div class="brainwave gamma"></div>
+                        </div>
+                        <div class="activity-list" id="activityList">
+                            <div class="activity-item">
+                                <span class="activity-type">Alpha</span>
+                                <span class="activity-value" id="alphaValue">8.2 Hz</span>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-type">Beta</span>
+                                <span class="activity-value" id="betaValue">15.4 Hz</span>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-type">Theta</span>
+                                <span class="activity-value" id="thetaValue">6.1 Hz</span>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-type">Gamma</span>
+                                <span class="activity-value" id="gammaValue">42.3 Hz</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">Advanced Component Psychology</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="tab-system">
+                <div class="rm-tab-list" role="tablist" aria-label="Psychology concepts">
+                    <button
+                        class="rm-tab-trigger is-active"
+                        id="perception-tab"
+                        type="button"
+                        role="tab"
+                        aria-selected="true"
+                        aria-controls="perception"
+                        data-tab-trigger
+                        data-tab-target="#perception"
+                    >
+                        <i class="fas fa-eye"></i>Visual Perception
+                    </button>
+                    <button
+                        class="rm-tab-trigger"
+                        id="cognition-tab"
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="cognition"
+                        data-tab-trigger
+                        data-tab-target="#cognition"
+                    >
+                        <i class="fas fa-brain"></i>Cognitive Processing
+                    </button>
+                    <button
+                        class="rm-tab-trigger"
+                        id="behavior-tab"
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="behavior"
+                        data-tab-trigger
+                        data-tab-target="#behavior"
+                    >
+                        <i class="fas fa-hand-pointer"></i>User Behavior
+                    </button>
+                </div>
+
+                <div class="tab-content-enhanced" id="psychologyTabContent">
+                    <section class="rm-tab-panel is-active" id="perception" role="tabpanel" aria-labelledby="perception-tab" data-tab-panel>
+                        <h5>Color Psychology &amp; Visual Hierarchy</h5>
+                        <p>
+                            Colors create immediate emotional responses. This interface uses a balanced palette to
+                            promote focus while reducing cognitive fatigue.
+                        </p>
+                        <div class="color-palette">
+                            <button type="button" class="color-swatch-card" aria-label="Trust and stability">
+                                <span class="color-swatch primary"></span>
+                                <span class="color-swatch-copy">
+                                    <strong>Primary Slate</strong>
+                                    <span>Trust, structure, stability</span>
+                                </span>
+                            </button>
+                            <button type="button" class="color-swatch-card" aria-label="Flow and adaptation">
+                                <span class="color-swatch secondary"></span>
+                                <span class="color-swatch-copy">
+                                    <strong>Calm Teal</strong>
+                                    <span>Flow, adaptability, calm motion</span>
+                                </span>
+                            </button>
+                            <button type="button" class="color-swatch-card" aria-label="Attention and energy">
+                                <span class="color-swatch accent"></span>
+                                <span class="color-swatch-copy">
+                                    <strong>Amber Accent</strong>
+                                    <span>Attention, warmth, active choice</span>
+                                </span>
+                            </button>
+                            <button type="button" class="color-swatch-card" aria-label="Growth and achievement">
+                                <span class="color-swatch success"></span>
+                                <span class="color-swatch-copy">
+                                    <strong>Sage Growth</strong>
+                                    <span>Reflection, steadiness, progress</span>
+                                </span>
+                            </button>
+                            <button type="button" class="color-swatch-card" aria-label="Innovation and reflection">
+                                <span class="color-swatch creative"></span>
+                                <span class="color-swatch-copy">
+                                    <strong>Reflective Plum</strong>
+                                    <span>Insight, abstraction, imagination</span>
+                                </span>
+                            </button>
+                        </div>
+                        <button class="btn-secondary" type="button" onclick="demonstrateColorPsychology()">
+                            <i class="fas fa-palette"></i>Demonstrate Color Impact
+                        </button>
+                    </section>
+
+                    <section class="rm-tab-panel" id="cognition" role="tabpanel" aria-labelledby="cognition-tab" data-tab-panel>
+                        <h5>Cognitive Load Management</h5>
+                        <p>
+                            Information processing capacity is limited. Progressive disclosure and logical grouping prevent
+                            cognitive overload while preserving depth for users who want it.
+                        </p>
+                        <div class="accordion-group" id="cognitiveAccordion">
+                            <div class="accordion-item">
+                                <button
+                                    class="accordion-trigger"
+                                    type="button"
+                                    aria-expanded="false"
+                                    aria-controls="collapseOne"
+                                    data-accordion-trigger
+                                    data-accordion-target="#collapseOne"
+                                >
+                                    <span>Working Memory (7 ± 2 Rule)</span>
+                                    <i class="fas fa-chevron-down accordion-chevron"></i>
+                                </button>
+                                <div class="accordion-panel" id="collapseOne" data-accordion-panel hidden>
+                                    The human mind can hold roughly seven items in working memory at once. The Tailwind layer
+                                    respects that by grouping controls, reducing visual noise, and revealing detail gradually.
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <button
+                                    class="accordion-trigger"
+                                    type="button"
+                                    aria-expanded="false"
+                                    aria-controls="collapseTwo"
+                                    data-accordion-trigger
+                                    data-accordion-target="#collapseTwo"
+                                >
+                                    <span>Progressive Disclosure</span>
+                                    <i class="fas fa-chevron-down accordion-chevron"></i>
+                                </button>
+                                <div class="accordion-panel" id="collapseTwo" data-accordion-panel hidden>
+                                    Information appears when users show readiness. This prevents overwhelm, protects attention,
+                                    and keeps advanced interactions discoverable instead of noisy.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="rm-tab-panel" id="behavior" role="tabpanel" aria-labelledby="behavior-tab" data-tab-panel>
+                        <h5>Behavioral Pattern Recognition</h5>
+                        <p>
+                            Every interaction leaves data behind. This section visualizes click rhythm, dwell time,
+                            and attention shifts as live behavioural signals.
+                        </p>
+                        <div class="behavior-metrics">
+                            <div class="behavior-metric">
+                                <h6>Click Patterns</h6>
+                                <div class="progress-enhanced">
+                                    <div class="progress-bar-info" id="clickPattern" style="width: 0%"></div>
+                                </div>
+                                <small>Deliberate vs Exploratory: <span id="clickType">Analyzing...</span></small>
+                            </div>
+                            <div class="behavior-metric">
+                                <h6>Attention Span</h6>
+                                <div class="progress-enhanced">
+                                    <div class="progress-bar-warning" id="attentionSpan" style="width: 0%"></div>
+                                </div>
+                                <small>Time on section: <span id="timeOnSection">0s</span></small>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">JavaScript Psychology Simulations</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="simulation-container">
+                <div class="simulation-controls">
+                    <button class="btn-primary" type="button" onclick="startReactionTest()">
+                        <i class="fas fa-stopwatch"></i>Reaction Time Test
+                    </button>
+                    <button class="btn-primary" type="button" onclick="startMemoryTest()">
+                        <i class="fas fa-brain"></i>Memory Challenge
+                    </button>
+                    <button class="btn-primary" type="button" onclick="startColorTest()">
+                        <i class="fas fa-palette"></i>Color Perception
+                    </button>
+                    <button class="btn-secondary" type="button" onclick="resetSimulations()">
+                        <i class="fas fa-redo"></i>Reset All
+                    </button>
+                </div>
+
+                <div class="simulation-results">
+                    <div class="simulation-area" id="simulationArea">
+                        <div class="rm-empty-state">
+                            <div class="rm-icon-circle">
+                                <i class="fas fa-play-circle"></i>
+                            </div>
+                            <h5>Select a psychology simulation to begin</h5>
+                            <p>Each test demonstrates different aspects of human cognition and perception.</p>
+                        </div>
+                    </div>
+
+                    <div class="results-panel">
+                        <h4><i class="fas fa-chart-bar"></i>Results Dashboard</h4>
+
+                        <div class="result-item">
+                            <h6>Reaction Time</h6>
+                            <div class="result-display">
+                                <span>Average</span>
+                                <span id="avgReaction">--ms</span>
+                            </div>
+                            <div class="progress-enhanced">
+                                <div class="progress-bar-primary" id="reactionProgress" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="result-item">
+                            <h6>Memory Score</h6>
+                            <div class="result-display">
+                                <span>Accuracy</span>
+                                <span id="memoryScore">--%</span>
+                            </div>
+                            <div class="progress-enhanced">
+                                <div class="progress-bar-success" id="memoryProgress" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="result-item">
+                            <h6>Color Perception</h6>
+                            <div class="result-display">
+                                <span>Sensitivity</span>
+                                <span id="colorScore">--</span>
+                            </div>
+                            <div class="progress-enhanced">
+                                <div class="progress-bar-info" id="colorProgress" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="profile-summary">
+                            <h6>Overall Psychology Profile</h6>
+                            <span class="badge-enhanced badge-neutral" id="profileBadge">Baseline</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="text-center mt-8">
+            <h3 class="text-2xl font-bold text-white mb-4">Explore Development Levels</h3>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a
+                    href="/visual-psychology.html"
+                    class="px-6 py-3 rounded-full border border-slate-600/70 bg-slate-950/65 text-white transition-colors hover:bg-slate-900"
+                >
+                    Level 1: Visual Psychology (HTML + CSS + JS)
+                </a>
+
+                <div class="px-6 py-3 rounded-full border border-amber-400/30 bg-amber-500/15 text-white flex items-center gap-3">
+                    <span class="h-3 w-3 rounded-full bg-amber-300 animate-pulse"></span>
+                    Level 2: Responsive Mind (Tailwind + JS)
+                </div>
+
+                <a
+                    href="/interactive/"
+                    class="px-6 py-3 rounded-full border border-slate-600/70 bg-slate-950/65 text-white transition-colors hover:bg-slate-900"
+                >
+                    Level 3: Interactive Psychology (React)
+                </a>
+
+                <a
+                    href="/interactive/overview#subconscious-systems"
+                    class="px-6 py-3 rounded-full border border-slate-600/70 bg-slate-950/65 text-white transition-colors hover:bg-slate-900"
+                >
+                    Backend Systems (Node.js + MongoDB)
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="rm-modal" id="skillsModal" aria-hidden="true" hidden>
+        <div class="rm-modal-backdrop" data-modal-close></div>
+        <div class="rm-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="skillsModalTitle">
+            <div class="rm-modal-header">
+                <h5 id="skillsModalTitle" class="text-xl font-semibold text-white">
+                    <i class="fas fa-code"></i>Tailwind + JavaScript Skills Demonstrated
+                </h5>
+                <button type="button" class="rm-modal-close" data-modal-close aria-label="Close dialog">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="rm-modal-body">
+                <div class="skills-showcase">
+                    <div class="skill-category">
+                        <h6>Tailwind Systems</h6>
+                        <ul class="skill-list">
+                            <li><i class="fas fa-check text-emerald-300"></i><span>Utility-first responsive layout</span></li>
+                            <li><i class="fas fa-check text-emerald-300"></i><span>Component composition through class layers</span></li>
+                            <li><i class="fas fa-check text-emerald-300"></i><span>Custom design tokens and dark surfaces</span></li>
+                            <li><i class="fas fa-check text-emerald-300"></i><span>Motion and state styling without framework JS</span></li>
+                            <li><i class="fas fa-check text-emerald-300"></i><span>Standalone static delivery inside a shared portfolio</span></li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h6>JavaScript Features</h6>
+                        <ul class="skill-list">
+                            <li><i class="fas fa-check text-emerald-300"></i><span>DOM-driven tabs, modal, and accordion interactions</span></li>
+                            <li><i class="fas fa-check text-emerald-300"></i><span>Real-time mental-state updates</span></li>
+                            <li><i class="fas fa-check text-emerald-300"></i><span>Interactive test logic and results analysis</span></li>
+                            <li><i class="fas fa-check text-emerald-300"></i><span>User behaviour tracking and live feedback</span></li>
+                            <li><i class="fas fa-check text-emerald-300"></i><span>Three.js bridge tied to interface state</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="psychology-concepts">
+                    <h6>Psychology Concepts Applied</h6>
+                    <div class="concept-badges">
+                        <span class="concept-pill slate">Cognitive Load Theory</span>
+                        <span class="concept-pill sage">Color Psychology</span>
+                        <span class="concept-pill teal">Progressive Disclosure</span>
+                        <span class="concept-pill amber">Behavioral Feedback</span>
+                        <span class="concept-pill plum">Attention Management</span>
+                    </div>
+                </div>
+            </div>
+            <div class="rm-modal-footer">
+                <button type="button" class="btn-secondary" data-modal-close>Close</button>
+                <a href="/interactive/" class="btn-primary">Next: React Implementation</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="/responsive-psychology/js/psychology-sim.js"></script>
+    <script src="/responsive-psychology/js/test-simulation.js"></script>
+    <script src="/responsive-psychology/js/responsive-ui.js"></script>
+    <script type="module" src="/responsive-psychology/js/framework-three.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                if (typeof ResponsivePsychologyCore !== 'undefined') {
+                    window.psychologyCore = new ResponsivePsychologyCore();
+                    window.psychologyCore.initialize();
+                }
+
+                if (typeof PsychologyTestSuite !== 'undefined') {
+                    window.psychologyTestSuite = new PsychologyTestSuite();
+                    window.psychologyTestSuite.initialize();
+                }
+
+                if (typeof ResponsiveMindUI !== 'undefined') {
+                    window.responsiveMindUI = new ResponsiveMindUI(window.psychologyCore);
+                    window.responsiveMindUI.initialize();
+                }
+            } catch (error) {
+                console.error('Error initializing responsive psychology framework:', error);
+            }
+        });
+
+        window.addEventListener('beforeunload', function() {
+            try {
+                if (window.psychologyCore && typeof window.psychologyCore.destroy === 'function') {
+                    window.psychologyCore.destroy();
+                }
+                if (window.psychologyTestSuite && typeof window.psychologyTestSuite.destroy === 'function') {
+                    window.psychologyTestSuite.destroy();
+                }
+                if (window.responsiveMindUI && typeof window.responsiveMindUI.destroy === 'function') {
+                    window.responsiveMindUI.destroy();
+                }
+            } catch (error) {
+                console.warn('Error during cleanup:', error);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,547 @@
+/* css/color-psychology.css - Refined Color Psychology System */
+
+:root {
+  /* Seasonal Psychology Colors */
+  --psychology-purple: #8B5FBF;    /* Winter berry imagination */
+  --psychology-pink: #1F8A70;      /* Evergreen grounding */
+  --psychology-blue: #7ED7F7;      /* Winter clarity and openness */
+  --psychology-orange: #F4C95D;    /* Summer warmth and attention */
+  --psychology-green: #78D381;     /* Spring growth and optimism */
+  --psychology-red: #C6454F;       /* Holiday contrast and urgency */
+  
+  /* Emotional State Colors */
+  --emotion-calm: var(--psychology-blue);
+  --emotion-energetic: var(--psychology-pink);
+  --emotion-creative: var(--psychology-purple);
+  --emotion-focused: #7ED7F7;
+  --emotion-relaxed: var(--psychology-green);
+  --emotion-alert: var(--psychology-orange);
+  --emotion-stressed: var(--psychology-red);
+  
+  /* Cognitive Load Colors */
+  --cognitive-low: var(--psychology-green);
+  --cognitive-medium: var(--psychology-orange);
+  --cognitive-high: var(--psychology-red);
+  --cognitive-optimal: var(--psychology-blue);
+  
+  /* Interaction State Colors */
+  --interaction-hover: rgba(126, 215, 247, 0.1);
+  --interaction-active: rgba(126, 215, 247, 0.2);
+  --interaction-focus: rgba(92, 132, 129, 0.18);
+  --interaction-success: rgba(142, 164, 146, 0.12);
+  --interaction-warning: rgba(198, 162, 106, 0.14);
+  --interaction-error: rgba(164, 119, 112, 0.14);
+  
+  /* Legacy gradient aliases now mapped to solid seasonal accents */
+  --gradient-creative: var(--psychology-purple);
+  --gradient-trust: var(--psychology-blue);
+  --gradient-energy: var(--psychology-red);
+  --gradient-growth: var(--psychology-green);
+  --gradient-focus: var(--psychology-blue);
+  --gradient-warm: var(--psychology-orange);
+  --gradient-cool: var(--psychology-pink);
+}
+
+/* Base Color Classes */
+
+/* Background Colors */
+.bg-psychology-purple { background-color: var(--psychology-purple); }
+.bg-psychology-pink { background-color: var(--psychology-pink); }
+.bg-psychology-blue { background-color: var(--psychology-blue); }
+.bg-psychology-orange { background-color: var(--psychology-orange); }
+.bg-psychology-green { background-color: var(--psychology-green); }
+.bg-psychology-red { background-color: var(--psychology-red); }
+
+/* Text Colors */
+.text-psychology-purple { color: var(--psychology-purple); }
+.text-psychology-pink { color: var(--psychology-pink); }
+.text-psychology-blue { color: var(--psychology-blue); }
+.text-psychology-orange { color: var(--psychology-orange); }
+.text-psychology-green { color: var(--psychology-green); }
+.text-psychology-red { color: var(--psychology-red); }
+
+/* Border Colors */
+.border-psychology-purple { border-color: var(--psychology-purple); }
+.border-psychology-pink { border-color: var(--psychology-pink); }
+.border-psychology-blue { border-color: var(--psychology-blue); }
+.border-psychology-orange { border-color: var(--psychology-orange); }
+.border-psychology-green { border-color: var(--psychology-green); }
+.border-psychology-red { border-color: var(--psychology-red); }
+
+/* Emotional State Classes */
+.emotion-calm {
+  background-color: var(--emotion-calm);
+  color: white;
+  border-left: 4px solid var(--psychology-blue);
+}
+
+.emotion-energetic {
+  background-color: var(--emotion-energetic);
+  color: white;
+  border-left: 4px solid var(--psychology-pink);
+}
+
+.emotion-creative {
+  background-color: var(--emotion-creative);
+  color: white;
+  border-left: 4px solid var(--psychology-purple);
+}
+
+.emotion-focused {
+  background-color: var(--emotion-focused);
+  color: white;
+  border-left: 4px solid var(--psychology-purple);
+}
+
+.emotion-relaxed {
+  background-color: var(--emotion-relaxed);
+  color: white;
+  border-left: 4px solid var(--psychology-green);
+}
+
+.emotion-alert {
+  background-color: var(--emotion-alert);
+  color: white;
+  border-left: 4px solid var(--psychology-orange);
+}
+
+.emotion-stressed {
+  background-color: var(--emotion-stressed);
+  color: white;
+  border-left: 4px solid var(--psychology-red);
+}
+
+/* Cognitive Load Indicators */
+.cognitive-load-indicator {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.cognitive-load-indicator::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.cognitive-load-low::after {
+  width: 33%;
+  background: var(--cognitive-low);
+}
+
+.cognitive-load-medium::after {
+  width: 66%;
+  background: var(--cognitive-medium);
+}
+
+.cognitive-load-high::after {
+  width: 100%;
+  background: var(--cognitive-high);
+}
+
+.cognitive-load-optimal::after {
+  width: 100%;
+  background: var(--cognitive-optimal);
+}
+
+/* Interaction State Classes */
+.interaction-hover {
+  transition: all 0.2s ease;
+}
+
+.interaction-hover:hover {
+  background-color: var(--interaction-hover);
+  transform: translateY(-2px);
+}
+
+.interaction-active:active {
+  background-color: var(--interaction-active);
+  transform: translateY(0);
+}
+
+.interaction-focus:focus {
+  background-color: var(--interaction-focus);
+  outline: 2px solid var(--psychology-blue);
+  outline-offset: 2px;
+}
+
+/* Gradient Background Classes */
+.bg-gradient-creative {
+  background: var(--gradient-creative);
+  color: white;
+}
+
+.bg-gradient-trust {
+  background: var(--gradient-trust);
+  color: white;
+}
+
+.bg-gradient-energy {
+  background: var(--gradient-energy);
+  color: white;
+}
+
+.bg-gradient-growth {
+  background: var(--gradient-growth);
+  color: white;
+}
+
+.bg-gradient-focus {
+  background: var(--gradient-focus);
+  color: white;
+}
+
+.bg-gradient-warm {
+  background: var(--gradient-warm);
+  color: white;
+}
+
+.bg-gradient-cool {
+  background: var(--gradient-cool);
+  color: white;
+}
+
+/* Text Gradient Classes */
+.text-gradient-creative {
+  background: var(--gradient-creative);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-trust {
+  background: var(--gradient-trust);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-energy {
+  background: var(--gradient-energy);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-growth {
+  background: var(--gradient-growth);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Psychology-Based Component Classes */
+
+/* Alert States */
+.alert-psychology {
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  border-left: 4px solid;
+  margin: 1rem 0;
+}
+
+.alert-psychology.success {
+  background: var(--interaction-success);
+  border-left-color: var(--psychology-green);
+  color: var(--psychology-green);
+}
+
+.alert-psychology.warning {
+  background: var(--interaction-warning);
+  border-left-color: var(--psychology-orange);
+  color: var(--psychology-orange);
+}
+
+.alert-psychology.error {
+  background: var(--interaction-error);
+  border-left-color: var(--psychology-red);
+  color: var(--psychology-red);
+}
+
+.alert-psychology.info {
+  background: var(--interaction-focus);
+  border-left-color: var(--psychology-blue);
+  color: var(--psychology-blue);
+}
+
+/* Badge Components */
+.badge-psychology {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-psychology.creative {
+  background: var(--psychology-purple);
+  color: white;
+}
+
+.badge-psychology.energetic {
+  background: var(--psychology-pink);
+  color: white;
+}
+
+.badge-psychology.focused {
+  background: var(--psychology-blue);
+  color: white;
+}
+
+.badge-psychology.growth {
+  background: var(--psychology-green);
+  color: white;
+}
+
+.badge-psychology.attention {
+  background: var(--psychology-orange);
+  color: white;
+}
+
+/* Progress Bars */
+.progress-psychology {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar-psychology {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.8s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-bar-psychology.creative {
+  background: var(--gradient-creative);
+}
+
+.progress-bar-psychology.trust {
+  background: var(--gradient-trust);
+}
+
+.progress-bar-psychology.energy {
+  background: var(--gradient-energy);
+}
+
+.progress-bar-psychology.growth {
+  background: var(--gradient-growth);
+}
+
+/* Button States */
+.btn-psychology {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-psychology.creative {
+  background: var(--gradient-creative);
+  color: white;
+}
+
+.btn-psychology.trust {
+  background: var(--gradient-trust);
+  color: white;
+}
+
+.btn-psychology.energy {
+  background: var(--gradient-energy);
+  color: white;
+}
+
+.btn-psychology.growth {
+  background: var(--gradient-growth);
+  color: white;
+}
+
+.btn-psychology:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-psychology:active {
+  transform: translateY(0);
+}
+
+/* Card States */
+.card-psychology {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.card-psychology.creative {
+  border-left: 4px solid var(--psychology-purple);
+}
+
+.card-psychology.energetic {
+  border-left: 4px solid var(--psychology-pink);
+}
+
+.card-psychology.focused {
+  border-left: 4px solid var(--psychology-blue);
+}
+
+.card-psychology.growth {
+  border-left: 4px solid var(--psychology-green);
+}
+
+.card-psychology:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Form Elements */
+.input-psychology {
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  color: white;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.input-psychology:focus {
+  outline: none;
+  border-color: var(--psychology-blue);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.input-psychology::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Accessibility and Special States */
+.psychology-focus-ring:focus {
+  outline: 2px solid var(--psychology-orange);
+  outline-offset: 2px;
+}
+
+.psychology-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.psychology-loading {
+  position: relative;
+  pointer-events: none;
+}
+
+.psychology-loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Responsive Color Adjustments */
+@media (max-width: 768px) {
+  .card-psychology:hover {
+    transform: translateY(-3px);
+  }
+  
+  .btn-psychology:hover {
+    transform: translateY(-1px);
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .bg-psychology-purple,
+  .bg-psychology-pink,
+  .bg-psychology-blue,
+  .bg-psychology-orange,
+  .bg-psychology-green,
+  .bg-psychology-red {
+    border: 2px solid white;
+  }
+  
+  .text-gradient-creative,
+  .text-gradient-trust,
+  .text-gradient-energy,
+  .text-gradient-growth {
+    background: none;
+    -webkit-text-fill-color: initial;
+    color: white;
+  }
+}
+
+/* Print Mode */
+@media print {
+  .bg-gradient-creative,
+  .bg-gradient-trust,
+  .bg-gradient-energy,
+  .bg-gradient-growth,
+  .bg-gradient-focus,
+  .bg-gradient-warm,
+  .bg-gradient-cool {
+    background: #333 !important;
+    color: white !important;
+  }
+  
+  .text-gradient-creative,
+  .text-gradient-trust,
+  .text-gradient-energy,
+  .text-gradient-growth {
+    background: none !important;
+    -webkit-text-fill-color: initial !important;
+    color: #333 !important;
+  }
+}
+
+/* Color Utility Classes */
+.opacity-10 { opacity: 0.1; }
+.opacity-20 { opacity: 0.2; }
+.opacity-30 { opacity: 0.3; }
+.opacity-40 { opacity: 0.4; }
+.opacity-50 { opacity: 0.5; }
+.opacity-60 { opacity: 0.6; }
+.opacity-70 { opacity: 0.7; }
+.opacity-80 { opacity: 0.8; }
+.opacity-90 { opacity: 0.9; }
+
+/* Color Transition Classes */
+.color-transition-fast {
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.color-transition-normal {
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.color-transition-slow {
+  transition: color 0.6s ease, background-color 0.6s ease, border-color 0.6s ease;
+}

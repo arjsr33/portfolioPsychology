@@ -1,7 +1,5 @@
 // fullstack-psychology/backend/routes/demo.js - Demo Routes with Psychology Colors
 import express from 'express';
-import path from 'path';
-import { fileURLToPath } from 'url';
 import { asyncHandler } from '../middleware/errors.js';
 import { checkDatabaseHealth, getDatabaseStats } from '../config/database.js';
 import Session from '../models/Session.js';
@@ -9,10 +7,409 @@ import Consciousness from '../models/Consciousness.js';
 import PsychologyTest from '../models/PsychologyTest.js';
 import logger from '../utils/logger.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
 const router = express.Router();
+
+const sanitizeSessionSample = (session) => {
+    if (!session) {
+        return null;
+    }
+
+    const source = typeof session.toJSON === 'function' ? session.toJSON() : session;
+
+    return {
+        sessionId: source.sessionId,
+        status: source.status,
+        createdAt: source.createdAt,
+        totalTests: source.totalTests,
+        avgPerformance: source.avgPerformance,
+        interactions: source.interactions,
+        mentalBalance: source.mentalBalance
+    };
+};
+
+const sanitizeConsciousnessSample = (entry) => {
+    if (!entry) {
+        return null;
+    }
+
+    const source = typeof entry.toJSON === 'function' ? entry.toJSON() : entry;
+
+    return {
+        sessionId: source.sessionId,
+        timestamp: source.timestamp,
+        emotionalState: source.emotionalState,
+        cognitiveLoad: source.cognitiveLoad,
+        attentionLevel: source.attentionLevel,
+        mentalBalance: source.mentalBalance,
+        dominantBrainwave: source.dominantBrainwave
+    };
+};
+
+const sanitizePsychologyTestSample = (test) => {
+    if (!test) {
+        return null;
+    }
+
+    const source = typeof test.toJSON === 'function' ? test.toJSON() : test;
+
+    return {
+        sessionId: source.sessionId,
+        testType: source.testType,
+        accuracy: source.accuracy,
+        difficulty: source.difficulty,
+        completionTime: source.completionTime,
+        performanceScore: source.performanceScore,
+        timestamp: source.timestamp
+    };
+};
+
+const demoSeasonalStyles = `
+        .portfolio-season-effects {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 35;
+        }
+
+        .portfolio-season-snow-layer,
+        .portfolio-season-balloon-layer {
+            position: absolute;
+            inset: 0;
+        }
+
+        .portfolio-season-snowflake {
+            position: absolute;
+            top: -14vh;
+            border-radius: 999px;
+            background: rgba(250, 253, 255, 0.9);
+            opacity: 0;
+            box-shadow: 0 0 16px rgba(255, 255, 255, 0.45);
+            filter: blur(0.3px);
+            animation-name: portfolioSnowfall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        .portfolio-season-balloon {
+            position: absolute;
+            background: transparent;
+            border: none;
+            padding: 0;
+            pointer-events: auto;
+            cursor: pointer;
+            animation-name: portfolioBalloonFloat;
+            animation-timing-function: ease-in-out;
+            animation-iteration-count: infinite;
+        }
+
+        .portfolio-season-balloon::before {
+            content: '';
+            position: absolute;
+            inset: 0 0 14px;
+            border-radius: 54% 54% 48% 48%;
+            background:
+                radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.45), transparent 28%),
+                var(--balloon-color, #F4C95D);
+            box-shadow:
+                inset -10px -16px 18px rgba(0, 0, 0, 0.15),
+                0 18px 32px rgba(0, 0, 0, 0.18);
+        }
+
+        .portfolio-season-balloon::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -26px;
+            width: 2px;
+            height: 28px;
+            background: rgba(248, 251, 255, 0.35);
+            transform: translateX(-50%);
+        }
+
+        .portfolio-season-balloon-knot {
+            position: absolute;
+            left: 50%;
+            bottom: 9px;
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            transform: translateX(-50%) rotate(45deg);
+            background: var(--balloon-shadow, rgba(0, 0, 0, 0.24));
+        }
+
+        .portfolio-season-balloon.is-jumping {
+            animation-name: portfolioBalloonFloat, portfolioBalloonJump;
+            animation-timing-function: ease-in-out, cubic-bezier(0.25, 0.9, 0.3, 1.22);
+            animation-iteration-count: infinite, 1;
+        }
+
+        body[data-season='christmas'] .hero h1,
+        body[data-season='christmas'] .header h1 {
+            background: linear-gradient(45deg, #C6454F, #1F8A70, #F4C95D);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        body[data-season='new-year'] .hero h1,
+        body[data-season='new-year'] .header h1 {
+            background: linear-gradient(45deg, #DCE8FF, #7ED7F7, #F4E6A9);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @keyframes portfolioSnowfall {
+            0% {
+                transform: translate3d(0, -14vh, 0) scale(var(--snow-scale, 1));
+                opacity: 0;
+            }
+
+            12% {
+                opacity: var(--snow-opacity, 0.82);
+            }
+
+            100% {
+                transform: translate3d(var(--snow-drift, 0vw), 112vh, 0) scale(var(--snow-scale, 1));
+                opacity: 0;
+            }
+        }
+
+        @keyframes portfolioBalloonFloat {
+            0%,
+            100% {
+                transform: translate3d(0, 0, 0) rotate(-2deg);
+            }
+
+            50% {
+                transform: translate3d(var(--float-drift, 8px), -14px, 0) rotate(2deg);
+            }
+        }
+
+        @keyframes portfolioBalloonJump {
+            0% {
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+
+            30% {
+                transform: translate3d(0, var(--jump-peak, -68px), 0) scale(1.06);
+            }
+
+            58% {
+                transform: translate3d(0, var(--jump-settle, -30px), 0) scale(0.99);
+            }
+
+            100% {
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .portfolio-season-balloon:nth-child(n + 5) {
+                display: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .portfolio-season-snowflake,
+            .portfolio-season-balloon,
+            .portfolio-season-balloon.is-jumping {
+                animation: none !important;
+                transform: none !important;
+            }
+
+            .portfolio-season-snowflake {
+                opacity: 0.7;
+            }
+        }
+`;
+
+const demoSeasonalScript = `
+        (function () {
+            const EFFECTS_ROOT_ID = 'portfolio-season-effects';
+            const BALLOON_COLORS = ['#D1495B', '#1F8A70', '#F4C95D', '#7ED7F7', '#8B5FBF', '#F08C55'];
+
+            const normalizeSeason = (season) => season === 'holiday' ? 'christmas' : season;
+            const randomBetween = (min, max) => Math.random() * (max - min) + min;
+            const randomInt = (min, max) => Math.floor(randomBetween(min, max + 1));
+
+            const removeEffects = () => {
+                const existing = document.getElementById(EFFECTS_ROOT_ID);
+                if (existing) {
+                    existing.remove();
+                }
+            };
+
+            const createSnowflake = () => {
+                const flake = document.createElement('span');
+                const size = randomBetween(4, 10);
+
+                flake.className = 'portfolio-season-snowflake';
+                flake.style.left = randomBetween(-4, 102).toFixed(2) + '%';
+                flake.style.width = size.toFixed(2) + 'px';
+                flake.style.height = size.toFixed(2) + 'px';
+                flake.style.animationDuration = randomBetween(9, 18).toFixed(2) + 's';
+                flake.style.animationDelay = '-' + randomBetween(0, 18).toFixed(2) + 's';
+                flake.style.setProperty('--snow-scale', randomBetween(0.65, 1.45).toFixed(2));
+                flake.style.setProperty('--snow-drift', randomBetween(-10, 10).toFixed(2) + 'vw');
+                flake.style.setProperty('--snow-opacity', randomBetween(0.38, 0.9).toFixed(2));
+                return flake;
+            };
+
+            const jumpBalloon = (balloon) => {
+                balloon.classList.remove('is-jumping');
+                void balloon.offsetWidth;
+                balloon.style.setProperty('--jump-peak', '-' + randomInt(52, 92) + 'px');
+                balloon.style.setProperty('--jump-settle', '-' + randomInt(20, 38) + 'px');
+                balloon.classList.add('is-jumping');
+
+                window.setTimeout(() => {
+                    balloon.classList.remove('is-jumping');
+                }, 960);
+            };
+
+            const createBalloon = (index) => {
+                const balloon = document.createElement('button');
+                const knot = document.createElement('span');
+                const color = BALLOON_COLORS[index % BALLOON_COLORS.length];
+                const side = index % 2 === 0 ? randomBetween(4, 18) : randomBetween(78, 92);
+
+                balloon.type = 'button';
+                balloon.className = 'portfolio-season-balloon';
+                balloon.setAttribute('aria-label', 'Celebrate the new year');
+                balloon.tabIndex = -1;
+                balloon.style.left = side.toFixed(2) + '%';
+                balloon.style.bottom = randomBetween(6, 18).toFixed(2) + 'vh';
+                balloon.style.width = randomBetween(38, 62).toFixed(2) + 'px';
+                balloon.style.height = randomBetween(62, 92).toFixed(2) + 'px';
+                balloon.style.animationDuration = randomBetween(4.5, 7.5).toFixed(2) + 's, 0.95s';
+                balloon.style.animationDelay = '-' + randomBetween(0, 6).toFixed(2) + 's, 0s';
+                balloon.style.setProperty('--balloon-color', color);
+                balloon.style.setProperty('--balloon-shadow', color);
+                balloon.style.setProperty('--float-drift', randomBetween(-10, 10).toFixed(2) + 'px');
+
+                knot.className = 'portfolio-season-balloon-knot';
+                balloon.append(knot);
+
+                balloon.addEventListener('click', () => {
+                    jumpBalloon(balloon);
+                });
+
+                return balloon;
+            };
+
+            const applyEffects = (season) => {
+                if (!document.body) {
+                    return;
+                }
+
+                removeEffects();
+
+                if (season !== 'christmas' && season !== 'new-year') {
+                    return;
+                }
+
+                const root = document.createElement('div');
+                const snowLayer = document.createElement('div');
+                const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const compactViewport = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
+                const snowCount = compactViewport ? 18 : 34;
+
+                root.id = EFFECTS_ROOT_ID;
+                root.className = 'portfolio-season-effects';
+                root.setAttribute('aria-hidden', 'true');
+                snowLayer.className = 'portfolio-season-snow-layer';
+
+                for (let index = 0; index < snowCount; index += 1) {
+                    snowLayer.append(createSnowflake());
+                }
+
+                root.append(snowLayer);
+
+                if (season === 'new-year' && !reducedMotion) {
+                    const balloonLayer = document.createElement('div');
+                    const balloonCount = compactViewport ? 4 : 6;
+
+                    balloonLayer.className = 'portfolio-season-balloon-layer';
+
+                    for (let index = 0; index < balloonCount; index += 1) {
+                        balloonLayer.append(createBalloon(index));
+                    }
+
+                    root.append(balloonLayer);
+                }
+
+                document.body.append(root);
+            };
+
+            const resolveSeason = () => {
+                const params = new URLSearchParams(window.location.search);
+                const querySeason = normalizeSeason(params.get('season'));
+
+                if (querySeason === 'christmas' || querySeason === 'new-year') {
+                    return querySeason;
+                }
+
+                try {
+                    const storedSeason = normalizeSeason(window.localStorage.getItem('portfolio-season'));
+                    if (storedSeason === 'christmas' || storedSeason === 'new-year') {
+                        return storedSeason;
+                    }
+                } catch (error) {
+                    console.warn('Season storage unavailable:', error);
+                }
+
+                const currentDate = new Date();
+                const month = currentDate.getMonth() + 1;
+                const day = currentDate.getDate();
+
+                if (month === 12 && day >= 20) return 'christmas';
+                if (month === 1 && day <= 7) return 'new-year';
+                return 'winter';
+            };
+
+            const applySeason = (season) => {
+                document.documentElement.dataset.season = season;
+                if (document.body) {
+                    document.body.dataset.season = season;
+                }
+                applyEffects(season);
+            };
+
+            window.__setPortfolioSeason = (nextSeason) => {
+                const normalizedSeason = normalizeSeason(nextSeason);
+                if (normalizedSeason !== 'christmas' && normalizedSeason !== 'new-year') {
+                    return false;
+                }
+
+                try {
+                    window.localStorage.setItem('portfolio-season', normalizedSeason);
+                } catch (error) {
+                    console.warn('Season storage unavailable:', error);
+                }
+
+                applySeason(normalizedSeason);
+                return true;
+            };
+
+            window.__clearPortfolioSeason = () => {
+                try {
+                    window.localStorage.removeItem('portfolio-season');
+                } catch (error) {
+                    console.warn('Season storage unavailable:', error);
+                }
+
+                applySeason(resolveSeason());
+            };
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', () => applySeason(resolveSeason()), { once: true });
+            } else {
+                applySeason(resolveSeason());
+            }
+        })();
+`;
 
 // GET /demo - Main demo page with psychology color scheme
 router.get('/', (req, res) => {
@@ -23,8 +420,14 @@ router.get('/', (req, res) => {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Psychology Backend Demo - Node.js + MongoDB Showcase</title>
-    <style>
+    <style nonce="${res.locals.cspNonce}">
         * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            min-height: 100%;
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #0F172A 100%);
+            overscroll-behavior-y: none;
+        }
         
         body {
             font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -33,7 +436,9 @@ router.get('/', (req, res) => {
             color: #F8FAFC;
             line-height: 1.6;
             min-height: 100vh;
+            overscroll-behavior-y: none;
         }
+${demoSeasonalStyles}
         
         .container {
             max-width: 1200px;
@@ -366,7 +771,19 @@ router.get('/', (req, res) => {
         </div>
     </div>
     
-    <script>
+    <script nonce="${res.locals.cspNonce}">
+        function formatDatabaseStatus(database) {
+            if (!database || typeof database !== 'object') {
+                return 'Unavailable';
+            }
+
+            if (typeof database.status === 'string' && database.status.length > 0) {
+                return database.status;
+            }
+
+            return database.isConnected ? 'Connected' : 'Unavailable';
+        }
+
         // Load status information
         async function loadStatus() {
             try {
@@ -374,7 +791,7 @@ router.get('/', (req, res) => {
                 const healthResponse = await fetch('/health');
                 const health = await healthResponse.json();
                 document.getElementById('server-status').textContent = health.status;
-                document.getElementById('db-status').textContent = health.database || 'Connected';
+                document.getElementById('db-status').textContent = formatDatabaseStatus(health.database);
                 
                 // Get session count
                 const sessionsResponse = await fetch('/demo/stats/sessions');
@@ -400,6 +817,9 @@ router.get('/', (req, res) => {
         // Refresh status every 30 seconds
         setInterval(loadStatus, 30000);
     </script>
+    <script nonce="${res.locals.cspNonce}">
+${demoSeasonalScript}
+    </script>
 </body>
 </html>`;
     
@@ -415,7 +835,13 @@ router.get('/api', (req, res) => {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>API Explorer - Psychology Backend</title>
-    <style>
+    <style nonce="${res.locals.cspNonce}">
+        html {
+            min-height: 100%;
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #0F172A 100%);
+            overscroll-behavior-y: none;
+        }
+
         body {
             font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
             margin: 0;
@@ -423,7 +849,10 @@ router.get('/api', (req, res) => {
             background-attachment: fixed;
             color: #F8FAFC;
             line-height: 1.6;
+            min-height: 100vh;
+            overscroll-behavior-y: none;
         }
+${demoSeasonalStyles}
         
         .header {
             background: rgba(255, 255, 255, 0.05);
@@ -644,7 +1073,30 @@ router.get('/api', (req, res) => {
         </div>
     </div>
     
-    <script>
+    <script nonce="${res.locals.cspNonce}">
+        function renderResponse(responseArea, statusClass, statusLine, payload) {
+            responseArea.replaceChildren();
+
+            const statusNode = document.createElement('div');
+            statusNode.className = statusClass;
+            statusNode.textContent = statusLine;
+
+            const payloadNode = document.createElement('pre');
+            payloadNode.textContent = payload;
+
+            responseArea.append(statusNode, payloadNode);
+        }
+
+        function renderError(responseArea, message) {
+            responseArea.replaceChildren();
+
+            const errorNode = document.createElement('div');
+            errorNode.className = 'error';
+            errorNode.textContent = message;
+
+            responseArea.append(errorNode);
+        }
+
         async function testEndpoint(method, path, responseId) {
             const responseArea = document.getElementById('response-' + responseId);
             
@@ -654,7 +1106,7 @@ router.get('/api', (req, res) => {
             }
             
             responseArea.style.display = 'block';
-            responseArea.innerHTML = '<span class="loading">Loading...</span>';
+            responseArea.textContent = 'Loading...';
             
             try {
                 const options = {
@@ -668,11 +1120,14 @@ router.get('/api', (req, res) => {
                 const data = await response.json();
                 
                 const statusClass = response.ok ? 'success' : 'error';
-                responseArea.innerHTML = 
-                    '<div class="' + statusClass + '">Status: ' + response.status + ' ' + response.statusText + '</div>' +
-                    '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+                renderResponse(
+                    responseArea,
+                    statusClass,
+                    'Status: ' + response.status + ' ' + response.statusText,
+                    JSON.stringify(data, null, 2)
+                );
             } catch (error) {
-                responseArea.innerHTML = '<div class="error">Error: ' + error.message + '</div>';
+                renderError(responseArea, 'Error: ' + error.message);
             }
         }
         
@@ -693,7 +1148,7 @@ router.get('/api', (req, res) => {
             
             const responseArea = document.getElementById('response-create-session');
             responseArea.style.display = 'block';
-            responseArea.innerHTML = '<span class="loading">Creating session...</span>';
+            responseArea.textContent = 'Creating session...';
             
             try {
                 const response = await fetch('/api/consciousness/session', {
@@ -707,13 +1162,19 @@ router.get('/api', (req, res) => {
                 const data = await response.json();
                 
                 const statusClass = response.ok ? 'success' : 'error';
-                responseArea.innerHTML = 
-                    '<div class="' + statusClass + '">Status: ' + response.status + ' ' + response.statusText + '</div>' +
-                    '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+                renderResponse(
+                    responseArea,
+                    statusClass,
+                    'Status: ' + response.status + ' ' + response.statusText,
+                    JSON.stringify(data, null, 2)
+                );
             } catch (error) {
-                responseArea.innerHTML = '<div class="error">Error: ' + error.message + '</div>';
+                renderError(responseArea, 'Error: ' + error.message);
             }
         }
+    </script>
+    <script nonce="${res.locals.cspNonce}">
+${demoSeasonalScript}
     </script>
 </body>
 </html>`;
@@ -743,15 +1204,15 @@ router.get('/database', asyncHandler(async (req, res) => {
         collections: {
             sessions: {
                 count: sessionCount,
-                sample: sampleSession
+                sample: sanitizeSessionSample(sampleSession)
             },
             consciousness: {
                 count: consciousnessCount,
-                sample: sampleConsciousness
+                sample: sanitizeConsciousnessSample(sampleConsciousness)
             },
             psychology_tests: {
                 count: testCount,
-                sample: sampleTest
+                sample: sanitizePsychologyTestSample(sampleTest)
             }
         },
         timestamp: new Date().toISOString()
@@ -947,7 +1408,7 @@ router.use((error, req, res, next) => {
     
     res.status(500).json({
         error: 'Demo functionality error',
-        message: error.message,
+        message: process.env.NODE_ENV === 'development' ? error.message : 'Unexpected demo route failure',
         timestamp: new Date().toISOString()
     });
 });

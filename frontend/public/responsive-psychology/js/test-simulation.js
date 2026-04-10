@@ -100,13 +100,11 @@ class PsychologyTestSuite {
             const delay = 2000 + Math.random() * 3000; // 2-5 second delay
             
             simulationArea.innerHTML = `
-                <div class="text-center">
-                    <h5 class="text-white">Get Ready...</h5>
-                    <p class="text-light">Click when the circle appears!</p>
-                    <div class="spinner-border text-primary" role="status">
-                        <span class="visually-hidden">Loading...</span>
-                    </div>
-                    <p class="text-muted mt-2">Test ${testCount + 1} of ${maxTests}</p>
+                <div class="rm-test-view">
+                    <div class="rm-spinner" role="status" aria-label="Preparing next test"></div>
+                    <h5 class="rm-test-title">Get Ready...</h5>
+                    <p class="rm-test-copy">Click when the response target appears.</p>
+                    <p class="rm-step-note">Test ${testCount + 1} of ${maxTests}</p>
                 </div>
             `;
             
@@ -115,14 +113,10 @@ class PsychologyTestSuite {
                 
                 const startTime = Date.now();
                 simulationArea.innerHTML = `
-                    <div class="text-center">
-                        <div class="reaction-target" 
-                             style="width: 100px; height: 100px; background: linear-gradient(45deg, #3B82F6, #06B6D4); 
-                                    border-radius: 50%; margin: 0 auto; cursor: pointer; 
-                                    transition: all 0.2s ease; border: 3px solid white;
-                                    box-shadow: 0 0 20px rgba(59, 130, 246, 0.6);" 
-                             data-start-time="${startTime}"></div>
-                        <h5 class="mt-3 text-white">CLICK NOW!</h5>
+                    <div class="rm-test-view">
+                        <div class="reaction-target rm-sim-target" data-start-time="${startTime}"></div>
+                        <h5 class="rm-test-title">CLICK NOW!</h5>
+                        <p class="rm-step-note">Respond as quickly as you can.</p>
                     </div>
                 `;
                 
@@ -149,16 +143,16 @@ class PsychologyTestSuite {
                         }
                         
                         simulationArea.innerHTML = `
-                            <div class="text-center">
-                                <div class="mb-3">
-                                    <i class="fas fa-stopwatch fa-2x text-success mb-2"></i>
-                                    <h5 class="text-success">${reactionTime}ms</h5>
-                                    <p class="text-light">${feedback}</p>
-                                    <small class="text-muted">Test ${testCount} of ${maxTests} complete</small>
+                            <div class="rm-test-view">
+                                <div class="rm-icon-circle">
+                                    <i class="fas fa-stopwatch"></i>
                                 </div>
+                                <h5 class="rm-test-title">${reactionTime}ms</h5>
+                                <p class="rm-test-copy">${feedback}</p>
+                                <p class="rm-step-note">Test ${testCount} of ${maxTests} complete</p>
                                 ${testCount < maxTests ? 
-                                    '<button class="btn btn-primary" onclick="window.continueReactionTest()">Next Test</button>' :
-                                    '<div class="spinner-border text-success mt-2"></div><p class="text-light mt-2">Calculating results...</p>'
+                                    '<button class="rm-primary-action" onclick="window.continueReactionTest()">Next Test</button>' :
+                                    '<div class="rm-spinner" role="status" aria-label="Calculating results"></div><p class="rm-step-note">Calculating results...</p>'
                                 }
                             </div>
                         `;
@@ -212,30 +206,26 @@ class PsychologyTestSuite {
         const simulationArea = document.getElementById('simulationArea');
         if (simulationArea) {
             simulationArea.innerHTML = `
-                <div class="text-center">
-                    <i class="fas fa-trophy fa-2x text-warning mb-3"></i>
-                    <h4 class="text-success">Reaction Test Complete!</h4>
-                    <div class="row g-3 mt-3">
-                        <div class="col-4">
-                            <div class="border rounded p-2">
-                                <small class="text-muted">Average</small>
-                                <div class="fw-bold text-info">${Math.round(average)}ms</div>
-                            </div>
+                <div class="rm-test-view">
+                    <div class="rm-icon-circle">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h4 class="rm-test-title">Reaction Test Complete</h4>
+                    <div class="rm-stat-grid">
+                        <div class="rm-stat-card">
+                            <div class="rm-stat-label">Average</div>
+                            <div class="rm-stat-value rm-stat-value-info">${Math.round(average)}ms</div>
                         </div>
-                        <div class="col-4">
-                            <div class="border rounded p-2">
-                                <small class="text-muted">Best</small>
-                                <div class="fw-bold text-success">${best}ms</div>
-                            </div>
+                        <div class="rm-stat-card">
+                            <div class="rm-stat-label">Best</div>
+                            <div class="rm-stat-value rm-stat-value-success">${best}ms</div>
                         </div>
-                        <div class="col-4">
-                            <div class="border rounded p-2">
-                                <small class="text-muted">Worst</small>
-                                <div class="fw-bold text-warning">${worst}ms</div>
-                            </div>
+                        <div class="rm-stat-card">
+                            <div class="rm-stat-label">Worst</div>
+                            <div class="rm-stat-value rm-stat-value-warning">${worst}ms</div>
                         </div>
                     </div>
-                    <p class="text-light mt-3">${this.getReactionAnalysis(average)}</p>
+                    <p class="rm-test-copy">${this.getReactionAnalysis(average)}</p>
                 </div>
             `;
         }
@@ -294,13 +284,12 @@ class PsychologyTestSuite {
             if (!this.isRunning || this.currentTest !== 'memory') return;
             
             simulationArea.innerHTML = `
-                <div class="text-center">
-                    <h5 class="text-white">Round ${round} - Watch the sequence</h5>
-                    <p class="text-light">Memorize the order of ${sequence.length} colors</p>
-                    <div id="memoryGrid" style="display: grid; grid-template-columns: repeat(3, 1fr); 
-                                                gap: 15px; width: 240px; margin: 20px auto;"></div>
-                    <div class="progress mt-3" style="height: 8px;">
-                        <div class="progress-bar bg-info" style="width: ${(round / maxRounds) * 100}%"></div>
+                <div class="rm-test-view">
+                    <h5 class="rm-test-title">Round ${round} - Watch the sequence</h5>
+                    <p class="rm-test-copy">Memorize the order of ${sequence.length} colors.</p>
+                    <div id="memoryGrid" class="rm-memory-grid"></div>
+                    <div class="rm-mini-progress">
+                        <div class="rm-mini-progress-bar" style="width: ${(round / maxRounds) * 100}%"></div>
                     </div>
                 </div>
             `;
@@ -310,12 +299,7 @@ class PsychologyTestSuite {
             
             colors.forEach((color, index) => {
                 const cell = document.createElement('div');
-                cell.style.cssText = `
-                    width: 70px; height: 70px; background: #333; border-radius: 12px; 
-                    cursor: pointer; transition: all 0.3s ease; border: 2px solid #555;
-                    display: flex; align-items: center; justify-content: center;
-                    font-weight: bold; color: #888;
-                `;
+                cell.className = 'rm-memory-cell';
                 cell.textContent = index + 1;
                 cell.addEventListener('click', () => {
                     if (!this.isRunning || this.currentTest !== 'memory') return;
@@ -419,11 +403,13 @@ class PsychologyTestSuite {
             const simulationArea = document.getElementById('simulationArea');
             if (simulationArea) {
                 simulationArea.innerHTML = `
-                    <div class="text-center">
-                        <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
-                        <h5 class="text-success">Perfect! Round ${round} Complete</h5>
-                        <p class="text-light">Get ready for round ${round + 1}</p>
-                        <div class="spinner-border text-success mt-2"></div>
+                    <div class="rm-test-view">
+                        <div class="rm-icon-circle">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h5 class="rm-test-title">Perfect! Round ${round} Complete</h5>
+                        <p class="rm-test-copy">Get ready for round ${round + 1}.</p>
+                        <div class="rm-spinner" role="status" aria-label="Loading next round"></div>
                     </div>
                 `;
             }
@@ -450,9 +436,70 @@ class PsychologyTestSuite {
     }
     
     showMemorySequence(sequence, userSequence, round, maxRounds) {
-        // Similar to initial showSequence but with updated parameters
-        // Implementation would be similar to the original showSequence method
-        console.log(`Continuing memory test - Round ${round}`);
+        if (!this.isRunning || this.currentTest !== 'memory') return;
+
+        const simulationArea = document.getElementById('simulationArea');
+        if (!simulationArea) return;
+
+        const colors = ['#3B82F6', '#06B6D4', '#F59E0B', '#10B981', '#F97316', '#EF4444'];
+
+        simulationArea.innerHTML = `
+            <div class="rm-test-view">
+                <h5 class="rm-test-title">Round ${round} - Watch the sequence</h5>
+                <p class="rm-test-copy">Memorize the order of ${sequence.length} colors.</p>
+                <div id="memoryGrid" class="rm-memory-grid"></div>
+                <div class="rm-mini-progress">
+                    <div class="rm-mini-progress-bar" style="width: ${(round / maxRounds) * 100}%"></div>
+                </div>
+            </div>
+        `;
+
+        const grid = document.getElementById('memoryGrid');
+        if (!grid) return;
+
+        colors.forEach((color, index) => {
+            const cell = document.createElement('div');
+            cell.className = 'rm-memory-cell';
+            cell.textContent = index + 1;
+            cell.addEventListener('click', () => {
+                if (!this.isRunning || this.currentTest !== 'memory') return;
+                this.handleMemoryClick(color, colors, userSequence, sequence, round, maxRounds);
+            });
+            grid.appendChild(cell);
+        });
+
+        let sequenceIndex = 0;
+        const showNextColor = () => {
+            if (!this.isRunning || this.currentTest !== 'memory') return;
+
+            if (sequenceIndex < sequence.length) {
+                const cells = grid.children;
+                const colorIndex = colors.indexOf(sequence[sequenceIndex]);
+
+                if (colorIndex !== -1 && cells[colorIndex]) {
+                    cells[colorIndex].style.background = colors[colorIndex];
+                    cells[colorIndex].style.transform = 'scale(1.1)';
+                    cells[colorIndex].style.boxShadow = `0 0 20px ${colors[colorIndex]}`;
+                    cells[colorIndex].style.color = 'white';
+
+                    this.safeSetTimeout(() => {
+                        if (!this.isRunning || this.currentTest !== 'memory') return;
+
+                        cells[colorIndex].style.background = '#333';
+                        cells[colorIndex].style.transform = 'scale(1)';
+                        cells[colorIndex].style.boxShadow = 'none';
+                        cells[colorIndex].style.color = '#888';
+
+                        sequenceIndex += 1;
+                        this.safeSetTimeout(showNextColor, 200);
+                    }, 800);
+                }
+            } else {
+                this.startUserInput(round);
+            }
+        };
+
+        this.safeSetTimeout(showNextColor, 1000);
     }
     
     completeMemoryTest(score, maxRounds) {
@@ -480,24 +527,22 @@ class PsychologyTestSuite {
         const simulationArea = document.getElementById('simulationArea');
         if (simulationArea) {
             simulationArea.innerHTML = `
-                <div class="text-center">
-                    <i class="fas fa-brain fa-2x text-info mb-3"></i>
-                    <h4 class="text-success">Memory Test Complete!</h4>
-                    <div class="row g-3 mt-3">
-                        <div class="col-6">
-                            <div class="border rounded p-2">
-                                <small class="text-muted">Rounds Completed</small>
-                                <div class="fw-bold text-success">${score}/${maxRounds}</div>
-                            </div>
+                <div class="rm-test-view">
+                    <div class="rm-icon-circle">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h4 class="rm-test-title">Memory Test Complete</h4>
+                    <div class="rm-stat-grid-two">
+                        <div class="rm-stat-card">
+                            <div class="rm-stat-label">Rounds Completed</div>
+                            <div class="rm-stat-value rm-stat-value-success">${score}/${maxRounds}</div>
                         </div>
-                        <div class="col-6">
-                            <div class="border rounded p-2">
-                                <small class="text-muted">Accuracy</small>
-                                <div class="fw-bold text-info">${Math.round(percentage)}%</div>
-                            </div>
+                        <div class="rm-stat-card">
+                            <div class="rm-stat-label">Accuracy</div>
+                            <div class="rm-stat-value rm-stat-value-info">${Math.round(percentage)}%</div>
                         </div>
                     </div>
-                    <p class="text-light mt-3">${this.getMemoryAnalysis(percentage)}</p>
+                    <p class="rm-test-copy">${this.getMemoryAnalysis(percentage)}</p>
                 </div>
             `;
         }
@@ -578,23 +623,17 @@ class PsychologyTestSuite {
             const colors = differentIndex === 0 ? [color2, color1] : [color1, color2];
             
             simulationArea.innerHTML = `
-                <div class="text-center">
-                    <h5 class="text-white">Color Perception Test ${total + 1}/${maxTests}</h5>
-                    <p class="text-light">Click the different color</p>
-                    <div style="display: flex; gap: 30px; justify-content: center; margin: 30px 0;">
-                        <div class="color-test-option" 
-                             style="width: 120px; height: 120px; background: ${colors[0]}; 
-                                    border-radius: 15px; cursor: pointer; border: 3px solid white;
-                                    transition: all 0.2s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.3);"></div>
-                        <div class="color-test-option"
-                             style="width: 120px; height: 120px; background: ${colors[1]}; 
-                                    border-radius: 15px; cursor: pointer; border: 3px solid white;
-                                    transition: all 0.2s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.3);"></div>
+                <div class="rm-test-view">
+                    <h5 class="rm-test-title">Color Perception Test ${total + 1}/${maxTests}</h5>
+                    <p class="rm-test-copy">Click the different color.</p>
+                    <div class="rm-color-choice-grid">
+                        <div class="color-test-option rm-color-choice" style="background: ${colors[0]};"></div>
+                        <div class="color-test-option rm-color-choice" style="background: ${colors[1]};"></div>
                     </div>
-                    <div class="progress mt-3" style="height: 8px;">
-                        <div class="progress-bar bg-info" style="width: ${(total / maxTests) * 100}%"></div>
+                    <div class="rm-mini-progress">
+                        <div class="rm-mini-progress-bar" style="width: ${(total / maxTests) * 100}%"></div>
                     </div>
-                    <small class="text-muted">Difficulty Level: ${difficulty}</small>
+                    <p class="rm-step-note">Difficulty Level: ${difficulty}</p>
                 </div>
             `;
             
@@ -659,24 +698,22 @@ class PsychologyTestSuite {
         const simulationArea = document.getElementById('simulationArea');
         if (simulationArea) {
             simulationArea.innerHTML = `
-                <div class="text-center">
-                    <i class="fas fa-palette fa-2x text-warning mb-3"></i>
-                    <h4 class="text-success">Color Test Complete!</h4>
-                    <div class="row g-3 mt-3">
-                        <div class="col-6">
-                            <div class="border rounded p-2">
-                                <small class="text-muted">Correct</small>
-                                <div class="fw-bold text-success">${correct}/${total}</div>
-                            </div>
+                <div class="rm-test-view">
+                    <div class="rm-icon-circle">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h4 class="rm-test-title">Color Test Complete</h4>
+                    <div class="rm-stat-grid-two">
+                        <div class="rm-stat-card">
+                            <div class="rm-stat-label">Correct</div>
+                            <div class="rm-stat-value rm-stat-value-success">${correct}/${total}</div>
                         </div>
-                        <div class="col-6">
-                            <div class="border rounded p-2">
-                                <small class="text-muted">Accuracy</small>
-                                <div class="fw-bold text-info">${Math.round(percentage)}%</div>
-                            </div>
+                        <div class="rm-stat-card">
+                            <div class="rm-stat-label">Accuracy</div>
+                            <div class="rm-stat-value rm-stat-value-info">${Math.round(percentage)}%</div>
                         </div>
                     </div>
-                    <p class="text-light mt-3">${this.getColorAnalysis(percentage)}</p>
+                    <p class="rm-test-copy">${this.getColorAnalysis(percentage)}</p>
                 </div>
             `;
         }
@@ -728,10 +765,12 @@ class PsychologyTestSuite {
             
             // Reset to default state
             simulationArea.innerHTML = `
-                <div class="text-center p-5">
-                    <i class="fas fa-play-circle fa-3x text-muted mb-3"></i>
-                    <h5 class="text-white">Select a psychology simulation to begin</h5>
-                    <p class="text-muted">Each test demonstrates different aspects of human cognition and perception</p>
+                <div class="rm-empty-state">
+                    <div class="rm-icon-circle">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <h5>Select a psychology simulation to begin</h5>
+                    <p>Each test demonstrates different aspects of human cognition and perception.</p>
                 </div>
             `;
         }
@@ -767,7 +806,7 @@ class PsychologyTestSuite {
         const profileBadge = document.getElementById('profileBadge');
         if (profileBadge) {
             profileBadge.textContent = 'Baseline';
-            profileBadge.className = 'badge badge-enhanced';
+            profileBadge.className = 'badge-enhanced badge-neutral';
         }
         
         // Clear stored results
@@ -798,7 +837,7 @@ class PsychologyTestSuite {
         const hasColor = colorPerception !== null;
         
         let profile = 'Baseline';
-        let badgeClass = 'badge badge-enhanced';
+        let badgeClass = 'badge-enhanced badge-neutral';
         
         if (hasReaction && hasMemory && hasColor) {
             // Calculate composite score
@@ -807,23 +846,23 @@ class PsychologyTestSuite {
             
             if (overallScore >= 85) {
                 profile = 'Cognitive Elite';
-                badgeClass = 'badge bg-success';
+                badgeClass = 'badge-enhanced badge-success';
             } else if (overallScore >= 70) {
                 profile = 'Sharp Mind';
-                badgeClass = 'badge bg-info';
+                badgeClass = 'badge-enhanced badge-info';
             } else if (overallScore >= 55) {
                 profile = 'Balanced Cognition';
-                badgeClass = 'badge bg-warning';
+                badgeClass = 'badge-enhanced badge-warning';
             } else if (overallScore >= 40) {
                 profile = 'Developing Skills';
-                badgeClass = 'badge bg-secondary';
+                badgeClass = 'badge-enhanced badge-secondary';
             } else {
                 profile = 'Needs Practice';
-                badgeClass = 'badge bg-danger';
+                badgeClass = 'badge-enhanced badge-danger';
             }
         } else if (hasReaction || hasMemory || hasColor) {
             profile = 'Partial Assessment';
-            badgeClass = 'badge bg-info';
+            badgeClass = 'badge-enhanced badge-info';
         }
         
         const profileBadge = document.getElementById('profileBadge');
@@ -849,37 +888,40 @@ class PsychologyTestSuite {
         }
         
         const toastId = 'toast-' + Date.now();
-        const bgClass = {
-            success: 'bg-success',
-            info: 'bg-info', 
-            warning: 'bg-warning',
-            danger: 'bg-danger'
-        }[type] || 'bg-info';
-        
-        const toastHTML = `
-            <div class="toast align-items-center text-white border-0 ${bgClass}" role="alert" id="${toastId}">
-                <div class="d-flex">
-                    <div class="toast-body">
-                        <i class="fas fa-brain me-2"></i>${message}
-                    </div>
-                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        const toneClass = {
+            success: 'rm-toast--success',
+            info: 'rm-toast--info',
+            warning: 'rm-toast--warning',
+            danger: 'rm-toast--danger'
+        }[type] || 'rm-toast--info';
+
+        const iconClass = {
+            success: 'fa-check-circle',
+            info: 'fa-brain',
+            warning: 'fa-triangle-exclamation',
+            danger: 'fa-circle-exclamation'
+        }[type] || 'fa-brain';
+
+        toastContainer.insertAdjacentHTML(
+            'beforeend',
+            `
+                <div class="rm-toast ${toneClass}" role="status" id="${toastId}">
+                    <i class="fas ${iconClass} mt-0.5"></i>
+                    <div>${message}</div>
+                    <button type="button" class="rm-toast-close" data-toast-close="${toastId}" aria-label="Close notification">
+                        <i class="fas fa-times text-xs"></i>
+                    </button>
                 </div>
-            </div>
-        `;
-        
-        toastContainer.innerHTML = toastHTML;
-        
-        if (typeof bootstrap !== 'undefined' && bootstrap.Toast) {
-            const toast = new bootstrap.Toast(document.getElementById(toastId));
-            toast.show();
-        }
-        
-        // Auto-remove after 3 seconds
+            `
+        );
+
+        const closeButton = toastContainer.querySelector(`[data-toast-close="${toastId}"]`);
+        closeButton?.addEventListener('click', () => {
+            document.getElementById(toastId)?.remove();
+        }, { once: true });
+
         this.safeSetTimeout(() => {
-            const toastElement = document.getElementById(toastId);
-            if (toastElement) {
-                toastElement.remove();
-            }
+            document.getElementById(toastId)?.remove();
         }, 3000);
     }
     

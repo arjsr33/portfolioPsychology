@@ -1,5 +1,36 @@
 // fullstack-psychology/backend/middleware/errors.js - Error Handling Middleware
+import crypto from 'crypto';
 import logger from '../utils/logger.js';
+
+const redactableKeys = ['authorization', 'cookie', 'password', 'token', 'useragent'];
+
+const summarizeForLogs = (value, depth = 0) => {
+    if (value == null || typeof value !== 'object') {
+        return value;
+    }
+
+    if (depth >= 2) {
+        return Array.isArray(value) ? `[array:${value.length}]` : '[object]';
+    }
+
+    if (Array.isArray(value)) {
+        return `[array:${value.length}]`;
+    }
+
+    return Object.fromEntries(
+        Object.entries(value).slice(0, 12).map(([key, entryValue]) => {
+            if (redactableKeys.includes(key.toLowerCase())) {
+                return [key, '[redacted]'];
+            }
+
+            if (key === 'results') {
+                return [key, '[omitted test payload]'];
+            }
+
+            return [key, summarizeForLogs(entryValue, depth + 1)];
+        })
+    );
+};
 
 // Custom error classes
 export class ValidationError extends Error {
@@ -39,7 +70,7 @@ export class RateLimitError extends Error {
 // Error response formatter
 const formatErrorResponse = (error, req) => {
     const timestamp = new Date().toISOString();
-    const requestId = req.id || `req_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+    const requestId = req.id || crypto.randomUUID();
     
     const baseResponse = {
         error: true,
@@ -84,9 +115,9 @@ export const errorHandler = (error, req, res, next) => {
         method: req.method,
         ip: req.ip,
         userAgent: req.get('User-Agent'),
-        body: req.body,
-        params: req.params,
-        query: req.query
+        body: summarizeForLogs(req.body),
+        params: summarizeForLogs(req.params),
+        query: summarizeForLogs(req.query)
     });
 
     let statusCode = 500;
@@ -292,7 +323,7 @@ export const createNotFoundError = (resource = 'Resource') => {
 // Request logging middleware for errors
 export const requestLogger = (req, res, next) => {
     // Add request ID for tracking
-    req.id = `req_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+    req.id = crypto.randomUUID();
     
     // Log incoming request
     logger.info('Incoming request:', {

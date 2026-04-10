@@ -1,10 +1,33 @@
 // fullstack-psychology/frontend/src/services/api.js - Backend API Service
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+const stripTrailingSlash = (value) => value.replace(/\/+$/, '');
+const stripApiSuffix = (value) => stripTrailingSlash(value).replace(/\/api$/, '');
+
+const resolveBackendOrigin = () => {
+  const configured = import.meta.env.VITE_API_URL || import.meta.env.VITE_BACKEND_URL;
+
+  if (configured) {
+    try {
+      return stripApiSuffix(new URL(configured, window.location.origin).toString());
+    } catch {
+      return stripApiSuffix(configured);
+    }
+  }
+
+  if (import.meta.env.DEV) {
+    return 'http://localhost:3001';
+  }
+
+  return window.location.origin;
+};
+
+const BACKEND_ORIGIN = resolveBackendOrigin();
+const API_BASE = `${BACKEND_ORIGIN}/api`;
 
 class PsychologyAPI {
   constructor() {
-    this.baseURL = `${API_BASE}/api`;
+    this.baseURL = API_BASE;
     this.timeout = 10000; // 10 second timeout
+    this.backendOrigin = BACKEND_ORIGIN;
   }
 
   // Helper method for making HTTP requests
@@ -199,8 +222,7 @@ class PsychologyAPI {
 
   // Health and Status
   async getHealth() {
-    // Health endpoint is not under /api path
-    const url = `${API_BASE}/health`;
+    const url = `${this.backendOrigin}/health`;
     try {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 5000);
@@ -226,6 +248,14 @@ class PsychologyAPI {
 
   async getStatus() {
     return this.request('/status', { timeout: 5000 });
+  }
+
+  getBackendDemoUrl() {
+    return `${this.backendOrigin}/demo`;
+  }
+
+  getBackendOrigin() {
+    return this.backendOrigin;
   }
 
   // Demo and Testing

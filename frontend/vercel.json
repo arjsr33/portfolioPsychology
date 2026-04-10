@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/interactive/:path*",
+      "destination": "/interactive/index.html"
+    }
+  ]
+}

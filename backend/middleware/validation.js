@@ -209,7 +209,7 @@ export const validateTestType = (req, res, next) => {
 
 // Validate psychology test data based on type
 export const validatePsychologyTest = (req, res, next) => {
-    const { testType } = req.body;
+    const testType = req.body.testType || req.path.split('/').pop();
     
     if (!testType) {
         return res.status(400).json({
@@ -259,7 +259,9 @@ export const validateSessionExists = async (req, res, next) => {
         logger.error('Error validating session existence:', error);
         res.status(500).json({
             error: 'Failed to validate session',
-            message: error.message
+            message: process.env.NODE_ENV === 'development'
+                ? error.message
+                : 'Session validation could not be completed'
         });
     }
 };

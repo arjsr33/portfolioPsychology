@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Psychology | Pure HTML, CSS, JavaScript, and Three.js</title>
+    <meta
+        name="description"
+        content="A pure HTML, CSS, JavaScript, and Three.js interpretation of the psychology portfolio, focused on perception, motion, hierarchy, and colour response."
+    >
+    <meta property="og:title" content="Visual Psychology">
+    <meta
+        property="og:description"
+        content="Explore the psychology portfolio expressed through semantic HTML, handcrafted CSS, vanilla JavaScript, and a visible Three.js perception stage."
+    >
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://arjunsreedharan.com/visual-psychology.html">
+    <meta name="theme-color" content="#102235">
+    <link rel="canonical" href="https://arjunsreedharan.com/visual-psychology.html">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/css/season-theme.css">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/animations.css">
+    <link rel="stylesheet" href="/css/color-psychology.css">
+    <link rel="stylesheet" href="/css/unified-navbar.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="/js/season-theme.js"></script>
+    <style>
+        .psychology-hero {
+            grid-template-columns: minmax(280px, 0.5fr) minmax(680px, 1.5fr);
+            gap: 1.45rem;
+            align-items: stretch;
+        }
+
+        .hero-visual {
+            width: 100%;
+            max-width: none;
+            height: auto;
+            display: flex;
+            justify-self: stretch;
+            align-self: stretch;
+        }
+
+        .hero-stage-shell {
+            position: relative;
+            width: 100%;
+            height: clamp(500px, 56vw, 760px);
+            border-radius: 28px;
+            overflow: hidden;
+            border: 1px solid rgba(146, 168, 179, 0.24);
+            background:
+                radial-gradient(circle at 20% 20%, var(--season-spot-1), transparent 18%),
+                radial-gradient(circle at 80% 15%, var(--season-spot-2), transparent 18%),
+                radial-gradient(circle at 72% 82%, var(--season-spot-3), transparent 20%),
+                radial-gradient(circle at 18% 84%, var(--season-spot-4), transparent 18%),
+                linear-gradient(180deg, rgba(15, 23, 32, 0.96), rgba(11, 17, 24, 0.98));
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.2);
+        }
+
+        #visual-hero-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .psychology-hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-visual {
+                width: 100%;
+                max-width: none;
+            }
+
+            .hero-stage-shell {
+                width: 100%;
+                max-width: 100%;
+                height: min(74vw, 560px);
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body class="psychology-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand">
+                <span class="nav-brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13.6 4.8C10.4 4.8 8 7.3 8 10.4c0 .6.1 1.2.3 1.8A4.7 4.7 0 0 0 5 16.7c0 2 1.2 3.8 3 4.5-.1.4-.2.8-.2 1.2 0 2.7 2.2 4.8 4.9 4.8 1 0 1.9-.3 2.7-.8V4.8h-1.8Z" fill="currentColor"/>
+                        <path d="M18.4 4.8c3.2 0 5.6 2.5 5.6 5.6 0 .6-.1 1.2-.3 1.8a4.7 4.7 0 0 1 3.3 4.5c0 2-1.2 3.8-3 4.5.1.4.2.8.2 1.2 0 2.7-2.2 4.8-4.9 4.8-1 0-1.9-.3-2.7-.8V4.8h1.8Z" fill="currentColor" opacity="0.94"/>
+                        <path d="M16 6.2v20.1" stroke="#EAF6F0" stroke-width="1.6" stroke-linecap="round" opacity="0.4"/>
+                    </svg>
+                </span>
+                <span>Psychology-Driven Development</span>
+            </a>
+            <div class="nav-center">
+                <ul class="nav-menu">
+                    <li><a href="/" class="nav-link">Home</a></li>
+                    <li><a href="/visual-psychology.html" class="nav-link active">Visual Psychology</a></li>
+                    <li><a href="/responsive-psychology/responsive.html" class="nav-link">Responsive Mind</a></li>
+                    <li><a href="/interactive/" class="nav-link">Interactive Cognition</a></li>
+                    <li><a href="/interactive/overview#subconscious-systems" class="nav-link">Subconscious Systems</a></li>
+                </ul>
+            </div>
+            <div class="nav-spacer" aria-hidden="true"></div>
+        </div>
+    </nav>
+
+    <div class="psychology-container">
+        <section class="psychology-hero" id="home">
+            <div class="hero-content">
+                <h1 class="hero-title">The Psychology of Visual Perception</h1>
+                <p class="hero-subtitle">How colour, motion, rhythm, and spatial order shape conscious attention</p>
+                <div class="hero-cta">
+                    <span class="micro-chip" data-season-label>Spring season</span>
+                </div>
+                <p class="hero-description">
+                    This layer proves the concept without frameworks. Semantic HTML, handcrafted CSS,
+                    vanilla JavaScript, and Three.js work together to explain why interfaces feel calm,
+                    memorable, or demanding.
+                </p>
+                <div class="hero-cta">
+                    <a href="#foundation" class="btn-primary">Explore perception</a>
+                    <a href="#demos" class="btn-secondary">Compare the next layers</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-stage-shell">
+                    <canvas id="visual-hero-canvas"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <div class="content-grid">
+            <nav class="section-nav">
+                <h3 class="nav-title">Psychology Concepts</h3>
+                <ul class="section-nav-menu">
+                    <li><a href="#foundation" class="section-nav-link" data-section="foundation">Foundation</a></li>
+                    <li><a href="#motion" class="section-nav-link" data-section="motion">Motion</a></li>
+                    <li><a href="#structure" class="section-nav-link" data-section="structure">Structure</a></li>
+                    <li><a href="#influence" class="section-nav-link" data-section="influence">Influence</a></li>
+                </ul>
+            </nav>
+
+            <main class="main-content">
+                <section class="content-section" id="foundation">
+                    <div class="section-header">
+                        <h2 class="section-title">The Mind's Architecture</h2>
+                        <div class="section-divider"></div>
+                    </div>
+                    <div class="section-body">
+                        <p class="section-intro">
+                            Consciousness does not read a page as isolated fragments. It constructs a
+                            mental map. Hierarchy, spacing, and semantic order determine what becomes
+                            obvious, what feels peripheral, and what gets remembered later.
+                        </p>
+                        <div class="insight-card">
+                            <h3 class="insight-title">Cognitive Processing Principles</h3>
+                            <div class="principles-grid">
+                                <div class="principle-item">
+                                    <div class="principle-icon">01</div>
+                                    <h4>Semantic recognition</h4>
+                                    <p>The brain groups meaning before it judges visual detail.</p>
+                                </div>
+                                <div class="principle-item">
+                                    <div class="principle-icon">02</div>
+                                    <h4>Hierarchical scanning</h4>
+                                    <p>Attention moves from the dominant signal toward supporting context.</p>
+                                </div>
+                                <div class="principle-item">
+                                    <div class="principle-icon">03</div>
+                                    <h4>Pattern anchoring</h4>
+                                    <p>Repeated forms create psychological safety and faster recognition.</p>
+                                </div>
+                                <div class="principle-item">
+                                    <div class="principle-icon">04</div>
+                                    <h4>Memory landmarks</h4>
+                                    <p>Strong visual anchors help users recall where meaning was found.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="code-example">
+                            <div class="code-header">
+                                <span class="code-title">Pure frontend insight</span>
+                                <span class="code-lang">HTML + CSS + JS</span>
+                            </div>
+                            <div class="code-content">
+                                <pre><code>When structure is clear, perception feels effortless.
+When rhythm is stable, the page feels trustworthy.
+When motion is guided, attention feels invited rather than forced.</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="content-section" id="motion">
+                    <div class="section-header">
+                        <h2 class="section-title">Movement and Attention</h2>
+                        <div class="section-divider"></div>
+                    </div>
+                    <div class="section-body">
+                        <p class="section-intro">
+                            Motion is one of the fastest ways to redirect attention. The important part
+                            is not simply animating more, but shaping the tempo so the user feels guided
+                            instead of overstimulated.
+                        </p>
+                        <div class="demo-showcase">
+                            <h3 class="demo-title">Motion patterns and mental effect</h3>
+                            <div class="motion-gallery">
+                                <div class="motion-demo">
+                                    <div class="motion-element circular-motion"></div>
+                                    <h4>Circular rhythm</h4>
+                                    <p>Loops encourage meditative focus and continuity.</p>
+                                </div>
+                                <div class="motion-demo">
+                                    <div class="motion-element floating-motion"></div>
+                                    <h4>Organic drift</h4>
+                                    <p>Slow drift lowers tension and feels biologically familiar.</p>
+                                </div>
+                                <div class="motion-demo">
+                                    <div class="motion-element morphing-motion"></div>
+                                    <h4>Shape change</h4>
+                                    <p>Transformation suggests learning, growth, and adaptation.</p>
+                                </div>
+                                <div class="motion-demo">
+                                    <div class="motion-element pulsing-motion"></div>
+                                    <h4>Pulse cue</h4>
+                                    <p>Rhythmic emphasis helps attention lock onto a signal.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="motion-explanation">
+                            <p>
+                                The hero now behaves like a visual cortex observatory. Optic signals,
+                                cortical lobes, and a focused lens core keep perception anchored on one
+                                intentional system.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="content-section" id="structure">
+                    <div class="section-header">
+                        <h2 class="section-title">Spatial Organisation and Mental Models</h2>
+                        <div class="section-divider"></div>
+                    </div>
+                    <div class="section-body">
+                        <p class="section-intro">
+                            Spatial arrangement shapes interpretation. Good structure feels like a map of
+                            thought, where emphasis, grouping, and whitespace lower cognitive friction.
+                        </p>
+                        <div class="structure-grid">
+                            <div class="structure-card">
+                                <div class="structure-icon">A</div>
+                                <h4>Grid thinking</h4>
+                                <p>Predictable placement reduces search effort and supports comparison.</p>
+                            </div>
+                            <div class="structure-card">
+                                <div class="structure-icon">B</div>
+                                <h4>Reading flow</h4>
+                                <p>Rhythm guides the eye through idea, evidence, and outcome.</p>
+                            </div>
+                            <div class="structure-card">
+                                <div class="structure-icon">C</div>
+                                <h4>Depth cues</h4>
+                                <p>Layering and translucency make importance legible at a glance.</p>
+                            </div>
+                            <div class="structure-card">
+                                <div class="structure-icon">D</div>
+                                <h4>Repetition</h4>
+                                <p>Recurring patterns create continuity across complex experiences.</p>
+                            </div>
+                        </div>
+                        <div class="insight-card">
+                            <h3 class="insight-title">Why this matters</h3>
+                            <p>
+                                When layout mirrors how the mind already groups information, the interface
+                                feels intuitive. That is why this pure implementation focuses so heavily on
+                                spacing, proportional rhythm, and sustained contrast control.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="content-section" id="influence">
+                    <div class="section-header">
+                        <h2 class="section-title">Colour Psychology and Emotional Response</h2>
+                        <div class="section-divider"></div>
+                    </div>
+                    <div class="section-body">
+                        <p class="section-intro">
+                            The palette has been deliberately restrained. Observatory blues and mist tones
+                            build trust, reflective plum adds depth, sage softens intensity, and amber is
+                            reserved for moments that need action or directional focus.
+                        </p>
+                        <div class="color-showcase">
+                            <h3 class="color-title">Colour to cognition links</h3>
+                            <div class="color-connections">
+                                <div class="color-connection creative">
+                                    <div class="color-swatch"></div>
+                                    <div class="color-info">
+                                        <h4>Reflective plum</h4>
+                                        <p>Signals introspection, depth, and creative reasoning.</p>
+                                    </div>
+                                </div>
+                                <div class="color-connection energetic">
+                                    <div class="color-swatch"></div>
+                                    <div class="color-info">
+                                        <h4>Cognitive teal</h4>
+                                        <p>Balances calm attention with active curiosity.</p>
+                                    </div>
+                                </div>
+                                <div class="color-connection calm">
+                                    <div class="color-swatch"></div>
+                                    <div class="color-info">
+                                        <h4>Mist blue</h4>
+                                        <p>Supports clarity, trust, and analytical stability.</p>
+                                    </div>
+                                </div>
+                                <div class="color-connection attention">
+                                    <div class="color-swatch"></div>
+                                    <div class="color-info">
+                                        <h4>Measured amber</h4>
+                                        <p>Creates directional emphasis without overwhelming the page.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="psychology-summary">
+                            <p>
+                                The goal is engagement with credibility. A psychology project should feel
+                                immersive, but it also needs to feel trustworthy. That is why the palette
+                                now favors composed contrast over bright neon spectacle.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <section class="skills-showcase" id="demos">
+            <div class="skills-header">
+                <h2 class="skills-title">Explore the next development layers</h2>
+                <p class="skills-subtitle">
+                    The same psychology concept continues through a Tailwind version, a React version,
+                    and a backend systems layer.
+                </p>
+            </div>
+
+            <div class="skills-grid">
+                <a href="/responsive-psychology/responsive.html" class="skill-card level-2">
+                    <div class="skill-header">
+                        <div class="skill-icons">
+                            <i class="fab fa-bootstrap"></i>
+                            <i class="fab fa-js-square"></i>
+                        </div>
+                        <span class="skill-level">Level 2</span>
+                    </div>
+                    <div class="skill-content">
+                        <h3 class="skill-title">Responsive Mind</h3>
+                        <p class="skill-description">
+                            Tailwind and vanilla JavaScript rebuild the same design system with framework
+                            structure, simulation controls, and component behaviour.
+                        </p>
+                        <div class="skill-tech">
+                            <span class="tech-badge">Tailwind patterns</span>
+                            <span class="tech-badge">DOM manipulation</span>
+                            <span class="tech-badge">Interactive simulations</span>
+                        </div>
+                    </div>
+                    <div class="skill-footer">
+                        <span class="skill-cta">Explore the framework layer -></span>
+                    </div>
+                </a>
+
+                <a href="/interactive/" class="skill-card level-3">
+                    <div class="skill-header">
+                        <div class="skill-icons">
+                            <i class="fab fa-react"></i>
+                            <i class="fas fa-wave-square"></i>
+                        </div>
+                        <span class="skill-level">Level 3</span>
+                    </div>
+                    <div class="skill-content">
+                        <h3 class="skill-title">Interactive Cognition</h3>
+                        <p class="skill-description">
+                            React adds live state, route-specific metadata, API-backed monitoring, and a
+                            cognition stage that responds to mental state.
+                        </p>
+                        <div class="skill-tech">
+                            <span class="tech-badge">React hooks</span>
+                            <span class="tech-badge">Three.js integration</span>
+                            <span class="tech-badge">API orchestration</span>
+                        </div>
+                    </div>
+                    <div class="skill-footer">
+                        <span class="skill-cta">Explore the reactive layer -></span>
+                    </div>
+                </a>
+
+                <a href="/interactive/overview#subconscious-systems" class="skill-card full-stack">
+                    <div class="skill-header">
+                        <div class="skill-icons">
+                            <i class="fas fa-server"></i>
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <span class="skill-level">System layer</span>
+                    </div>
+                    <div class="skill-content">
+                        <h3 class="skill-title">Subconscious Systems</h3>
+                        <p class="skill-description">
+                            Node.js, Express, MongoDB, analytics, and validation explain the system that
+                            supports the visible psychology experience.
+                        </p>
+                        <div class="skill-tech">
+                            <span class="tech-badge">Express APIs</span>
+                            <span class="tech-badge">MongoDB persistence</span>
+                            <span class="tech-badge">Operational health</span>
+                        </div>
+                    </div>
+                    <div class="skill-footer">
+                        <span class="skill-cta">Inspect the backend story -></span>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4 class="footer-title">Pure implementation focus</h4>
+                    <ul class="footer-list">
+                        <li>Semantic HTML structure</li>
+                        <li>Custom CSS hierarchy and rhythm</li>
+                        <li>Vanilla JavaScript interactions</li>
+                        <li>Visible Three.js perception stage</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Psychology ideas</h4>
+                    <ul class="footer-list">
+                        <li>Attention guidance</li>
+                        <li>Motion and cognitive load</li>
+                        <li>Memory anchoring</li>
+                        <li>Colour and emotional framing</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Why this page matters</h4>
+                    <div class="tech-showcase">
+                        <span class="tech-highlight">No framework shell</span>
+                        <span class="tech-highlight">Handcrafted layout</span>
+                        <span class="tech-highlight">Psychology narrative</span>
+                        <span class="tech-highlight">Three.js motion</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Pure frontend craft as the foundation of the portfolio progression.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/navigation.js"></script>
+    <script type="module" src="/js/visual-three.js"></script>
+</body>
+</html>

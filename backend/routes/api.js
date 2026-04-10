@@ -278,7 +278,7 @@ router.post('/demo-data', asyncHandler(async (req, res) => {
         let testResults;
         
         switch (testType) {
-            case 'reaction_time':
+            case 'reaction_time': {
                 const attempts = Array.from({length: 5}, () => Math.floor(Math.random() * 200) + 200);
                 testResults = {
                     attempts,
@@ -288,6 +288,7 @@ router.post('/demo-data', asyncHandler(async (req, res) => {
                     consistency: 0.8 + Math.random() * 0.2
                 };
                 break;
+            }
             case 'memory_sequence':
                 testResults = {
                     rounds: [
