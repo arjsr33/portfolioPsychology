@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 
+import brainPathData from './assets/brain-paths.json';
+
 const pathCache = new Map();
 let particleTextureCache = null;
 
@@ -58,22 +60,12 @@ function matchesRegion(center, region, thresholds) {
   }
 }
 
-async function loadCurvePaths(url = '/data/brain-paths.json') {
-  if (!pathCache.has(url)) {
-    pathCache.set(
-      url,
-      fetch(url)
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error(`Failed to load synapse data: ${response.status}`);
-          }
-          return response.json();
-        })
-        .then((payload) => payload.paths || [])
-    );
+async function loadCurvePaths(cacheKey = 'bundled-brain-paths') {
+  if (!pathCache.has(cacheKey)) {
+    pathCache.set(cacheKey, Promise.resolve(brainPathData.paths || []));
   }
 
-  return pathCache.get(url);
+  return pathCache.get(cacheKey);
 }
 
 function buildCurves(paths, { region = 'all', scale = 18, centerMode = 'region' }) {
@@ -117,7 +109,8 @@ function buildCurves(paths, { region = 'all', scale = 18, centerMode = 'region' 
   if (!filteredPaths.length) {
     return {
       curves: [],
-      size: new THREE.Vector3(1, 1, 1)
+      size: new THREE.Vector3(1, 1, 1),
+      points: []
     };
   }
 
@@ -127,12 +120,17 @@ function buildCurves(paths, { region = 'all', scale = 18, centerMode = 'region' 
   });
   const bounds = centerMode === 'global' ? allBounds : filteredBounds;
   const offset = bounds.getCenter(new THREE.Vector3());
+  const centeredPoints = [];
+  const centeredCurves = filteredPaths.map((points) => {
+    const centeredPath = points.map((point) => point.clone().sub(offset));
+    centeredPoints.push(...centeredPath);
+    return new THREE.CatmullRomCurve3(centeredPath);
+  });
 
   return {
-    curves: filteredPaths.map((points) =>
-      new THREE.CatmullRomCurve3(points.map((point) => point.clone().sub(offset)))
-    ),
-    size: bounds.getSize(new THREE.Vector3())
+    curves: centeredCurves,
+    size: bounds.getSize(new THREE.Vector3()),
+    points: centeredPoints
   };
 }
 
@@ -155,7 +153,7 @@ export async function attachBrainSynapseField(
   } = {}
 ) {
   const paths = await loadCurvePaths();
-  const { curves, size } = buildCurves(paths, { region, scale, centerMode });
+  const { curves, size, points } = buildCurves(paths, { region, scale, centerMode });
   const classicStyle = renderStyle === 'classic';
   const referenceStyle = renderStyle === 'reference';
   const pointStyle = referenceStyle || !classicStyle;
@@ -172,7 +170,9 @@ export async function attachBrainSynapseField(
     transparent: true,
     opacity: tubeOpacity,
     blending: classicStyle || referenceStyle ? THREE.AdditiveBlending : THREE.NormalBlending,
-    depthWrite: false
+    depthTest: !(classicStyle || referenceStyle),
+    depthWrite: false,
+    toneMapped: false
   });
 
   const innerTubeMaterial = new THREE.MeshBasicMaterial({
@@ -180,7 +180,9 @@ export async function attachBrainSynapseField(
     transparent: true,
     opacity: Math.min(1, tubeOpacity * (classicStyle || referenceStyle ? 1.8 : 1.15)),
     blending: THREE.AdditiveBlending,
-    depthWrite: false
+    depthTest: !(classicStyle || referenceStyle),
+    depthWrite: false,
+    toneMapped: false
   });
 
   const particleData = [];
@@ -196,7 +198,9 @@ export async function attachBrainSynapseField(
       transparent: true,
       opacity: 0.82,
       blending: THREE.AdditiveBlending,
-      depthWrite: false
+      depthTest: false,
+      depthWrite: false,
+      toneMapped: false
     });
   } else {
     const particlePositions = new Float32Array(curves.length * particleDensity * 3);
@@ -209,20 +213,25 @@ export async function attachBrainSynapseField(
       transparent: true,
       opacity: referenceStyle ? 0.32 : 0.18,
       blending: THREE.AdditiveBlending,
+      depthTest: !referenceStyle,
       depthWrite: false,
+      toneMapped: false,
       alphaTest: 0.02
     });
     particleGeometry.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
   }
 
+  const referenceThicknessScale = referenceStyle ? Math.max(1, scale) : 1;
+
   curves.forEach((curve) => {
     const outerRadius = classicStyle
       ? (0.008 + Math.random() * 0.016) * thicknessScale
       : (
-          (referenceStyle ? 0.00095 : 0.0018) +
-          Math.random() * (referenceStyle ? 0.00035 : 0.0025)
+          (referenceStyle ? 0.00085 : 0.0018) +
+          Math.random() * (referenceStyle ? 0.00038 : 0.0025)
         ) *
-        thicknessScale;
+        thicknessScale *
+        referenceThicknessScale;
     const innerRadius = outerRadius * (classicStyle ? 0.35 : referenceStyle ? 0.5 : 0.44);
     const outerTube = new THREE.Mesh(
       new THREE.TubeGeometry(curve, 72, outerRadius, 6, false),
@@ -263,6 +272,7 @@ export async function attachBrainSynapseField(
   return {
     group,
     sourceSize: size.clone(),
+    sourcePoints: points.map((point) => point.clone()),
     setBaseScale(nextScale) {
       if (nextScale instanceof THREE.Vector3) {
         baseScale.copy(nextScale);

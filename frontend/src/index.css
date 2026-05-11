@@ -454,6 +454,7 @@ p {
 
 .three-stage {
   position: relative;
+  height: clamp(500px, 56vw, 760px);
   min-height: clamp(500px, 56vw, 760px);
   border-radius: 28px;
   overflow: hidden;
@@ -545,6 +546,7 @@ p {
   }
 
   .three-stage {
+    height: 420px;
     min-height: 420px;
   }
 }

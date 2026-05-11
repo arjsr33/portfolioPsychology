@@ -2,33 +2,12 @@ import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
-import { attachBrainSynapseField } from '../lib/brainSynapseField.js';
-
-const regionConfigMap = {
-  cognition: {
-    camera: new THREE.Vector3(0, 0, 0.36),
-    intensity: 1.08
-  },
-  subconscious: {
-    camera: new THREE.Vector3(0, 0, 0.38),
-    intensity: 1.03
-  }
-};
-
-const disposeScene = (root) => {
-  root.traverse((child) => {
-    if (child.geometry) {
-      child.geometry.dispose();
-    }
-    if (child.material) {
-      const materials = Array.isArray(child.material) ? child.material : [child.material];
-      materials.forEach((material) => {
-        material.map?.dispose?.();
-        material.dispose?.();
-      });
-    }
-  });
-};
+import {
+  attachRigSynapseField,
+  createBrainSpace,
+  disposeObjectTree,
+  getSynapseRegionConfig
+} from '../brain/rig.js';
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
@@ -64,7 +43,7 @@ const ReactThreeStage = ({
       return undefined;
     }
 
-    const config = regionConfigMap[region] || regionConfigMap.cognition;
+    const config = getSynapseRegionConfig(region);
     const renderer = new THREE.WebGLRenderer({
       canvas,
       antialias: true,
@@ -77,6 +56,8 @@ const ReactThreeStage = ({
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color('#000000');
+    const brainSpace = createBrainSpace(`${region}-brain-cutaway`);
+    scene.add(brainSpace);
 
     const camera = new THREE.PerspectiveCamera(58, 1, 0.001, 5);
     camera.position.copy(config.camera);
@@ -84,15 +65,18 @@ const ReactThreeStage = ({
     const controls = new OrbitControls(camera, canvas);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
-    controls.enablePan = false;
+    controls.enablePan = true;
+    controls.screenSpacePanning = true;
+    controls.panSpeed = 0.46;
     controls.enableZoom = true;
-    controls.minDistance = 0.22;
-    controls.maxDistance = 0.85;
+    controls.minDistance = 0.035;
+    controls.maxDistance = 1.05;
     controls.autoRotate = false;
     controls.target.set(0, 0, 0);
 
     let mounted = true;
     let animationFrame = 0;
+    let contextField = null;
     let synapseField = null;
 
     const resize = () => {
@@ -105,18 +89,23 @@ const ReactThreeStage = ({
       renderer.setSize(rect.width, rect.height, false);
     };
 
-    attachBrainSynapseField(scene, {
-      color: '#2f7cf6',
-      region,
-      centerMode: 'region',
-      renderStyle: 'reference',
-      scale: 1,
-      yOffset: 0,
-      tubeOpacity: 0.16,
-      particleDensity: 10,
-      particleSize: 0.008,
-      thicknessScale: 1,
-      driftSpeed: 0
+    attachRigSynapseField(brainSpace, {
+      mode: 'context',
+      color: '#31556a',
+      region: 'all'
+    })
+      .then((field) => {
+        contextField = field;
+        contextField.setIntensity(0.72);
+      })
+      .catch((error) => {
+        console.error('Failed to attach synapse context field:', error);
+      });
+
+    attachRigSynapseField(brainSpace, {
+      mode: 'cutaway',
+      color: '#7ed7f7',
+      region
     })
       .then((field) => {
         synapseField = field;
@@ -137,6 +126,7 @@ const ReactThreeStage = ({
       const time = performance.now() * 0.001;
 
       controls.update();
+      contextField?.update(time, activity * 0.55, 1);
       synapseField?.update(time, activity * (0.92 + pulse * 0.35), 1);
 
       renderer.render(scene, camera);
@@ -152,8 +142,9 @@ const ReactThreeStage = ({
       window.cancelAnimationFrame(animationFrame);
       window.removeEventListener('resize', resize);
       controls.dispose();
+      contextField?.dispose();
       synapseField?.dispose();
-      disposeScene(scene);
+      disposeObjectTree(scene);
       renderer.dispose();
     };
   }, [region]);

@@ -3,7 +3,9 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
-import { attachBrainSynapseField } from '../lib/brainSynapseField.js';
+import brainHubModelUrl from './assets/brain-hub.glb?url';
+import { createCorticalFiberField } from './corticalFiberField.js';
+import { createBrainSpace, normalizeBrainModel } from './rig.js';
 
 const canvas = document.getElementById('home-stage-canvas');
 
@@ -17,7 +19,7 @@ if (canvas) {
     const renderer = new THREE.WebGLRenderer({
         canvas,
         antialias: true,
-        alpha: true,
+        alpha: false,
         powerPreference: 'high-performance'
     });
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -34,13 +36,16 @@ if (canvas) {
     const bubbleSubtitleEl = bubbleEl.querySelector('span');
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 80);
+    scene.background = new THREE.Color('#050b10');
+    const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 80);
     camera.position.set(6.7, 2.1, 11.4);
 
     const controls = new OrbitControls(camera, canvas);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
-    controls.enablePan = false;
+    controls.enablePan = true;
+    controls.screenSpacePanning = true;
+    controls.panSpeed = 0.42;
     controls.minDistance = 7.5;
     controls.maxDistance = 18;
     controls.autoRotate = true;
@@ -52,18 +57,16 @@ if (canvas) {
     const tmpVec = new THREE.Vector3();
 
     const root = new THREE.Group();
+    const brainSpace = createBrainSpace('home-brain-rig');
     const modelGroup = new THREE.Group();
-    const seamGroup = new THREE.Group();
     const hitGroup = new THREE.Group();
     scene.add(root);
-    root.add(modelGroup);
-    root.add(seamGroup);
-    root.add(hitGroup);
+    root.add(brainSpace);
+    brainSpace.add(modelGroup);
+    brainSpace.add(hitGroup);
     const overlayMeshes = [];
     const brainMaterials = [];
-    let seamMaterialRef = null;
-    let synapseField = null;
-    let primaryBrainMesh = null;
+    let corticalFiberField = null;
 
     const state = {
         loaded: false,
@@ -184,7 +187,7 @@ if (canvas) {
             if (copyEl) {
                 copyEl.textContent = 'The home scene now starts as a readable outer brain shell and resolves into the neuron field as you zoom inward. Each mapped region still highlights on the cortex before it opens its own page.';
             }
-            stageLinks.forEach((link) => link.classList.remove('is-active'));
+            stageLinks.forEach((link) => link.classList.remove('is-active', 'is-selected'));
             return;
         }
 
@@ -208,6 +211,7 @@ if (canvas) {
         }
         stageLinks.forEach((link, linkIndex) => {
             link.classList.toggle('is-active', linkIndex === index);
+            link.classList.toggle('is-selected', linkIndex === index);
         });
     }
 
@@ -232,49 +236,6 @@ if (canvas) {
         scene.add(ambient, key, fill, rim);
     }
 
-    function fitSynapseFieldToBrain(field = synapseField, brainMesh = primaryBrainMesh) {
-        if (!field || !brainMesh) {
-            return;
-        }
-
-        if (!brainMesh.geometry.boundingBox) {
-            brainMesh.geometry.computeBoundingBox();
-        }
-
-        const localBox = brainMesh.geometry.boundingBox;
-        const localCenter = localBox.getCenter(new THREE.Vector3());
-        const localSize = localBox.getSize(new THREE.Vector3());
-        const sourceSize = field.sourceSize;
-        const uniformScale = Math.min(
-            (localSize.x * brainMesh.scale.x) / Math.max(sourceSize.x, 0.001),
-            (localSize.y * brainMesh.scale.y) / Math.max(sourceSize.y, 0.001),
-            (localSize.z * brainMesh.scale.z) / Math.max(sourceSize.z, 0.001)
-        ) * 0.76;
-        const fitScale = new THREE.Vector3(uniformScale, uniformScale, uniformScale);
-        field.setBaseScale(fitScale);
-        field.setPosition(
-            brainMesh.position.clone().add(localCenter.clone().multiply(brainMesh.scale))
-        );
-        field.group.rotation.set(0, 0, 0);
-        field.group.quaternion.identity();
-        const targetParent = brainMesh.parent || modelGroup;
-        if (field.group.parent !== targetParent) {
-            field.group.parent?.remove(field.group);
-            targetParent.add(field.group);
-        }
-    }
-
-    function normalizeModel(model) {
-        const box = new THREE.Box3().setFromObject(model);
-        const center = box.getCenter(new THREE.Vector3());
-        const size = box.getSize(new THREE.Vector3());
-        const maxDimension = Math.max(size.x, size.y, size.z);
-        const scale = 4.8 / maxDimension;
-        model.scale.setScalar(scale);
-        model.position.set(-center.x * scale, -center.y * scale + 0.12, -center.z * scale);
-        model.updateMatrixWorld(true);
-    }
-
     function createNeutralBrainMaterial(color, roughness = 0.68) {
         const material = new THREE.MeshPhysicalMaterial({
             color,
@@ -284,50 +245,12 @@ if (canvas) {
             clearcoat: 0.08,
             clearcoatRoughness: 0.5,
             transparent: true,
-            opacity: 0.94
+            opacity: 0.98,
+            depthWrite: true
         });
-        material.userData.baseOpacity = 0.94;
+        material.userData.baseOpacity = 0.98;
         brainMaterials.push(material);
         return material;
-    }
-
-    function addSeamLines() {
-        const seamMaterial = new THREE.MeshStandardMaterial({
-            color: palette.seam,
-            emissive: palette.seam.clone().multiplyScalar(0.04),
-            roughness: 0.58,
-            metalness: 0.04
-        });
-        seamMaterial.transparent = true;
-        seamMaterial.opacity = 0.92;
-        seamMaterial.userData.baseOpacity = 0.92;
-        seamMaterialRef = seamMaterial;
-
-        const curves = [
-            [
-                new THREE.Vector3(0, 2.05, 0.02),
-                new THREE.Vector3(0.08, 1.25, 0.06),
-                new THREE.Vector3(0.04, 0.25, 0.08),
-                new THREE.Vector3(0.02, -0.92, 0.18)
-            ],
-            [
-                new THREE.Vector3(-1.15, 1.42, 0.05),
-                new THREE.Vector3(-1.1, 1.0, -0.55),
-                new THREE.Vector3(-1.02, 0.48, -0.98),
-                new THREE.Vector3(-0.82, -0.08, -1.12)
-            ],
-            [
-                new THREE.Vector3(1.15, 1.42, 0.05),
-                new THREE.Vector3(1.1, 1.0, -0.55),
-                new THREE.Vector3(1.02, 0.48, -0.98),
-                new THREE.Vector3(0.82, -0.08, -1.12)
-            ]
-        ];
-
-        curves.forEach((points) => {
-            const geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 44, 0.042, 8, false);
-            seamGroup.add(new THREE.Mesh(geometry, seamMaterial));
-        });
     }
 
     function createRegionHighlightMaterial(config) {
@@ -348,34 +271,42 @@ if (canvas) {
 
         material.onBeforeCompile = (shader) => {
             shader.uniforms.hemisphereSide = { value: config.hemisphere === 'left' ? -1 : 1 };
-            shader.uniforms.depthSide = { value: config.depth === 'front' ? -1 : 1 };
-            shader.uniforms.edgeSoftness = { value: 3.5 };
-            shader.uniforms.sliceBias = { value: 1.2 };
+            shader.uniforms.depthSide = { value: config.depth === 'front' ? 1 : -1 };
+            shader.uniforms.regionCenter = { value: config.hitPosition.clone() };
+            shader.uniforms.regionRadius = {
+                value: new THREE.Vector3(...config.hitScale).multiply(new THREE.Vector3(1.18, 1.08, 1.18))
+            };
+            shader.uniforms.edgeSoftness = { value: 0.26 };
+            shader.uniforms.sliceBias = { value: 0 };
 
             shader.vertexShader = `
-                varying vec3 vRegionPosition;
+                varying vec3 vRegionWorldPosition;
             ` + shader.vertexShader.replace(
                 '#include <begin_vertex>',
                 `
                     #include <begin_vertex>
-                    vRegionPosition = transformed;
+                    vRegionWorldPosition = (modelMatrix * vec4(transformed, 1.0)).xyz;
                 `
             );
 
             shader.fragmentShader = `
                 uniform float hemisphereSide;
                 uniform float depthSide;
+                uniform vec3 regionCenter;
+                uniform vec3 regionRadius;
                 uniform float edgeSoftness;
                 uniform float sliceBias;
-                varying vec3 vRegionPosition;
+                varying vec3 vRegionWorldPosition;
             ` + shader.fragmentShader.replace(
                 'vec4 diffuseColor = vec4( diffuse, opacity );',
                 `
-                    float hemisphereValue = vRegionPosition.x * hemisphereSide;
-                    float depthValue = vRegionPosition.y * depthSide;
+                    float hemisphereValue = vRegionWorldPosition.x * hemisphereSide;
+                    float depthValue = vRegionWorldPosition.z * depthSide;
                     float hemisphereMask = smoothstep(-edgeSoftness, edgeSoftness, hemisphereValue);
                     float depthMask = smoothstep(-edgeSoftness, edgeSoftness, depthValue + sliceBias);
-                    float regionMask = hemisphereMask * depthMask;
+                    vec3 regionOffset = (vRegionWorldPosition - regionCenter) / max(regionRadius, vec3(0.001));
+                    float lobeMask = 1.0 - smoothstep(0.92, 2.15, dot(regionOffset, regionOffset));
+                    float regionMask = max(hemisphereMask * depthMask * 0.5, lobeMask);
                     if (regionMask <= 0.001) discard;
                     vec4 diffuseColor = vec4(diffuse, opacity * regionMask);
                 `
@@ -417,7 +348,7 @@ if (canvas) {
 
     function applyModel(gltf) {
         const imported = gltf.scene;
-        normalizeModel(imported);
+        normalizeBrainModel(imported);
 
         const meshes = [];
         imported.traverse((child) => {
@@ -432,28 +363,35 @@ if (canvas) {
 
         meshes.sort((a, b) => b.volume - a.volume);
         const brainMesh = meshes[0]?.child || null;
-        primaryBrainMesh = brainMesh;
 
         meshes.forEach(({ child }, meshIndex) => {
             child.material = createNeutralBrainMaterial(meshIndex === 0 ? palette.brainBase : palette.cerebellum, meshIndex === 0 ? 0.7 : 0.74);
         });
 
         modelGroup.add(imported);
-        addSeamLines();
 
         if (brainMesh) {
             addSelectionVolumes(brainMesh);
-            fitSynapseFieldToBrain(undefined, brainMesh);
+            corticalFiberField?.dispose();
+            corticalFiberField = createCorticalFiberField(brainMesh.parent || modelGroup, brainMesh, {
+                color: '#90c4d7',
+                seed: 177,
+                curveCount: 96,
+                particleDensity: 14,
+                tubeOpacity: 0.38,
+                particleSize: 0.052
+            });
+            corticalFiberField.setVisible(false);
         }
 
         const bounds = new THREE.Box3().setFromObject(imported);
         const sphere = bounds.getBoundingSphere(new THREE.Sphere());
         controls.target.copy(sphere.center).add(new THREE.Vector3(0, 0.08, 0));
         const baseDistance = sphere.radius * 3.15;
-        controls.minDistance = sphere.radius * 2.25;
+        controls.minDistance = sphere.radius * 0.42;
         controls.maxDistance = sphere.radius * 5.8;
-        state.revealStartDistance = sphere.radius * 3.05;
-        state.revealEndDistance = sphere.radius * 2.32;
+        state.revealStartDistance = sphere.radius * 2.95;
+        state.revealEndDistance = sphere.radius * 0.78;
         camera.position.set(sphere.center.x + baseDistance * 0.86, sphere.center.y + sphere.radius * 0.4, sphere.center.z + baseDistance * 1.02);
         state.defaultViewPosition.copy(camera.position);
         state.defaultViewTarget.copy(controls.target);
@@ -492,14 +430,14 @@ if (canvas) {
         loader.setKTX2Loader(ktx2Loader);
 
         loader.load(
-            '/models/brain-hub.glb',
+            brainHubModelUrl,
             (gltf) => applyModel(gltf),
             undefined,
             (error) => {
                 console.error('Failed to load brain model:', error);
                 setStageCopy(null);
                 if (copyEl) {
-                    copyEl.textContent = 'The imported brain model could not be loaded. Check /frontend/public/models/brain-hub.glb and refresh the page.';
+                    copyEl.textContent = 'The imported brain model could not be loaded. Check frontend/src/brain/assets/brain-hub.glb and refresh the page.';
                 }
             }
         );
@@ -522,7 +460,7 @@ if (canvas) {
 
         const config = hotspotConfigs[state.selectedIndex];
         const rect = canvas.getBoundingClientRect();
-        const projected = config.labelPosition.clone().project(camera);
+        const projected = brainSpace.localToWorld(config.labelPosition.clone()).project(camera);
         const visible = projected.z > -1 && projected.z < 1;
 
         if (!visible) {
@@ -590,28 +528,6 @@ if (canvas) {
 
     createLights();
     resize();
-    attachBrainSynapseField(scene, {
-        color: '#90c4d7',
-        region: 'all',
-        centerMode: 'global',
-        renderStyle: 'classic',
-        scale: 18,
-        yOffset: 0,
-        tubeOpacity: 0.11,
-        particleDensity: 4,
-        particleSize: 0.022,
-        thicknessScale: 0.95,
-        driftSpeed: 0
-    })
-        .then((field) => {
-            synapseField = field;
-            synapseField.group.visible = false;
-            synapseField.setIntensity(0.78);
-            fitSynapseFieldToBrain(field);
-        })
-        .catch((error) => {
-            console.error('Failed to attach home synapse field:', error);
-        });
     loadBrain();
     canvas.addEventListener('pointermove', onPointerMove);
     canvas.addEventListener('pointerdown', onPointerDown);
@@ -655,28 +571,23 @@ if (canvas) {
         const revealGate = THREE.MathUtils.smoothstep(state.revealProgress, 0.18, 0.92);
 
         brainMaterials.forEach((material) => {
-            const targetOpacity = THREE.MathUtils.lerp(material.userData.baseOpacity ?? 0.94, 0.04, revealGate);
+            const targetOpacity = THREE.MathUtils.lerp(material.userData.baseOpacity ?? 0.98, 0.08, revealGate);
             material.opacity = THREE.MathUtils.lerp(material.opacity, targetOpacity, 0.12);
         });
-
-        if (seamMaterialRef) {
-            const seamTarget = THREE.MathUtils.lerp(seamMaterialRef.userData.baseOpacity ?? 0.92, 0.04, revealGate);
-            seamMaterialRef.opacity = THREE.MathUtils.lerp(seamMaterialRef.opacity, seamTarget, 0.12);
-        }
 
         updateSelectionVisuals();
         updateBubble();
 
-        if (synapseField) {
-            synapseField.group.visible = revealGate > 0.02;
-            if (synapseField.group.visible) {
-                synapseField.update(performance.now() * 0.001, 0.88 + revealGate * 0.18, revealGate);
+        if (corticalFiberField) {
+            corticalFiberField.setVisible(revealGate > 0.08);
+            if (corticalFiberField.group.visible) {
+                corticalFiberField.update(performance.now() * 0.001, 0.92 + revealGate * 0.18, revealGate);
             }
         }
 
         if (state.loaded) {
             const hoverTarget = state.hoveredIndex == null ? 1 : 1.012;
-            modelGroup.scale.lerp(tmpVec.setScalar(hoverTarget), 0.025);
+            brainSpace.scale.lerp(tmpVec.setScalar(hoverTarget), 0.025);
         }
         renderer.render(scene, camera);
     });

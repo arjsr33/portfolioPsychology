@@ -1,25 +1,11 @@
-import * as THREE from '/vendor/three.module.min.js';
-import { OrbitControls } from '/vendor/OrbitControls.js';
-import { attachBrainSynapseField } from '/js/brain-synapse-field.js';
-
-const stageConfigMap = {
-  visual: {
-    camera: new THREE.Vector3(0, 0, 0.36),
-    intensity: 1.02
-  },
-  responsive: {
-    camera: new THREE.Vector3(0, 0, 0.36),
-    intensity: 1.05
-  },
-  cognition: {
-    camera: new THREE.Vector3(0, 0, 0.36),
-    intensity: 1.08
-  },
-  subconscious: {
-    camera: new THREE.Vector3(0, 0, 0.38),
-    intensity: 1.03
-  }
-};
+import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import {
+  attachRigSynapseField,
+  createBrainSpace,
+  disposeObjectTree,
+  getSynapseRegionConfig
+} from './rig.js';
 
 export const initBrainCutawayStage = ({
   canvasId,
@@ -31,7 +17,7 @@ export const initBrainCutawayStage = ({
     return () => {};
   }
 
-  const config = stageConfigMap[region] || stageConfigMap.visual;
+  const config = getSynapseRegionConfig(region);
 
   const renderer = new THREE.WebGLRenderer({
     canvas,
@@ -45,6 +31,8 @@ export const initBrainCutawayStage = ({
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(background);
+  const brainSpace = createBrainSpace(`${region}-brain-cutaway`);
+  scene.add(brainSpace);
 
   const camera = new THREE.PerspectiveCamera(58, 1, 0.001, 5);
   camera.position.copy(config.camera);
@@ -52,15 +40,18 @@ export const initBrainCutawayStage = ({
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
   controls.dampingFactor = 0.06;
-  controls.enablePan = false;
+  controls.enablePan = true;
+  controls.screenSpacePanning = true;
+  controls.panSpeed = 0.46;
   controls.enableZoom = true;
-  controls.minDistance = 0.22;
-  controls.maxDistance = 0.85;
+  controls.minDistance = 0.035;
+  controls.maxDistance = 1.05;
   controls.autoRotate = false;
   controls.target.set(0, 0, 0);
 
   let animationId = 0;
   let disposed = false;
+  let contextField = null;
   let synapseField = null;
 
   const resize = () => {
@@ -73,18 +64,23 @@ export const initBrainCutawayStage = ({
     renderer.setSize(rect.width, rect.height, false);
   };
 
-  attachBrainSynapseField(scene, {
-    color: '#2f7cf6',
-    region,
-    centerMode: 'region',
-    renderStyle: 'reference',
-    scale: 1,
-    yOffset: 0,
-    tubeOpacity: 0.16,
-    particleDensity: 10,
-    particleSize: 0.008,
-    thicknessScale: 1,
-    driftSpeed: 0
+  attachRigSynapseField(brainSpace, {
+    mode: 'context',
+    color: '#31556a',
+    region: 'all'
+  })
+    .then((field) => {
+      contextField = field;
+      contextField.setIntensity(0.72);
+    })
+    .catch((error) => {
+      console.error('Failed to attach synapse context field:', error);
+    });
+
+  attachRigSynapseField(brainSpace, {
+    mode: 'cutaway',
+    color: '#7ed7f7',
+    region
   })
     .then((field) => {
       synapseField = field;
@@ -101,6 +97,7 @@ export const initBrainCutawayStage = ({
 
     const time = performance.now() * 0.001;
     controls.update();
+    contextField?.update(time, 0.55, 1);
     synapseField?.update(time, 1, 1);
 
     renderer.render(scene, camera);
@@ -116,19 +113,9 @@ export const initBrainCutawayStage = ({
     window.cancelAnimationFrame(animationId);
     window.removeEventListener('resize', resize);
     controls.dispose();
+    contextField?.dispose();
     synapseField?.dispose();
-    scene.traverse((child) => {
-      if (child.geometry) {
-        child.geometry.dispose();
-      }
-      if (child.material) {
-        const materials = Array.isArray(child.material) ? child.material : [child.material];
-        materials.forEach((material) => {
-          material.map?.dispose?.();
-          material.dispose?.();
-        });
-      }
-    });
+    disposeObjectTree(scene);
     renderer.dispose();
   };
 };

@@ -68,6 +68,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: path.resolve(rootDir, 'index.html'),
+        visual: path.resolve(rootDir, 'visual-psychology.html'),
+        responsive: path.resolve(rootDir, 'responsive-psychology', 'responsive.html'),
         interactive: path.resolve(rootDir, 'interactive', 'index.html')
       },
       output: {
@@ -128,7 +130,7 @@ export default defineConfig({
   esbuild: {
     drop: process.env.NODE_ENV === 'production' ? ['console', 'debugger'] : []
   },
-  assetsInclude: ['**/*.woff', '**/*.woff2', '**/*.ttf'],
+  assetsInclude: ['**/*.woff', '**/*.woff2', '**/*.ttf', '**/*.glb'],
   worker: {
     format: 'es'
   },

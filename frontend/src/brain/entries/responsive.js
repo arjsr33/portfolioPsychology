@@ -1,4 +1,4 @@
-import { initBrainCutawayStage } from '/js/brain-cutaway-stage.js';
+import { initBrainCutawayStage } from '../cutawayStage.js';
 
 initBrainCutawayStage({
   canvasId: 'framework-stage-canvas',
