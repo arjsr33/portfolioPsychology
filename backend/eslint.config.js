@@ -24,8 +24,7 @@ export default [
     files: ['tests/**/*.js'],
     languageOptions: {
       globals: {
-        ...globals.node,
-        ...globals.jest
+        ...globals.node
       }
     }
   }

@@ -63,9 +63,9 @@ export default defineConfig({
     outDir: 'dist',
     assetsDir: 'assets',
     sourcemap: false,
-    minify: 'esbuild',
+    minify: 'oxc',
     target: 'es2020',
-    rollupOptions: {
+    rolldownOptions: {
       input: {
         main: path.resolve(rootDir, 'index.html'),
         visual: path.resolve(rootDir, 'visual-psychology.html'),
@@ -104,8 +104,8 @@ export default defineConfig({
   },
   optimizeDeps: {
     include: ['react', 'react-dom', 'lucide-react', 'three'],
-    esbuildOptions: {
-      loader: {
+    rolldownOptions: {
+      moduleTypes: {
         '.js': 'jsx'
       }
     }
@@ -126,9 +126,6 @@ export default defineConfig({
         secure: false
       }
     }
-  },
-  esbuild: {
-    drop: process.env.NODE_ENV === 'production' ? ['console', 'debugger'] : []
   },
   assetsInclude: ['**/*.woff', '**/*.woff2', '**/*.ttf', '**/*.glb'],
   worker: {
