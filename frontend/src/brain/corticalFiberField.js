@@ -33,7 +33,19 @@ function createParticleTexture() {
   return texture;
 }
 
-function collectCortexPoints(brainMesh, maxSamples = 9000) {
+function getMeshToParentMatrix(brainMesh, targetParent) {
+  brainMesh.updateWorldMatrix(true, false);
+  targetParent?.updateWorldMatrix?.(true, false);
+
+  const parentInverse = new THREE.Matrix4();
+  if (targetParent) {
+    parentInverse.copy(targetParent.matrixWorld).invert();
+  }
+
+  return parentInverse.multiply(brainMesh.matrixWorld);
+}
+
+function collectCortexPoints(brainMesh, targetParent, maxSamples = 9000) {
   const position = brainMesh.geometry?.attributes?.position;
   if (!position) {
     return [];
@@ -43,15 +55,11 @@ function collectCortexPoints(brainMesh, maxSamples = 9000) {
     brainMesh.geometry.computeBoundingBox();
   }
 
-  const matrix = brainMesh.matrix.clone();
+  const matrix = getMeshToParentMatrix(brainMesh, targetParent);
   const localBox = brainMesh.geometry.boundingBox;
-  const localCenter = localBox.getCenter(new THREE.Vector3()).applyMatrix4(matrix);
-  const localSize = localBox.getSize(new THREE.Vector3());
-  const worldishSize = new THREE.Vector3(
-    Math.abs(localSize.x * brainMesh.scale.x),
-    Math.abs(localSize.y * brainMesh.scale.y),
-    Math.abs(localSize.z * brainMesh.scale.z)
-  );
+  const transformedBox = localBox.clone().applyMatrix4(matrix);
+  const localCenter = transformedBox.getCenter(new THREE.Vector3());
+  const worldishSize = transformedBox.getSize(new THREE.Vector3());
 
   const points = [];
   const step = Math.max(1, Math.floor(position.count / maxSamples));
@@ -77,9 +85,34 @@ function createInternalPoint(point, center, random, insetMin = 0.74, insetMax = 
   return center.clone().lerp(point, inset);
 }
 
-function buildCorticalCurves(brainMesh, { seed = 77, curveCount = 44 } = {}) {
+function clampToBrainVolume(point, center, radii, margin = 0.82) {
+  const offset = point.clone().sub(center);
+  const normalized = new THREE.Vector3(
+    offset.x / Math.max(radii.x, 0.001),
+    offset.y / Math.max(radii.y, 0.001),
+    offset.z / Math.max(radii.z, 0.001)
+  );
+  const length = normalized.length();
+
+  if (length <= margin) {
+    return point;
+  }
+
+  normalized.multiplyScalar(margin / Math.max(length, 0.001));
+  return new THREE.Vector3(
+    center.x + normalized.x * radii.x,
+    center.y + normalized.y * radii.y,
+    center.z + normalized.z * radii.z
+  );
+}
+
+function constrainCurvePoints(points, center, radii) {
+  return points.map((point) => clampToBrainVolume(point, center, radii, 0.8));
+}
+
+function buildCorticalCurves(parent, brainMesh, { seed = 77, curveCount = 44 } = {}) {
   const random = seededRandom(seed);
-  const surfacePoints = collectCortexPoints(brainMesh);
+  const surfacePoints = collectCortexPoints(brainMesh, parent);
 
   if (!surfacePoints.length) {
     return { curves: [], center: new THREE.Vector3(), size: new THREE.Vector3(1, 1, 1) };
@@ -88,6 +121,7 @@ function buildCorticalCurves(brainMesh, { seed = 77, curveCount = 44 } = {}) {
   const bounds = new THREE.Box3().setFromPoints(surfacePoints);
   const center = bounds.getCenter(new THREE.Vector3());
   const size = bounds.getSize(new THREE.Vector3());
+  const radii = size.clone().multiplyScalar(0.5);
   const curves = [];
 
   for (let index = 0; index < curveCount; index += 1) {
@@ -98,25 +132,25 @@ function buildCorticalCurves(brainMesh, { seed = 77, curveCount = 44 } = {}) {
       endSurface = surfacePoints[Math.floor(random() * surfacePoints.length)];
     }
 
-    const start = createInternalPoint(startSurface, center, random);
-    const end = createInternalPoint(endSurface, center, random);
+    const start = createInternalPoint(startSurface, center, random, 0.5, 0.78);
+    const end = createInternalPoint(endSurface, center, random, 0.5, 0.78);
     const midpoint = start.clone().lerp(end, 0.5);
-    const toCenter = center.clone().sub(midpoint).multiplyScalar(0.04 + random() * 0.12);
+    const toCenter = center.clone().sub(midpoint).multiplyScalar(0.12 + random() * 0.18);
     const side = new THREE.Vector3(
-      (random() - 0.5) * size.x * 0.24,
-      (random() - 0.5) * size.y * 0.22,
-      (random() - 0.5) * size.z * 0.22
+      (random() - 0.5) * size.x * 0.14,
+      (random() - 0.5) * size.y * 0.12,
+      (random() - 0.5) * size.z * 0.12
     );
 
-    const points = [
+    const points = constrainCurvePoints([
       start,
       start.clone().lerp(midpoint, 0.34).add(toCenter).add(side),
       midpoint.clone().add(toCenter.clone().multiplyScalar(0.72)).sub(side.clone().multiplyScalar(0.35)),
       end.clone().lerp(midpoint, 0.34).add(side.clone().multiplyScalar(0.52)),
       end
-    ];
+    ], center, radii);
 
-    curves.push(new THREE.CatmullRomCurve3(points, false, 'catmullrom', 0.34));
+    curves.push(new THREE.CatmullRomCurve3(points, false, 'centripetal', 0.28));
   }
 
   return { curves, center, size };
@@ -132,7 +166,7 @@ export function createCorticalFiberField(parent, brainMesh, options = {}) {
     particleSize = 0.052
   } = options;
 
-  const { curves, center, size } = buildCorticalCurves(brainMesh, { seed, curveCount });
+  const { curves, center, size } = buildCorticalCurves(parent, brainMesh, { seed, curveCount });
   const group = new THREE.Group();
   group.name = 'biological-cortical-fiber-field';
   group.renderOrder = 2;

@@ -5,6 +5,7 @@ export default {
     './src/**/*.{js,jsx,ts,tsx}',
     './public/visual-psychology.html',
     './public/js/**/*.js',
+    './responsive-psychology/responsive.html',
     './public/responsive-psychology/responsive.html',
     './public/responsive-psychology/js/**/*.js'
   ],

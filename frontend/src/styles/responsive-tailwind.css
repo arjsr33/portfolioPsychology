@@ -42,37 +42,85 @@
     @apply mb-4 inline-flex items-center gap-2 rounded-full border border-slate-600/60 bg-slate-900/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-slate-300 backdrop-blur;
   }
 
-  .psychology-hero {
+  .responsive-mind-page .psychology-container {
+    max-width: var(--site-shell-width);
+    width: 100%;
+    padding-inline: var(--space-lg);
+  }
+
+  .responsive-mind-page .psychology-hero {
     grid-template-columns: minmax(280px, 0.5fr) minmax(680px, 1.5fr);
     gap: 1.45rem;
     align-items: stretch;
+    min-height: 0;
   }
 
-  .hero-visual {
-    width: 100%;
+  .responsive-mind-page .hero-content {
+    max-width: 600px;
+  }
+
+  .responsive-mind-page .hero-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+    margin: 1.35rem 0 1.1rem;
+  }
+
+  .responsive-mind-page .hero-metrics .metric-card {
+    min-width: 0;
+    padding: 0.8rem 0.45rem;
+  }
+
+  .responsive-mind-page .hero-metrics .metric-number {
+    margin-bottom: 0.25rem;
+    font-size: 1.55rem;
+    line-height: 1;
+  }
+
+  .responsive-mind-page .hero-metrics .metric-label {
+    font-size: 0.64rem;
+    line-height: 1.2;
+  }
+
+  .responsive-mind-page .hero-cta {
+    gap: 0.75rem;
+  }
+
+  .responsive-mind-page .hero-cta .btn-primary,
+  .responsive-mind-page .hero-cta .btn-secondary {
+    padding: 0.85rem 1.15rem;
+  }
+
+  .responsive-mind-page .hero-visual {
+    width: 100% !important;
+    height: auto !important;
+    min-width: 0;
     max-width: none;
-    display: flex;
+    display: block;
     justify-self: stretch;
     align-self: stretch;
   }
 
-  .hero-stage-shell {
+  .responsive-mind-page .hero-stage-shell {
     position: relative;
     width: 100%;
+    min-width: 0;
+    min-height: 0;
     height: clamp(500px, 56vw, 760px);
     overflow: hidden;
     border-radius: 28px;
     border: 1px solid rgba(146, 168, 179, 0.24);
+    isolation: isolate;
     background:
-      radial-gradient(circle at 18% 18%, var(--season-spot-1), transparent 18%),
-      radial-gradient(circle at 82% 16%, var(--season-spot-2), transparent 18%),
+      radial-gradient(circle at 20% 20%, var(--season-spot-1), transparent 18%),
+      radial-gradient(circle at 80% 15%, var(--season-spot-2), transparent 18%),
       radial-gradient(circle at 72% 82%, var(--season-spot-3), transparent 20%),
-      radial-gradient(circle at 20% 82%, var(--season-spot-4), transparent 18%),
+      radial-gradient(circle at 18% 84%, var(--season-spot-4), transparent 18%),
       linear-gradient(180deg, rgba(15, 23, 32, 0.96), rgba(11, 17, 24, 0.98));
-    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.24);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.2);
   }
 
-  #framework-stage-canvas {
+  .responsive-mind-page .framework-stage-canvas {
     display: block;
     width: 100%;
     height: 100%;
@@ -793,25 +841,40 @@
   }
 
   @media (max-width: 1024px) {
+    .responsive-mind-page .psychology-hero {
+      grid-template-columns: 1fr;
+      min-height: 0;
+      gap: 2rem;
+    }
+
+    .responsive-mind-page .hero-visual {
+      max-width: 940px;
+      justify-self: center;
+    }
+
     .simulation-results {
       grid-template-columns: 1fr;
     }
   }
 
   @media (max-width: 768px) {
-    .psychology-hero {
+    .responsive-mind-page .psychology-container {
+      padding-inline: var(--space-md);
+    }
+
+    .responsive-mind-page .psychology-hero {
       grid-template-columns: 1fr;
     }
 
-    .hero-visual {
+    .responsive-mind-page .hero-visual {
       width: 100%;
       max-width: none;
       justify-self: stretch;
     }
 
-    .hero-stage-shell {
+    .responsive-mind-page .hero-stage-shell {
       width: 100%;
-      max-width: none;
+      min-height: 380px;
       height: min(74vw, 560px);
       margin: 0 auto;
     }

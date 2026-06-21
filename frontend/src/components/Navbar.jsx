@@ -1,6 +1,59 @@
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+
+import { DISPLAY_SEASONS, getSeasonLabel, resolveSeason } from '../lib/seasonTheme.js';
 
 const navClassName = ({ isActive }) => `nav-link ${isActive ? 'active' : ''}`;
+
+const SeasonalThemeControl = () => {
+  const [season, setSeason] = useState(resolveSeason());
+
+  useEffect(() => {
+    const handleSeasonChange = (event) => {
+      if (event.detail?.season) {
+        setSeason(event.detail.season);
+      }
+    };
+
+    window.addEventListener('portfolio-season-change', handleSeasonChange);
+    setSeason(window.__PORTFOLIO_SEASON__ || resolveSeason());
+
+    return () => {
+      window.removeEventListener('portfolio-season-change', handleSeasonChange);
+    };
+  }, []);
+
+  const handleChange = (event) => {
+    const nextSeason = event.target.value;
+    if (window.__setPortfolioSeason?.(nextSeason)) {
+      setSeason(nextSeason);
+    }
+  };
+
+  return (
+    <div className="nav-season-control" data-season-control="">
+      <label className="nav-season-label" htmlFor="site-season-select">
+        <span>Seasonal theme:</span>
+        <span className="nav-season-current" data-nav-season-current="">
+          {getSeasonLabel(season)}
+        </span>
+      </label>
+      <select
+        id="site-season-select"
+        className="nav-season-select"
+        aria-label="Select seasonal theme"
+        value={season}
+        onChange={handleChange}
+      >
+        {DISPLAY_SEASONS.map((seasonOption) => (
+          <option key={seasonOption} value={seasonOption}>
+            {getSeasonLabel(seasonOption)}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+};
 
 const Navbar = () => {
   const location = useLocation();
@@ -52,7 +105,9 @@ const Navbar = () => {
             </li>
           </ul>
         </div>
-        <div className="nav-spacer" aria-hidden="true"></div>
+        <div className="nav-actions">
+          <SeasonalThemeControl />
+        </div>
       </div>
     </nav>
   );

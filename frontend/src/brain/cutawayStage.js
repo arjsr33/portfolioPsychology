@@ -60,6 +60,7 @@ export const initBrainCutawayStage = ({
       return;
     }
     camera.aspect = rect.width / rect.height;
+    camera.position.copy(config.camera);
     camera.updateProjectionMatrix();
     renderer.setSize(rect.width, rect.height, false);
   };

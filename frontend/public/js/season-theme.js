@@ -3,6 +3,7 @@
   const SEASONS = [...DISPLAY_SEASONS, 'holiday'];
   const EFFECTS_ROOT_ID = 'portfolio-season-effects';
   const BALLOON_COLORS = ['#d1495b', '#1f8a70', '#f4c95d', '#7ed7f7', '#8b5fbf', '#f08c55'];
+  const SEASON_SELECT_CLASS = 'nav-season-select';
 
   const normalizeSeason = (season) => (season === 'holiday' ? 'christmas' : season);
 
@@ -16,6 +17,63 @@
       'new-year': 'New Year',
       holiday: 'Christmas'
     })[season] || 'Spring';
+
+  const syncSeasonControls = (season) => {
+    document.querySelectorAll(`.${SEASON_SELECT_CLASS}`).forEach((select) => {
+      select.value = normalizeSeason(season);
+    });
+
+    document.querySelectorAll('[data-nav-season-current]').forEach((element) => {
+      element.textContent = seasonLabel(season);
+    });
+  };
+
+  const createSeasonControl = () => {
+    const navContainer = document.querySelector('.nav-container');
+    const navActions = navContainer?.querySelector('.nav-actions');
+    const controlHost = navActions || navContainer;
+
+    if (!controlHost || navContainer.querySelector('[data-season-control]')) {
+      syncSeasonControls(window.__PORTFOLIO_SEASON__ || resolveSeason());
+      return;
+    }
+
+    const control = document.createElement('div');
+    control.className = 'nav-season-control';
+    control.dataset.seasonControl = '';
+
+    const label = document.createElement('label');
+    label.className = 'nav-season-label';
+    label.htmlFor = 'site-season-select';
+
+    const labelText = document.createElement('span');
+    labelText.textContent = 'Seasonal theme:';
+
+    const active = document.createElement('span');
+    active.className = 'nav-season-current';
+    active.dataset.navSeasonCurrent = '';
+
+    const select = document.createElement('select');
+    select.id = 'site-season-select';
+    select.className = SEASON_SELECT_CLASS;
+    select.setAttribute('aria-label', 'Select seasonal theme');
+
+    DISPLAY_SEASONS.forEach((season) => {
+      const option = document.createElement('option');
+      option.value = season;
+      option.textContent = seasonLabel(season);
+      select.append(option);
+    });
+
+    select.addEventListener('change', () => {
+      window.__setPortfolioSeason?.(select.value);
+    });
+
+    label.append(labelText, active);
+    control.append(label, select);
+    controlHost.append(control);
+    syncSeasonControls(window.__PORTFOLIO_SEASON__ || resolveSeason());
+  };
 
   const randomBetween = (min, max) => Math.random() * (max - min) + min;
   const randomInt = (min, max) => Math.floor(randomBetween(min, max + 1));
@@ -177,6 +235,7 @@
     applySeasonEffects(season);
 
     window.__PORTFOLIO_SEASON__ = season;
+    syncSeasonControls(season);
     window.dispatchEvent(new window.CustomEvent('portfolio-season-change', { detail: { season } }));
     return season;
   };
@@ -189,9 +248,12 @@
       'DOMContentLoaded',
       () => {
         applySeason(resolveSeason());
+        createSeasonControl();
       },
       { once: true }
     );
+  } else {
+    createSeasonControl();
   }
 
   window.__setPortfolioSeason = (nextSeason) => {

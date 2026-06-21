@@ -5,19 +5,23 @@ import { attachBrainSynapseField } from './synapseField.js';
 export const synapseRegionConfig = {
   visual: {
     camera: new THREE.Vector3(0, 0, 0.42),
-    intensity: 1.08
+    intensity: 1.08,
+    fieldScale: 1.6
   },
   responsive: {
-    camera: new THREE.Vector3(0, 0, 0.42),
-    intensity: 1.1
+    camera: new THREE.Vector3(0, 0, 0.44),
+    intensity: 1.16,
+    fieldScale: 1.72
   },
   cognition: {
     camera: new THREE.Vector3(0, 0, 0.42),
-    intensity: 1.12
+    intensity: 1.12,
+    fieldScale: 1.6
   },
   subconscious: {
     camera: new THREE.Vector3(0, 0, 0.42),
-    intensity: 1.08
+    intensity: 1.08,
+    fieldScale: 1.6
   }
 };
 
@@ -88,7 +92,7 @@ function getSynapseOptions({ mode = 'cutaway', region = 'visual', color = '#2f7c
       region: 'all',
       centerMode: 'global',
       renderStyle: 'reference',
-      scale: 1.6,
+      scale: getSynapseRegionConfig(region).fieldScale || 1.6,
       yOffset: 0,
       tubeOpacity: 0.055,
       particleDensity: 4,
@@ -103,7 +107,7 @@ function getSynapseOptions({ mode = 'cutaway', region = 'visual', color = '#2f7c
     region,
     centerMode: 'global',
     renderStyle: 'reference',
-    scale: 1.6,
+    scale: getSynapseRegionConfig(region).fieldScale || 1.6,
     yOffset: 0,
     tubeOpacity: 0.34,
     particleDensity: 16,

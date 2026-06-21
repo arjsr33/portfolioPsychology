@@ -183,7 +183,9 @@ const InteractivePage = () => {
           <section className="react-hero-panel glass-effect rounded-xl mb-8">
             <div className="react-hero-copy">
               <div className="hero-chip-row">
-                <div className="hero-chip">Level 3 | React + Three.js + Node integration</div>
+                <div className="hero-chip">Level 3</div>
+                <div className="hero-mini-chip">React + Three.js</div>
+                <div className="hero-mini-chip">Node API</div>
                 <div className="hero-mini-chip" data-season-label="">
                   {activeSeasonLabel} season
                 </div>

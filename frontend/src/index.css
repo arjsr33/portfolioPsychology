@@ -376,9 +376,14 @@ p {
 .react-hero-panel {
   display: grid;
   grid-template-columns: minmax(280px, 0.5fr) minmax(680px, 1.5fr);
-  gap: clamp(2rem, 5vw, 4rem);
-  padding: 1.4rem 1.45rem;
+  gap: 1.45rem;
+  padding: 0.625rem 0 var(--space-10);
   align-items: stretch;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .react-shell {
@@ -388,14 +393,29 @@ p {
 .react-hero-copy {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  justify-content: center;
+  gap: 0.9rem;
+  justify-content: flex-start;
+  min-width: 0;
+  padding: 1.45rem;
+  border: 1px solid rgba(181, 219, 238, 0.16);
+  border-radius: 28px;
+  background: rgba(15, 29, 39, 0.74);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 .react-hero-copy h1 {
-  font-size: 3rem;
-  line-height: 1.05;
+  font-size: clamp(2.4rem, 3.1vw, 3rem);
+  line-height: 1;
   margin: 0;
+  max-width: 8.5ch;
+}
+
+.react-hero-copy p {
+  max-width: 34ch;
+  margin-bottom: 0.2rem;
+  color: #d8e4ea;
 }
 
 .hero-chip,
@@ -417,6 +437,8 @@ p {
 .three-stage-badge {
   padding: 0.45rem 0.95rem;
   font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 .hero-mini-chip,
@@ -432,12 +454,22 @@ p {
   gap: var(--space-3);
 }
 
+.react-hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: auto;
+}
+
 .metric-pill {
-  padding: 1rem 1.1rem;
+  min-width: 0;
+  padding: 0.95rem 1rem;
   border-radius: var(--radius-lg);
   background: rgba(10, 18, 24, 0.42);
   border: 1px solid rgba(134, 154, 168, 0.22);
-  min-width: 140px;
+}
+
+.metric-pill:last-child {
+  grid-column: 1 / -1;
 }
 
 .metric-pill-label {
@@ -450,6 +482,7 @@ p {
 .metric-pill strong {
   color: #f3f7f9;
   font-size: 1.35rem;
+  line-height: 1;
 }
 
 .three-stage {
@@ -543,6 +576,7 @@ p {
 
   .react-hero-panel {
     grid-template-columns: 1fr;
+    padding-bottom: var(--space-8);
   }
 
   .three-stage {
@@ -591,11 +625,19 @@ p {
   }
 
   .react-hero-panel {
-    padding: var(--space-6);
+    padding: 0.625rem 0 var(--space-6);
   }
 
   .react-hero-copy h1 {
     font-size: 2.25rem;
+  }
+
+  .react-hero-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .metric-pill:last-child {
+    grid-column: auto;
   }
 }
 

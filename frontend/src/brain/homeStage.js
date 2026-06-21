@@ -3,8 +3,12 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import brainHubModelUrl from './assets/brain-hub.glb?url';
-import { createCorticalFiberField } from './corticalFiberField.js';
+import { createMicroscopicNeuralEnvironment } from './microscopicNeuralEnvironment.js';
 import { createBrainSpace, normalizeBrainModel } from './rig.js';
 
 const canvas = document.getElementById('home-stage-canvas');
@@ -39,6 +43,14 @@ if (canvas) {
     scene.background = new THREE.Color('#050b10');
     const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 80);
     camera.position.set(6.7, 2.1, 11.4);
+    const composer = new EffectComposer(renderer);
+    const renderPass = new RenderPass(scene, camera);
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.12, 0.34, 0.88);
+    const outputPass = new OutputPass();
+    composer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+    composer.addPass(renderPass);
+    composer.addPass(bloomPass);
+    composer.addPass(outputPass);
 
     const controls = new OrbitControls(camera, canvas);
     controls.enableDamping = true;
@@ -66,7 +78,9 @@ if (canvas) {
     brainSpace.add(hitGroup);
     const overlayMeshes = [];
     const brainMaterials = [];
-    let corticalFiberField = null;
+    const brainCenter = new THREE.Vector3();
+    let primaryBrainMesh = null;
+    let microscopicEnvironment = null;
 
     const state = {
         loaded: false,
@@ -74,6 +88,8 @@ if (canvas) {
         hoveredIndex: null,
         pointerDownX: 0,
         pointerDownY: 0,
+        selectedClickX: 0,
+        selectedClickY: 0,
         dragged: false,
         orbiting: false,
         cameraAnimating: false,
@@ -223,6 +239,7 @@ if (canvas) {
         camera.aspect = rect.width / rect.height;
         camera.updateProjectionMatrix();
         renderer.setSize(rect.width, rect.height, false);
+        composer.setSize(rect.width, rect.height);
     }
 
     function createLights() {
@@ -305,8 +322,9 @@ if (canvas) {
                     float hemisphereMask = smoothstep(-edgeSoftness, edgeSoftness, hemisphereValue);
                     float depthMask = smoothstep(-edgeSoftness, edgeSoftness, depthValue + sliceBias);
                     vec3 regionOffset = (vRegionWorldPosition - regionCenter) / max(regionRadius, vec3(0.001));
-                    float lobeMask = 1.0 - smoothstep(0.92, 2.15, dot(regionOffset, regionOffset));
-                    float regionMask = max(hemisphereMask * depthMask * 0.5, lobeMask);
+                    float lobeMask = 1.0 - smoothstep(0.82, 1.92, dot(regionOffset, regionOffset));
+                    float quadrantMask = hemisphereMask * depthMask;
+                    float regionMask = quadrantMask * max(0.42, lobeMask);
                     if (regionMask <= 0.001) discard;
                     vec4 diffuseColor = vec4(diffuse, opacity * regionMask);
                 `
@@ -316,6 +334,22 @@ if (canvas) {
         };
 
         return material;
+    }
+
+    function classifyBrainPoint(point) {
+        const isLeft = point.x < brainCenter.x;
+        const isFront = point.z >= brainCenter.z;
+
+        if (isLeft && isFront) {
+            return 0;
+        }
+        if (isLeft && !isFront) {
+            return 1;
+        }
+        if (!isLeft && isFront) {
+            return 2;
+        }
+        return 3;
     }
 
     function addSelectionVolumes(brainMesh) {
@@ -363,6 +397,7 @@ if (canvas) {
 
         meshes.sort((a, b) => b.volume - a.volume);
         const brainMesh = meshes[0]?.child || null;
+        primaryBrainMesh = brainMesh;
 
         meshes.forEach(({ child }, meshIndex) => {
             child.material = createNeutralBrainMaterial(meshIndex === 0 ? palette.brainBase : palette.cerebellum, meshIndex === 0 ? 0.7 : 0.74);
@@ -372,26 +407,27 @@ if (canvas) {
 
         if (brainMesh) {
             addSelectionVolumes(brainMesh);
-            corticalFiberField?.dispose();
-            corticalFiberField = createCorticalFiberField(brainMesh.parent || modelGroup, brainMesh, {
-                color: '#90c4d7',
+            microscopicEnvironment?.dispose();
+            microscopicEnvironment = createMicroscopicNeuralEnvironment(modelGroup, brainMesh, {
                 seed: 177,
-                curveCount: 96,
-                particleDensity: 14,
-                tubeOpacity: 0.38,
-                particleSize: 0.052
+                somaCount: 280,
+                connectionCount: 380,
+                pulseCount: 96,
+                transmitterCount: 0,
+                ambientParticleCount: 520
             });
-            corticalFiberField.setVisible(false);
+            microscopicEnvironment.setVisible(false);
         }
 
         const bounds = new THREE.Box3().setFromObject(imported);
         const sphere = bounds.getBoundingSphere(new THREE.Sphere());
+        brainCenter.copy(sphere.center);
         controls.target.copy(sphere.center).add(new THREE.Vector3(0, 0.08, 0));
         const baseDistance = sphere.radius * 3.15;
-        controls.minDistance = sphere.radius * 0.42;
+        controls.minDistance = sphere.radius * 0.66;
         controls.maxDistance = sphere.radius * 5.8;
         state.revealStartDistance = sphere.radius * 2.95;
-        state.revealEndDistance = sphere.radius * 0.78;
+        state.revealEndDistance = sphere.radius * 0.72;
         camera.position.set(sphere.center.x + baseDistance * 0.86, sphere.center.y + sphere.radius * 0.4, sphere.center.z + baseDistance * 1.02);
         state.defaultViewPosition.copy(camera.position);
         state.defaultViewTarget.copy(controls.target);
@@ -446,8 +482,9 @@ if (canvas) {
     function updateSelectionVisuals() {
         overlayMeshes.forEach((overlay) => {
             const active = overlay.userData.hotspotIndex === state.selectedIndex;
-            const targetOpacity = active ? 0.5 * (1 - state.revealProgress * 0.45) : 0;
-            overlay.userData.material.opacity = THREE.MathUtils.lerp(overlay.userData.material.opacity, targetOpacity, 0.12);
+            const targetOpacity = active ? 0.68 * (1 - state.revealProgress * 0.45) : 0;
+            overlay.visible = active || overlay.userData.material.opacity > 0.01;
+            overlay.userData.material.opacity = THREE.MathUtils.lerp(overlay.userData.material.opacity, targetOpacity, active ? 0.16 : 0.28);
             overlay.userData.material.emissiveIntensity = active ? 0.98 : 0.18;
         });
     }
@@ -484,6 +521,14 @@ if (canvas) {
         pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
         pointer.y = -(((clientY - rect.top) / rect.height) * 2 - 1);
         raycaster.setFromCamera(pointer, camera);
+
+        if (primaryBrainMesh) {
+            const brainHits = raycaster.intersectObject(primaryBrainMesh, false);
+            if (brainHits.length) {
+                return classifyBrainPoint(brainSpace.worldToLocal(brainHits[0].point.clone()));
+            }
+        }
+
         const hits = raycaster.intersectObjects(hitGroup.children, false);
         return hits.length ? hits[0].object.userData.hotspotIndex : null;
     }
@@ -511,6 +556,15 @@ if (canvas) {
         }
 
         const index = getHoveredIndex(event.clientX, event.clientY);
+        const repeatedSelectedClick = state.selectedIndex != null && (
+            Math.hypot(event.clientX - state.selectedClickX, event.clientY - state.selectedClickY) < 96
+        );
+
+        if (repeatedSelectedClick) {
+            window.location.href = hotspotConfigs[state.selectedIndex].url;
+            return;
+        }
+
         if (index == null) {
             state.selectedIndex = null;
             setStageCopy(null);
@@ -523,6 +577,8 @@ if (canvas) {
         }
 
         state.selectedIndex = index;
+        state.selectedClickX = event.clientX;
+        state.selectedClickY = event.clientY;
         setStageCopy(index);
     }
 
@@ -559,8 +615,8 @@ if (canvas) {
         }
         controls.update();
 
+        const distance = camera.position.distanceTo(controls.target);
         if (state.revealStartDistance > state.revealEndDistance) {
-            const distance = camera.position.distanceTo(controls.target);
             state.revealProgress = THREE.MathUtils.clamp(
                 (state.revealStartDistance - distance) / (state.revealStartDistance - state.revealEndDistance),
                 0,
@@ -568,20 +624,38 @@ if (canvas) {
             );
         }
 
-        const revealGate = THREE.MathUtils.smoothstep(state.revealProgress, 0.18, 0.92);
+        const revealGate = THREE.MathUtils.smoothstep(state.revealProgress, 0.04, 0.72);
+
+        const neuralReveal = THREE.MathUtils.smoothstep(revealGate, 0.08, 1);
+        const synapseReveal = THREE.MathUtils.smoothstep(revealGate, 0.5, 1);
+        const shellReveal = THREE.MathUtils.smoothstep(revealGate, 0.02, 0.38);
 
         brainMaterials.forEach((material) => {
-            const targetOpacity = THREE.MathUtils.lerp(material.userData.baseOpacity ?? 0.98, 0.08, revealGate);
+            if (synapseReveal > 0.82) {
+                material.visible = true;
+                material.opacity = THREE.MathUtils.lerp(material.opacity, 0.006, 0.1);
+                material.depthWrite = false;
+                return;
+            }
+
+            material.visible = true;
+            const boundaryOpacity = THREE.MathUtils.lerp(material.userData.baseOpacity ?? 0.98, 0.024, shellReveal);
+            const targetOpacity = THREE.MathUtils.lerp(boundaryOpacity, 0.004, synapseReveal);
             material.opacity = THREE.MathUtils.lerp(material.opacity, targetOpacity, 0.12);
+            material.depthWrite = shellReveal < 0.08;
         });
 
         updateSelectionVisuals();
         updateBubble();
 
-        if (corticalFiberField) {
-            corticalFiberField.setVisible(revealGate > 0.08);
-            if (corticalFiberField.group.visible) {
-                corticalFiberField.update(performance.now() * 0.001, 0.92 + revealGate * 0.18, revealGate);
+        bloomPass.strength = 0.04 + neuralReveal * 0.08;
+        bloomPass.radius = 0.1 + neuralReveal * 0.06;
+        scene.fog.density = 0.036 + neuralReveal * 0.01;
+
+        if (microscopicEnvironment) {
+            microscopicEnvironment.setVisible(neuralReveal > 0.025);
+            if (microscopicEnvironment.group.visible) {
+                microscopicEnvironment.update(performance.now() * 0.001, 0.86 + neuralReveal * 0.4, neuralReveal);
             }
         }
 
@@ -589,6 +663,6 @@ if (canvas) {
             const hoverTarget = state.hoveredIndex == null ? 1 : 1.012;
             brainSpace.scale.lerp(tmpVec.setScalar(hoverTarget), 0.025);
         }
-        renderer.render(scene, camera);
+        composer.render();
     });
 }

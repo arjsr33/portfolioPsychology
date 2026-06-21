@@ -1,4 +1,4 @@
-const DISPLAY_SEASONS = ['winter', 'spring', 'summer', 'autumn', 'christmas', 'new-year'];
+export const DISPLAY_SEASONS = ['winter', 'spring', 'summer', 'autumn', 'christmas', 'new-year'];
 const SEASONS = [...DISPLAY_SEASONS, 'holiday'];
 const EFFECTS_ROOT_ID = 'portfolio-season-effects';
 const BALLOON_COLORS = ['#d1495b', '#1f8a70', '#f4c95d', '#7ed7f7', '#8b5fbf', '#f08c55'];

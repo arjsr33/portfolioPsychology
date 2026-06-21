@@ -127,7 +127,7 @@ body {
   grid-template-columns: 1fr auto;
   gap: var(--space-3xl);
   align-items: center;
-  padding: var(--space-3xl) 0;
+  padding: 0.625rem 0 var(--space-3xl);
   margin-bottom: var(--space-3xl);
   position: relative;
 }
@@ -923,7 +923,7 @@ body {
     grid-template-columns: 1fr;
     text-align: center;
     gap: var(--space-xl);
-    padding: var(--space-xl) 0;
+    padding: 0.625rem 0 var(--space-xl);
   }
   
   .hero-title {
